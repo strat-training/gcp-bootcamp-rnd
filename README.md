@@ -1,8 +1,10 @@
 # GCP Bootcamp: Build-to-Teach Modules
 
-A 7-day entry-level Google Cloud bootcamp, split into ten stages (one per course module). Each stage is built and written up at the same time, so the work produces two things: a working result in the training sandbox, and a training module that the next cohort can follow on their own.
+A 7-day entry-level Google Cloud bootcamp, split into nine stages (one per course module). Each stage is built and written up at the same time, so the work produces two things: a working result in the training sandbox, and a training module that the next cohort can follow on their own.
 
 There is no capstone and no graded checkpoint. Reviews give feedback to revise against, not a pass or fail.
+
+The stage folders are under `modules/`, and the curriculum and framework are under `docs/`.
 
 ## The cycle
 
@@ -24,15 +26,15 @@ There is no capstone and no graded checkpoint. Reviews give feedback to revise a
 
 | Stage | Day | Folder | Shape |
 | --- | --- | --- | --- |
-| M01 Introduction to Google Cloud | 1 | `m01-introduction-to-google-cloud` | Definition of done |
-| M02 Identity and Access Management | 1 | `m02-identity-and-access-management` | Definition of done |
-| M03 Compute Engine and VM Management | 2 | `m03-compute-engine-and-vm-management` | Lab |
-| M04 VPC Fundamentals | 3 | `m04-vpc-fundamentals` | Lab |
-| M05 Firewall Rules and Secure Connectivity | 4 | `m05-firewall-rules-and-secure-connectivity` | Definition of done |
-| M06 Cloud Storage and the Temporary Bucket | 5 | `m06-cloud-storage-temporary-bucket` | Lab |
-| M07 Managed and Serverless Services | 5 | `m07-managed-and-serverless-services` | Definition of done |
-| M08 Cloud Monitoring and Cloud Logging | 6 | `m08-monitoring-and-logging` | Definition of done |
-| M09 Terraform for Compute Engine | 7 | `m09-terraform-for-compute-engine` | Lab |
+| M01 Introduction to Google Cloud | 1 | `modules/m01-introduction-to-google-cloud` | Definition of done |
+| M02 Identity and Access Management | 1 | `modules/m02-identity-and-access-management` | Definition of done |
+| M03 Compute Engine and VM Management | 2 | `modules/m03-compute-engine-and-vm-management` | Lab |
+| M04 VPC Fundamentals | 3 | `modules/m04-vpc-fundamentals` | Lab |
+| M05 Firewall Rules and Secure Connectivity | 4 | `modules/m05-firewall-rules-and-secure-connectivity` | Definition of done |
+| M06 Cloud Storage and the Temporary Bucket | 5 | `modules/m06-cloud-storage-temporary-bucket` | Lab |
+| M07 Managed and Serverless Services | 5 | `modules/m07-managed-and-serverless-services` | Definition of done |
+| M08 Cloud Monitoring and Cloud Logging | 6 | `modules/m08-monitoring-and-logging` | Definition of done |
+| M09 Terraform for Compute Engine | 7 | `modules/m09-terraform-for-compute-engine` | Lab |
 
 ## Troubleshooting, VM lifecycle and cost
 
