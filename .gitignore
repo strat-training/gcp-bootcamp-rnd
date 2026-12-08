@@ -1,0 +1,8 @@
+# Claude Code local config, commands and settings
+.claude/
+
+# graphify output (root and nested, e.g. modules/graphify-out)
+graphify-out/
+
+# macOS
+.DS_Store
