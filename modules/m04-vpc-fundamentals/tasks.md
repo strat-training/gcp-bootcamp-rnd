@@ -2,7 +2,7 @@
 
 **Objective:** Describe the relationship between a VPC, a subnet, a route and a VM network interface; distinguish the network attachment of a VM in each supplied subnet; understand the dependencies that affect connectivity; and troubleshoot a failed connection between VMs with the structured approach.
 
-> There is no solutions file for this stage. This checklist guides the work. It does not contain it. The Deliverable list, the trainer-supplied inputs and the "Still open" questions stay in `brief.md`, and the write-up is `write-up-template.md`.
+> There is no solutions file for this stage. This checklist guides the work. It does not contain it. The Deliverable list, the Inputs constraint and the "Still open" questions stay in `brief.md`, and the write-up is `write-up-template.md`.
 
 ## ID scheme
 
@@ -38,23 +38,23 @@
 ### Lab 4.1: Compare VM network attachment in the existing subnets
 
 - [ ] **B-4.1.1** (Lab 4.1, step 1). Review the supplied `bootcamp-vpc` and record the CIDR ranges and region of `bootcamp-public` and `bootcamp-private`, where permissions allow.
-- [ ] **B-4.1.2** (Lab 4.1, step 2). Create one temporary VM in `bootcamp-public` and one in `bootcamp-private`, using only the approved machine type and boot disk settings, named and labelled as the stack constraints require.
+- [ ] **B-4.1.2** (Lab 4.1, step 2). Create one temporary VM in `bootcamp-public` and one in `bootcamp-private`, using a general-purpose machine type and boot disk size chosen by cost and usage, named and labelled as the stack constraints require.
 - [ ] **B-4.1.3** (Lab 4.1, step 3). For each VM, inspect the network interface, subnet, internal IP, zone and external IP setting.
 - [ ] **B-4.1.4** (Lab 4.1, step 4). Compare the two VMs' network attachments and explain which subnet each internal IP belongs to.
 - [ ] **B-4.1.5** (Lab 4.1, step 5, optional, only with read access). Review the available routes and firewall configuration.
 - [ ] **B-4.1.6** (Lab 4.1, step 6, optional, only if the existing firewall configuration permits it). Attempt a connectivity test between the VMs. If it fails, identify which dependency may be responsible, applying identify, scope, inspect, test and verify to the result.
 - [ ] **B-4.1.7** (Lab 4.1, step 7). Delete both VMs and their boot disks before ending the lab, then verify that neither instance remains and that no standalone disk or static external IP address was left behind.
-- [ ] **B-4.1.8** (Lab 4.1, step 8). Work through the trainer-provided connectivity scenario, applying identify, scope, inspect, test and verify, and name the layer to investigate first.
+- [ ] **B-4.1.8** (Lab 4.1, step 8). Work through a connectivity scenario contrasting internal and external IP connectivity, taken from the two VMs or from a documented example, applying identify, scope, inspect, test and verify, and name the layer to investigate first.
 
 ## Verify
 
 ### Lab 4.1: Compare VM network attachment in the existing subnets
 
 - [ ] **V-4.1.1** checks **DoD-4.1.1**. Confirm the CIDR range and region of `bootcamp-public` and `bootcamp-private` were recorded, where permissions allowed. Validates: R-01, R-02, R-05; B-4.1.1.
-- [ ] **V-4.1.2** checks **DoD-4.1.2**. Confirm one temporary VM was created in each supplied subnet using only the approved machine type and boot disk settings. Validates: R-01, R-05; B-4.1.2.
+- [ ] **V-4.1.2** checks **DoD-4.1.2**. Confirm one temporary VM was created in each supplied subnet using a general-purpose machine type and boot disk size the trainee chose by cost and usage. Validates: R-01, R-05; B-4.1.2.
 - [ ] **V-4.1.3** checks **DoD-4.1.3**. Confirm each VM's name and labels meet the naming and label constraints in the brief. Validates: B-4.1.2.
 - [ ] **V-4.1.4** checks **DoD-4.1.4**. Confirm the trainee states each VM's subnet, internal IP, zone and external IP setting, and explains which subnet each internal IP belongs to. Validates: R-02, R-05; B-4.1.3, B-4.1.4.
 - [ ] **V-4.1.5** checks **DoD-4.1.5**. Confirm the trainee describes how a VPC, a subnet, a route and a VM network interface relate. Validates: R-01, R-03; B-4.1.3, B-4.1.5.
 - [ ] **V-4.1.6** checks **DoD-4.1.6**. Confirm the trainee identifies the dependencies that affect connectivity between the two VMs. A failed connectivity test is acceptable evidence when its likely dependency is explained, and connectivity success is not required. Steps 5 and 6 are optional, so the evidence may come from either of them, or from the trainee's research if neither was possible. Validates: R-03, R-05, R-06; B-4.1.5, B-4.1.6.
 - [ ] **V-4.1.7** checks **DoD-4.1.7**. Confirm both VMs and their boot disks are deleted, and that the trainee verified neither instance remains and no standalone disk or static external IP address was left behind. Validates: B-4.1.7.
-- [ ] **V-4.1.8** checks **DoD-4.1.8**. Confirm the identify, scope, inspect, test and verify approach was applied to the trainer-provided connectivity scenario, and that the trainee explains how internal and external IP connectivity differ. Validates: R-02, R-06; B-4.1.8.
+- [ ] **V-4.1.8** checks **DoD-4.1.8**. Confirm the identify, scope, inspect, test and verify approach was applied to a connectivity scenario the trainee sourced, and that the trainee explains how internal and external IP connectivity differ. Validates: R-02, R-06; B-4.1.8.

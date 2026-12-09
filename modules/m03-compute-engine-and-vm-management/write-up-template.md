@@ -8,19 +8,19 @@
 
 **Repository:** [Link here]
 **Overview:** [One or two sentences, in the trainee's own words, on what was built in this stage]
-**Deliverable:** The VM's description output before deletion, the post-deletion verification output and the worked VM scenarios, with this write-up as the companion
+**Deliverable:** The VM's description output before deletion, the post-deletion verification output, the worked VM examples with their sources and the cost example, with this write-up as the companion
 
 *   **DoD-3.1.3:** The VM's description output, trimmed to the name, labels, zone, machine type, status, boot disk, network interface, subnet and internal IP fields, with a line on what each tells the reader.
     *   *Output/Evidence:*
 *   **DoD-3.1.5:** The output after deletion showing the VM and its boot disk are gone, and that no standalone disk or static external IP address remains.
     *   *Output/Evidence:*
-*   **DoD-3.1.7:** For each VM scenario, the error, what was identified, scoped, inspected, tested and verified, and the layer to investigate first.
+*   **DoD-3.1.7:** For each VM example, its source, the error, what was identified, scoped, inspected, tested and verified, and the layer to investigate first.
     *   *Output/Evidence:*
 
 ## 2. How to build it (teach it to the next trainee)
 > Write a guide covering the scope below, in the order the work was tackled and with the reason for that order. Use the trainee's own output and logs to show reasoning, not just a list of commands. Assume the reader is a peer who has not started this stage yet.
 
-**Guide scope:** from an approved zone and machine type to a described VM deleted with its boot disk and verified gone, then on to worked VM error scenarios and a billing example
+**Guide scope:** from a chosen zone and machine type to a described VM deleted with its boot disk and verified gone, then on to worked VM error examples and a cost example
 
 ## 3. Decisions & Core Concepts
 > This section covers the *why* behind the build and the theory applied.
@@ -28,14 +28,14 @@
 **Key Decisions**
 > Design choices and trade-offs, including any alternative that was considered and rejected.
 
-*   **Which VM settings were fixed by the approved configuration, which were left to the trainee, and how was each choice justified?:**
+*   **Which VM settings did the trainee choose, and how was each choice justified by cost and usage?:**
 *   **What does each network interface field in the described VM (subnet, internal IP, external IP setting) say about how the VM can be reached?:**
 *   **What does each lifecycle action (stop, restart, delete) change for the VM, its boot disk and its billing, and which components keep incurring charges after a stop?:**
 
 **Concepts Applied**
 > Pick 2 to 3 of the ideas below. Explain each in the trainee's own words, based on how it was actually used in this stage, as if teaching someone who has never seen it.
 
-**Ideas this stage covers:** machine families and machine types, images and operating system selection, VM metadata and startup scripts, VM provisioning errors, unavailable zones and quotas, resource labels and naming conventions, or reading a sample billing example.
+**Ideas this stage covers:** machine families and machine types, images and operating system selection, VM metadata and startup scripts, VM provisioning errors, unavailable zones and quotas, resource labels and naming conventions, or building a cost example from public pricing information.
 
 ## 4. AI Collaboration Log
 > Be specific, and answer each prompt below in as many lines as it needs. Only if no AI was used at all, say so in one line and skip the rest.

@@ -10,7 +10,7 @@
 **Overview:** [One or two sentences, in the trainee's own words, on what was built in this stage]
 **Deliverable:** The annotated Cloud Run request path, the VM-versus-serverless comparison and the requirement-to-service table, with this write-up as the companion
 
-*   **DoD-02:** The annotated request path to a Cloud Run service, based on the trainer-provided diagram.
+*   **DoD-02:** The annotated request path to a Cloud Run service, on an architecture diagram the trainee sourced, with its source.
     *   *Output/Evidence:*
 *   **DoD-05:** The table matching each business requirement to a service, with the reason and what ruled the alternatives out.
     *   *Output/Evidence:*

@@ -14,23 +14,23 @@ The trainee can create a temporary VM in the existing public subnet, identify it
 | Disks, IP addresses and network interfaces | Boot disks and persistent disks; VM regions and zones; internal and external IP addresses; network interfaces | Which parts of a VM are removed with it and which can outlive it, and how does a network interface get an internal address, an external address, or both? |
 | Metadata, startup scripts and service accounts | VM metadata and startup scripts (introductory); service accounts attached to VM instances (conceptual) | What are metadata and startup scripts used for on a VM, and which identity does a VM act as? |
 | VM lifecycle and cleanup | VM lifecycle: create, start, stop, restart, delete; stopping versus deleting; VM-related components that can continue to incur charges; reviewing the instance and its boot disk before and after deletion; basic `gcloud` commands for Compute Engine instance management | How do the lifecycle states differ in what is kept and what is billed, which VM-related components can keep incurring charges after a stop, and what is checked before and after a delete? |
-| Connecting to a VM | Connecting to Linux VMs; secure access with Identity-Aware Proxy (IAP), where supported and preconfigured; VM startup and connection problems | Which connection methods are available to a VM that has no external IP, and what is checked first when a connection fails? |
+| Connecting to a VM | Connecting to Linux VMs; secure ways to connect to a VM that has no external IP; VM startup and connection problems | Which connection methods are available to a VM that has no external IP, which of them is the most secure and why, and what is checked first when a connection fails? |
 | Provisioning errors and naming | VM provisioning errors; unavailable zones; region and zone selection mistakes; quotas and resource limits (introductory); resource labels and naming conventions | How do an unavailable zone, a quota limit and a wrong region or zone each show up when a VM is created, and how do labels and naming conventions help identify who owns a resource? |
-| VM cost | Cost considerations: machine type, disk size and type, uptime, external IP use; reading a sample billing example | Which VM settings move the cost the most, and which of them can be decided before the VM is created? |
+| VM cost | Cost considerations: machine type, disk size and type, uptime, external IP use; building a cost example from public pricing information | Which VM settings move the cost the most, and which of them can be decided before the VM is created? |
 
 ## Stack constraints
 
 | Constraint | Detail |
 | --- | --- |
-| Project and region | Project `sandbox-cloud-450205`; region Singapore (`asia-southeast1`); a zone in that region approved by the instructor |
+| Project and region | Project `sandbox-cloud-450205`; region Singapore (`asia-southeast1`); any zone in that region (the default is `asia-southeast1-a`) |
 | Network | The existing VPC `bootcamp-vpc` and subnet `bootcamp-public` only |
-| VM | One temporary VM; only the administrator-approved machine type; Debian 12; the smallest approved standard boot disk, set to auto-delete with the VM |
-| External access | No external IP and no static external IP address. SSH, IAP and internet egress are not assumed to be configured, so only the approved access method is used |
+| VM | One temporary VM; a general-purpose machine type the trainee chooses by cost and usage (the brief names none); Debian 12; a standard boot disk whose size the trainee chooses by cost and usage, set to auto-delete with the VM |
+| External access | No external IP and no static external IP address. No connection method and no internet egress is assumed to be configured, so the trainee connects only where the method they found is already in place and changes no firewall or IAM setting |
 | Not permitted | Creating or changing VPCs, subnets, routes, firewall rules, IAM roles, service accounts or static IP addresses; GPUs, Local SSDs, additional disks, snapshots or reservations; changing firewall or IAM settings when access is unavailable |
 | Naming | Every resource name starts with the trainee's surname and first name in lowercase, joined by a hyphen, for example `tumnog-toni-public-vm`. A name of more than one word, or with accents or apostrophes, is written in lowercase without accents or apostrophes and with its words joined by hyphens, for example `de-la-cruz-maria`. Where two trainees would share an identifier, the trainer assigns a numeric suffix such as `-2` |
 | Labels | Every VM carries the labels `projectcode: cloud-bootcamp` and `owner:` the trainee's surname and first name in lowercase, joined by a hyphen |
-| Inputs | Trainer-provided scenarios for a VM provisioning error, an unavailable zone and a VM connection problem, and a sample billing example |
-| Cost | A VM in Singapore is sandbox-funded, potentially billable usage and is not Always Free. No VM is left running beyond the lab |
+| Inputs | None from the trainer. The trainee finds a documented example of each of a VM provisioning error, an unavailable zone and a VM connection problem, and builds a cost example for the VM from public pricing information, citing each source |
+| Cost | A VM in Singapore is sandbox-funded, potentially billable usage and is not Always Free. A trainee may run up to two VMs at once. No VM is left running beyond the lab |
 | Cleanup | The VM is deleted, not stopped. Only the VM created for this lab is deleted, and no resource the trainee did not create |
 
 ## Labs
@@ -40,29 +40,27 @@ The trainee can create a temporary VM in the existing public subnet, identify it
 | Step | What the trainee does |
 | --- | --- |
 | 1 | Confirms the active project is `sandbox-cloud-450205`. |
-| 2 | Selects an instructor-approved zone in `asia-southeast1`. |
-| 3 | Creates one temporary Compute Engine VM using the machine type and boot disk configuration approved by the sandbox administrator, named and labelled as the stack constraints require. |
+| 2 | Selects a zone in `asia-southeast1` (any zone is acceptable, and the default is `asia-southeast1-a`). |
+| 3 | Chooses a general-purpose machine type and a boot disk size based on cost and usage, and creates one temporary Compute Engine VM with them, named and labelled as the stack constraints require. |
 | 4 | Attaches the VM to the existing VPC `bootcamp-vpc` and subnet `bootcamp-public`. |
 | 5 | Reviews the VM's details in the console or from the command line: zone, machine type, status, boot disk, network interface, subnet and internal IP address. |
-| 6 | (Optional, only if a pre-approved access method is available) Connects to the VM using that method. |
+| 6 | Researches the most secure way to connect to the VM and states the method with the reasons. Where that method is already in place, connects with it, changing no firewall or IAM setting. |
 | 7 | Reviews the VM and its boot disk, deletes the VM before ending the lab, and verifies that the boot disk is also removed. |
-| 8 | Works through the trainer-provided scenarios (a VM provisioning error, an unavailable zone and a VM connection problem), applying identify, scope, inspect, test and verify to each and naming the layer to investigate first. |
-| 9 | Reviews the sample billing example and explains which VM settings may affect cost. |
-| **Acceptance** | The VM was created in the approved zone, attached to `bootcamp-vpc` and `bootcamp-public`, with the approved machine type and boot disk settings.<br>The VM's name and labels meet the naming and label constraints.<br>The trainee identifies the VM's compute and network configuration from its described state: zone, machine type, status, boot disk, network interface, subnet and internal IP address.<br>The trainee explains the VM lifecycle: create, start, stop, restart and delete.<br>The VM is deleted, its boot disk is verified removed, and no standalone disk or static external IP address remains.<br>The trainee explains why stopping a VM differs from deleting it, and which VM-related components, such as boot disks or reserved resources, may still incur charges.<br>For each trainer-provided VM scenario, the trainee applies the identify, scope, inspect, test and verify approach and names the layer to investigate first.<br>The trainee explains from the sample billing example which VM settings may affect cost. |
+| 8 | Finds a documented example of each of a VM provisioning error, an unavailable zone and a VM connection problem, and works through each, applying identify, scope, inspect, test and verify to each and naming the layer to investigate first. |
+| 9 | Builds a cost example for the VM from public pricing information and explains which VM settings may affect cost. |
+| **Acceptance** | The VM was created in a zone in `asia-southeast1`, attached to `bootcamp-vpc` and `bootcamp-public`, with a general-purpose machine type and boot disk settings the trainee chose and justified by cost and usage.<br>The VM's name and labels meet the naming and label constraints.<br>The trainee identifies the VM's compute and network configuration from its described state: zone, machine type, status, boot disk, network interface, subnet and internal IP address.<br>The trainee explains the VM lifecycle: create, start, stop, restart and delete.<br>The VM is deleted, its boot disk is verified removed, and no standalone disk or static external IP address remains.<br>The trainee explains why stopping a VM differs from deleting it, and which VM-related components, such as boot disks or reserved resources, may still incur charges.<br>For each VM example the trainee sourced, the trainee applies the identify, scope, inspect, test and verify approach and names the layer to investigate first.<br>The trainee explains from a cost example they built which VM settings may affect cost.<br>The trainee names the most secure way to connect to the VM and explains why, and, where that method is already in place, connects with it without changing any firewall or IAM setting. |
 
 ## Deliverable
 
 - [ ] The VM's description output before deletion, showing its compute and network configuration and its labels
 - [ ] Output verifying the VM and its boot disk are gone after deletion
-- [ ] The worked troubleshooting of each trainer-provided VM scenario
-- [ ] The explanation of the sample billing example
+- [ ] The worked troubleshooting of each VM example, with its source
+- [ ] The cost example and the explanation of which VM settings may affect cost
+- [ ] The most secure connection method the trainee found, with the reasons and its source
 - [ ] The completed write-up
 
 ## Still open
 
 | Question | Who decides |
 | --- | --- |
-| Which zone in `asia-southeast1` is approved? | Trainer |
-| Which machine type, boot disk size and standard disk type are approved? | Sandbox administrator |
-| How many VMs may a trainee run at once, and what is the budget or usage allowance? | Sandbox administrator |
-| Which access method, if any, is approved for connecting to the VM? | Trainer and sandbox administrator |
+| What is the budget or usage allowance for each trainee? | Sandbox administrator |

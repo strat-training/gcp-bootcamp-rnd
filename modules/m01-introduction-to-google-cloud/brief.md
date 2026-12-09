@@ -21,11 +21,11 @@ The trainee can navigate the assigned GCP project, identify the configured proje
 
 | Constraint | Detail |
 | --- | --- |
-| Project and region | Project `sandbox-cloud-450205`; region Singapore (`asia-southeast1`) |
+| Project and region | Project `sandbox-cloud-450205`; region Singapore (`asia-southeast1`). The environment is already configured, so the trainee confirms the active project and does not set it |
 | Tools | Google Cloud Console, and Cloud Shell with the Google Cloud CLI |
 | Provisioning | None. No resource is created, and no API is enabled unless explicitly authorized |
-| Inputs | Trainer-provided sample errors for a wrong project, a wrong region or zone, and an API that is not enabled |
-| Billing | Permission to view or modify billing settings is not assumed. The trainer supplies the sandbox usage rules and a cost example |
+| Inputs | None from the trainer. The trainee triggers a wrong project error and a wrong region or zone error read-only in Cloud Shell, and finds a documented example of an API that is not enabled, citing the source of each. No API is enabled or disabled |
+| Billing | Permission to view or modify billing settings is not assumed. The trainer supplies the sandbox usage rules. The trainee builds the cost example from public Free Program and pricing information |
 
 ## Definition of done
 
@@ -35,18 +35,17 @@ The trainee can navigate the assigned GCP project, identify the configured proje
 | DoD-02 | Identifies the configured project and region from Cloud Shell configuration output. |
 | DoD-03 | Distinguishes a region from a zone, and explains the difference between a project, a region and a zone using the supplied environment. |
 | DoD-04 | Uses basic Cloud Shell identity and configuration commands and reads their output. |
-| DoD-05 | Explains, from the trainer-provided cost example and sandbox usage rules, which usage drives cost and where Free Tier limits do and do not apply. |
-| DoD-06 | Applies the identify, scope, inspect, test and verify approach to each trainer-provided sample error and names the layer to check first. |
+| DoD-05 | Explains, from a cost example the trainee builds and the sandbox usage rules, which usage drives cost and where Free Tier limits do and do not apply. |
+| DoD-06 | Applies the identify, scope, inspect, test and verify approach to each sample error the trainee sourced and names the layer to check first. |
 
 ## Deliverable
 
 - [ ] Redacted Cloud Shell output showing the authenticated identity, the configuration and the active project
 - [ ] A short note on project, region and zone, using the supplied environment
-- [ ] The worked troubleshooting of each trainer-provided sample error
+- [ ] The cost example and the explanation of which usage drives cost
+- [ ] The worked troubleshooting of each sample error, with its source
 - [ ] The completed write-up
 
 ## Still open
 
-| Question | Who decides |
-| --- | --- |
-| Is the trainee's environment already configured, or may the trainee set the active project? | Trainer |
+None. The source leaves no choice open for this stage.

@@ -8,13 +8,13 @@
 
 **Repository:** [Link here]
 **Overview:** [One or two sentences, in the trainee's own words, on what was built in this stage]
-**Deliverable:** The firewall example breakdowns, the traffic-flow worksheet, the traced SSH path and the worked failed-connection scenario, with this write-up as the companion
+**Deliverable:** The firewall example breakdowns, the traffic-flow cases, the traced SSH path and the worked failed-connection example with its source, with this write-up as the companion
 
-*   **DoD-01:** The breakdown of each firewall rule example into direction, source, target, protocol, port and action.
+*   **DoD-01:** The breakdown of each firewall rule example, with its source, into direction, source, target, protocol, port and action.
     *   *Output/Evidence:*
-*   **DoD-02:** The completed traffic-flow worksheet, with the allow or deny decision and the rule field that decided it for each connection.
+*   **DoD-02:** The traffic-flow cases the trainee wrote, with the allow or deny decision and the rule field that decided it for each connection.
     *   *Output/Evidence:*
-*   **DoD-08:** The failed SSH connection worked through identify, scope, inspect, test and verify, naming the first thing to check and why.
+*   **DoD-08:** The failed SSH connection example and its source, worked through identify, scope, inspect, test and verify, naming the first thing to check and why.
     *   *Output/Evidence:*
 
 ## 2. How to build it (teach it to the next trainee)
@@ -28,7 +28,7 @@
 **Key Decisions**
 > Design choices and trade-offs, including any alternative that was considered and rejected.
 
-*   **How did the trainee decide whether each sample connection should be allowed or denied, and which rule field decided it?:**
+*   **How did the trainee decide whether each traffic-flow case should be allowed or denied, and which rule field decided it?:**
 *   **How did the trainee separate a firewall failure from an IAM permission failure and from an SSH authentication failure, and which check came first in the failed-connection scenario?:**
 *   **Why does the traced path pass through IAP before OS Login, and what does each hop need in place?:**
 

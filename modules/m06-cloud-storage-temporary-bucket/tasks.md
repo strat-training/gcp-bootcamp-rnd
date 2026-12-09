@@ -2,7 +2,7 @@
 
 **Objective:** Create a basic private regional bucket, upload and download small objects, inspect object metadata, understand basic access controls and storage classes, clean up the bucket while recognizing the cost implications of location, storage class, operations and soft delete, and apply the structured troubleshooting approach to a sample bucket error.
 
-> There is no solutions file for this stage. This checklist guides the work. It does not contain it. The Deliverable list, the trainer-supplied input and the "Still open" questions stay in `brief.md`, and the write-up is `write-up-template.md`.
+> There is no solutions file for this stage. This checklist guides the work. It does not contain it. The Deliverable list, the Inputs constraint and the "Still open" questions stay in `brief.md`, and the write-up is `write-up-template.md`.
 
 ## ID scheme
 
@@ -22,7 +22,7 @@
 | 4. Access control and protection | R-04 | B-6.1.3, B-6.1.9 | V-6.1.1, V-6.1.6, V-6.1.9 |
 | 5. Soft delete and cost | R-05 | B-6.1.4, B-6.1.10, B-6.1.11 | V-6.1.1, V-6.1.7, V-6.1.8, V-6.1.9 |
 
-B-6.1.1 and B-6.1.12 apply across subjects rather than to a single one. V-6.1.9 lists every research task because the trainer-provided sample error can touch any subject in this stage.
+B-6.1.1 and B-6.1.12 apply across subjects rather than to a single one. V-6.1.9 lists every research task because the trainee-sourced sample error can touch any subject in this stage.
 
 ## Research
 
@@ -47,7 +47,7 @@ B-6.1.1 and B-6.1.12 apply across subjects rather than to a single one. V-6.1.9 
 - [ ] **B-6.1.9** (step 9). Explain why the bucket is private and why public access should not be enabled for this activity.
 - [ ] **B-6.1.10** (step 10). Delete the three objects individually, then delete the empty bucket. Delete only what was created for this lab.
 - [ ] **B-6.1.11** (step 11). Verify that the bucket is gone.
-- [ ] **B-6.1.12** (step 12). Work through the trainer-provided sample bucket error, applying identify, scope, inspect, test and verify, and name the layer to investigate first.
+- [ ] **B-6.1.12** (step 12). Work through a sample bucket error taken from the trainee's own lab (captured before cleanup) or from documentation, applying identify, scope, inspect, test and verify, and name the layer to investigate first.
 
 ## Verify
 
@@ -61,4 +61,4 @@ B-6.1.1 and B-6.1.12 apply across subjects rather than to a single one. V-6.1.9 
 - [ ] **V-6.1.6** checks **DoD-6.1.6**. Confirm the trainee explains why the bucket is private and why public access should not be enabled. Validates: R-04; B-6.1.9.
 - [ ] **V-6.1.7** checks **DoD-6.1.7**. Confirm the trainee explains the cost implications of location, storage class, operations and soft delete. Validates: R-02, R-05; B-6.1.3, B-6.1.4, B-6.1.10.
 - [ ] **V-6.1.8** checks **DoD-6.1.8**. Confirm the objects and the bucket are deleted and the bucket no longer appears in the project. Validates: R-05; B-6.1.10, B-6.1.11.
-- [ ] **V-6.1.9** checks **DoD-6.1.9**. Confirm the identify, scope, inspect, test and verify approach was applied to the trainer-provided sample bucket error, naming the layer to investigate first. Validates: R-01, R-02, R-03, R-04, R-05; B-6.1.12.
+- [ ] **V-6.1.9** checks **DoD-6.1.9**. Confirm the identify, scope, inspect, test and verify approach was applied to a sample bucket error the trainee sourced, naming the layer to investigate first. Validates: R-01, R-02, R-03, R-04, R-05; B-6.1.12.

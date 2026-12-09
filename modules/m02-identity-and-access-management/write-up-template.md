@@ -8,19 +8,19 @@
 
 **Repository:** [Link here]
 **Overview:** [One or two sentences, in the trainee's own words, on what was built in this stage]
-**Deliverable:** The completed worksheet, the IAM example analysis and the worked `Permission denied` diagnosis, with this write-up as the companion
+**Deliverable:** The written role-versus-permission comparison, the IAM example analysis and the worked `Permission denied` diagnosis, with this write-up as the companion
 
-*   **DoD-02:** The principal, role and scope identified for each trainer-provided IAM policy example.
+*   **DoD-02:** The principal, role and scope identified for each IAM policy example, with its source.
     *   *Output/Evidence:*
 *   **DoD-05:** The kinds of permissions identified for creating and deleting a VM and using an existing subnet, with where each applies.
     *   *Output/Evidence:*
-*   **DoD-06:** The `Permission denied` diagnosis worked through identify, scope, inspect, test and verify: the error text, the layer found (identity, role assignment or resource access) and the reasoning.
+*   **DoD-06:** The `Permission denied` diagnosis worked through identify, scope, inspect, test and verify: the example's source, the error text, the layer found (identity, role assignment or resource access) and the reasoning.
     *   *Output/Evidence:*
 
 ## 2. How to build it (teach it to the next trainee)
 > Write a guide covering the scope below, in the order the work was tackled and with the reason for that order. Use the trainee's own output and logs to show reasoning, not just a list of commands. Assume the reader is a peer who has not started this stage yet.
 
-**Guide scope:** from a blank worksheet to a reasoned diagnosis of a sample access failure
+**Guide scope:** from a blank page to a reasoned diagnosis of a sourced access failure
 
 ## 3. Decisions & Core Concepts
 > This section covers the *why* behind the build and the theory applied.
@@ -30,7 +30,7 @@
 
 *   **How did the trainee decide, for each example, which scope the role was granted at and what the principal can therefore reach below it?:**
 *   **Where did the trainee draw the line between a role and a permission, and between a user identity and a service account identity?:**
-*   **How did the trainee work the sample `Permission denied` error through identify, scope, inspect, test and verify to reach identity, role assignment or resource access?:**
+*   **How did the trainee work the `Permission denied` example through identify, scope, inspect, test and verify to reach identity, role assignment or resource access?:**
 
 **Concepts Applied**
 > Pick 2 to 3 of the ideas below. Explain each in the trainee's own words, based on how it was actually used in this stage, as if teaching someone who has never seen it.

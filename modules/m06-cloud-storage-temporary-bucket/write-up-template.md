@@ -14,7 +14,7 @@
     *   *Output/Evidence:*
 *   **DoD-6.1.8:** The output after deletion showing the bucket no longer appears in the project.
     *   *Output/Evidence:*
-*   **DoD-6.1.9:** The sample bucket error worked through identify, scope, inspect, test and verify, naming the layer investigated first and why.
+*   **DoD-6.1.9:** The sample bucket error and its source, worked through identify, scope, inspect, test and verify, naming the layer investigated first and why.
     *   *Output/Evidence:*
 
 ## 2. How to build it (teach it to the next trainee)

@@ -60,7 +60,7 @@ For the Day 7 Terraform lab only, trainees may also keep their Terraform state i
 
 Google Cloud's published Always Free Compute Engine offer covers one non-preemptible `e2-micro` VM per month in `us-west1`, `us-central1`, or `us-east1`, plus an allowance for standard persistent disk. Singapore (`asia-southeast1`) is not one of the eligible Compute Engine Always Free regions. Therefore, a VM deployed in the supplied Singapore subnets **must not be described as Always Free or assumed to cost nothing**. See the [Google Cloud Free Program – Free Tier details](https://docs.cloud.google.com/free/docs/free-cloud-features).
 
-For this bootcamp, short-lived Compute Engine provisioning is permitted because it is part of the approved sandbox training activity. Treat it as **sandbox-funded / potentially billable usage**, not as guaranteed Always Free usage. Before training, the sandbox administrator must confirm the approved machine type, boot disk settings, per-learner VM limit, and budget or usage allowance. Do not select a larger machine type or leave a VM running beyond the scheduled lab.
+For this bootcamp, short-lived Compute Engine provisioning is permitted because it is part of the approved sandbox training activity. Treat it as **sandbox-funded / potentially billable usage**, not as guaranteed Always Free usage. Before training, the sandbox administrator must confirm the budget or usage allowance. Each learner may run up to two VMs at once. Learners choose a general-purpose machine type and boot disk size based on cost and usage, and the trainer does not give an exact machine type. Do not select a larger machine type than the lab needs or leave a VM running beyond the scheduled lab.
 
 Deleting a VM after the lab limits ongoing charges, but it does not erase the charges accumulated while the VM and its attached resources existed. Google Cloud notes that deleting a VM stops charges for the instance and attached resources, except for resources that are preserved or separately reserved. See [Delete a Compute Engine instance](https://docs.cloud.google.com/compute/docs/instances/deleting-instance) and [Compute Engine VM pricing](https://cloud.google.com/products/compute/pricing).
 
@@ -71,13 +71,13 @@ Apply these rules to every live VM lab:
 - Use only the project `sandbox-cloud-450205`.
 - Use only the existing VPC `bootcamp-vpc` and one of the supplied subnets.
 - Use a zone in `asia-southeast1` that the instructor has approved.
-- Use only the machine type explicitly approved by the sandbox administrator. Do not assume `e2-micro` is Always Free in Singapore.
+- Choose a general-purpose machine type based on cost and usage; the trainer does not give an exact type. Do not assume `e2-micro` is Always Free in Singapore.
 - Use the smallest approved boot disk configuration and a standard disk type, unless the administrator specifies otherwise.
 - Create only the number of VMs required by the current exercise. Do not leave idle VMs running between lab sessions.
 - Do not add GPUs, Local SSDs, additional persistent disks, snapshots, reservations, or static external IP address resources.
 - Do not configure an external IP for routine labs. The Day 7 Terraform comparison lab is the only planned exception: the `bootcamp-public` VM receives an ephemeral external IP, and the `bootcamp-private` VM must have no external IP. The instructor and sandbox administrator must approve this temporary public IP because external IPv4 usage can incur charges. Do not reserve a static external IP address.
 - Do not create or change firewall rules, routes, IAM roles, or service accounts to enable remote access.
-- Do not assume SSH, IAP, internet egress, or public reachability is configured. The Day 7 IAP + OS Login lab can run only after the administrator has prepared the required IAP firewall rule, API availability, and IAM access. Use only the approved connection method.
+- Do not assume SSH, IAP, internet egress, or public reachability is configured. The Day 7 IAP + OS Login lab can run only after the administrator has prepared the required IAP firewall rule, API availability, and IAM access. Connect only by a method that is already in place.
 - Start every resource name with the trainee's surname and first name in lowercase, joined by a hyphen, for example `tumnog-toni-public-vm`, so each trainee's resources are identifiable in the shared project. A name of more than one word, or with accents or apostrophes, is written in lowercase without accents or apostrophes and with its words joined by hyphens, for example `de-la-cruz-maria`. Where two trainees would share an identifier, the trainer assigns a numeric suffix such as `-2`.
 - Label every VM `projectcode: cloud-bootcamp` and `owner: <surname>-<first-name>`, where `<surname>-<first-name>` is the trainee's surname and first name in lowercase, joined by a hyphen.
 - Set the VM boot disk to auto-delete with the instance.
@@ -112,7 +112,7 @@ Trainees may inspect the supplied network and subnet information where their per
 | Day | Training focus | Modules | Hands-on emphasis |
 |---|---|---|---|
 | **Day 1** | Google Cloud fundamentals and IAM | Modules 1–2 | Navigate the assigned project, use Cloud Shell / `gcloud`, interpret IAM examples, and understand required access. Learn the structured troubleshooting approach and apply it to sample project, region, API, and `Permission denied` errors. No resource provisioning. |
-| **Day 2** | Compute Engine fundamentals, VM lifecycle, and cost | Module 3 | Create, inspect, and delete one temporary VM in `bootcamp-public`. Work through sample VM provisioning and connection errors, review what continues to incur charges, and read a sample billing example. |
+| **Day 2** | Compute Engine fundamentals, VM lifecycle, and cost | Module 3 | Create, inspect, and delete one temporary VM in `bootcamp-public`. Work through documented VM provisioning and connection errors, review what continues to incur charges, and build a cost example for the VM. |
 | **Day 3** | VPC and subnet fundamentals | Module 4 | Review the supplied network and create temporary VMs in the supplied public and private subnets to compare network interfaces. Delete both VMs. Troubleshoot a failed or blocked connection with the structured approach. |
 | **Day 4** | Firewall rules and secure connectivity | Module 5 | Read and reason about firewall examples and connection paths. Inspect existing configuration only where read access is available. No network changes. Troubleshoot a sample failed SSH connection by working through firewall rules and IAP prerequisites. |
 | **Day 5** | Cloud Storage and common GCP services | Modules 6–7 | Create one small private Cloud Storage bucket, upload/download a maximum of 5 MB of sample objects, inspect metadata, then delete the objects and bucket. Work through a sample bucket error with the structured approach. Review other GCP services conceptually only. |
@@ -127,7 +127,7 @@ Troubleshooting, VM lifecycle, and cost awareness are not taught as a separate m
 |---|---|---|---|
 | 1 | 1 | The structured approach; wrong project, wrong region or zone, and API not enabled errors | Billing concepts, budgets, and Free Tier limits |
 | 1 | 2 | IAM: `Permission denied` errors | None |
-| 2 | 3 | VM provisioning errors, unavailable zones, quotas, and VM startup and connection problems | Stopping vs. deleting, components that keep incurring charges, reviewing the instance and boot disk before and after deletion, labels and naming, and a sample billing example |
+| 2 | 3 | VM provisioning errors, unavailable zones, quotas, and VM startup and connection problems | Stopping vs. deleting, components that keep incurring charges, reviewing the instance and boot disk before and after deletion, labels and naming, and a cost example the trainee builds |
 | 3 | 4 | Network: routing, internal vs. external IP connectivity, and firewall dependencies | Cleanup of two VMs, with no standalone disk or static external IP left behind |
 | 4 | 5 | Access: firewall rules, IAP prerequisites, IAM, and OS Login | None |
 | 5 | 6 | Storage: a sample bucket operation error | Soft delete, what continues to incur charges after a delete, and cleanup verification |
@@ -171,10 +171,10 @@ Troubleshooting, VM lifecycle, and cost awareness are not taught as a separate m
 - Navigate the assigned project in the Google Cloud console.
 - Confirm the active project ID is `sandbox-cloud-450205`.
 - Open Cloud Shell and run basic identity and configuration commands such as `gcloud auth list`, `gcloud config list`, and `gcloud config get-value project`.
-- Set the active project only if the trainee's environment is not already configured and the trainer permits it.
+- The trainee's environment is already configured, so confirm the active project rather than setting it.
 - Explain the difference between a project, region, and zone using the supplied training environment.
-- Review the sandbox usage rules and a trainer-provided cost example. Do not assume trainees have permission to view or modify billing settings.
-- Work through instructor-provided sample errors for a wrong project, a wrong region or zone, and an API that is not enabled. Apply identify, scope, inspect, test, and verify, and name the layer to check first. Do not enable any API.
+- Review the sandbox usage rules and build a cost example from public Free Program and pricing information. Do not assume trainees have permission to view or modify billing settings.
+- Source and work through examples of a wrong project, a wrong region or zone, and an API that is not enabled (trigger the first two read-only in Cloud Shell, and take the API example from the documentation). Apply identify, scope, inspect, test, and verify, and name the layer to check first. Do not enable or disable any API.
 
 **Expected learning outcome:** Trainees can navigate their assigned GCP project, identify the configured project and region, distinguish regions from zones, and use basic Cloud Shell / `gcloud` commands. They can also apply a structured troubleshooting approach to basic project, region, zone, and API errors.
 
@@ -205,10 +205,10 @@ Troubleshooting, VM lifecycle, and cost awareness are not taught as a separate m
 
 **Guided practice**
 
-- Review instructor-provided IAM policy examples and identify the principal, role, and scope.
-- Use a worksheet to distinguish a role from an individual permission.
+- Review IAM policy examples taken from the IAM documentation, or from the project's own policy where it is readable, and identify the principal, role, and scope.
+- Write a comparison that distinguishes a role from an individual permission.
 - Discuss the permissions required to create and delete a VM and use an existing subnet.
-- Work through a sample `Permission denied` scenario using the identify, scope, inspect, test, and verify approach from Module 1, and identify whether the issue relates to identity, role assignment, or resource access.
+- Work through a documented `Permission denied` example using the identify, scope, inspect, test, and verify approach from Module 1, and identify whether the issue relates to identity, role assignment, or resource access.
 - Do not create or modify IAM roles, service accounts, keys, or project-level policies.
 
 **Expected learning outcome:** Trainees can explain how GCP IAM controls access, recognize common principal types, understand role inheritance, and identify the kinds of permissions required for VM provisioning and cleanup. They can also troubleshoot a `Permission denied` error with the structured approach.
@@ -249,37 +249,37 @@ Troubleshooting, VM lifecycle, and cost awareness are not taught as a separate m
 - VM provisioning errors, including unavailable zones and region and zone selection mistakes
 - Quotas and resource limits (introductory overview)
 - Basic `gcloud` commands for Compute Engine instance management
-- Reading a sample billing example and linking charges to VM settings
+- Building a cost example and linking charges to VM settings
 
 **Guided hands-on lab: Create and decommission a VM in the existing public subnet**
 
 1. Confirm the active project is `sandbox-cloud-450205`.
-2. Select an instructor-approved zone in `asia-southeast1`.
-3. Create one temporary Compute Engine VM using the machine type and boot disk configuration approved by the sandbox administrator. Name and label it as the VM provisioning guardrails require.
+2. Select a zone in `asia-southeast1`. Any zone is acceptable, and the default is `asia-southeast1-a`.
+3. Choose a general-purpose machine type and a boot disk size based on cost and usage, then create one temporary Compute Engine VM with them. Name and label it as the VM provisioning guardrails require.
 4. Attach the VM to the existing VPC `bootcamp-vpc` and subnet `bootcamp-public`.
 5. Do not create a VPC, subnet, route, firewall rule, IAM role, service account, or static IP address.
 6. Review the VM details in the Console or with `gcloud compute instances describe`: zone, machine type, status, boot disk, labels, network interface, subnet, and internal IP address.
-7. If a pre-approved access method is available, use it to connect. Do not change firewall rules or IAM settings if access is unavailable.
+7. Research the most secure way to connect to the VM and explain why. If that method is already in place, use it to connect. Do not change firewall rules or IAM settings if access is unavailable.
 8. Review the instance and its boot disk, then delete the VM before ending the lab. Delete only the VM created for this lab. Ensure the boot disk is configured to auto-delete and verify that it is removed.
-9. Work through instructor-provided scenarios involving VM provisioning errors, unavailable zones, and VM connectivity. Apply identify, scope, inspect, test, and verify, and name the likely layer to investigate first in each.
-10. Review a sample billing example and explain which VM settings may affect cost. Explain why stopping a VM is not the same as deleting it.
+9. Find documented examples of VM provisioning errors, unavailable zones, and VM connectivity problems, and work through them. Apply identify, scope, inspect, test, and verify, and name the likely layer to investigate first in each.
+10. Build a cost example for the VM from public pricing information and explain which VM settings may affect cost. Explain why stopping a VM is not the same as deleting it.
 
 **Illustrative `gcloud` command**
 
-The following is a template. Replace the zone and machine type with values approved by the instructor, and `<surname>-<first-name>` with the trainee's surname and first name in lowercase, joined by a hyphen. Do not add an external IP unless explicitly authorized.
+The following is a template. Replace the zone and machine type with the trainee's choices (any zone in `asia-southeast1`, default `asia-southeast1-a`, and a general-purpose machine type; the trainer does not supply an exact type), and `<surname>-<first-name>` with the trainee's surname and first name in lowercase, joined by a hyphen. Do not add an external IP unless explicitly authorized.
 
 ```bash
 gcloud compute instances create <surname>-<first-name>-public-vm \
   --project=sandbox-cloud-450205 \
-  --zone=<APPROVED_ZONE_IN_ASIA_SOUTHEAST1> \
-  --machine-type=<TRAINER_APPROVED_MACHINE_TYPE> \
+  --zone=<CHOSEN_ZONE_IN_ASIA_SOUTHEAST1> \
+  --machine-type=<CHOSEN_GENERAL_PURPOSE_MACHINE_TYPE> \
   --network=bootcamp-vpc \
   --subnet=bootcamp-public \
   --no-address \
   --image-family=debian-12 \
   --image-project=debian-cloud \
   --boot-disk-type=pd-standard \
-  --boot-disk-size=<APPROVED_SIZE_GB> \
+  --boot-disk-size=<CHOSEN_SIZE_GB> \
   --labels=projectcode=cloud-bootcamp,owner=<surname>-<first-name>
 ```
 
@@ -288,7 +288,7 @@ Inspect the VM:
 ```bash
 gcloud compute instances describe <surname>-<first-name>-public-vm \
   --project=sandbox-cloud-450205 \
-  --zone=<APPROVED_ZONE_IN_ASIA_SOUTHEAST1>
+  --zone=<CHOSEN_ZONE_IN_ASIA_SOUTHEAST1>
 ```
 
 Delete the VM and its boot disk after the exercise:
@@ -296,7 +296,7 @@ Delete the VM and its boot disk after the exercise:
 ```bash
 gcloud compute instances delete <surname>-<first-name>-public-vm \
   --project=sandbox-cloud-450205 \
-  --zone=<APPROVED_ZONE_IN_ASIA_SOUTHEAST1> \
+  --zone=<CHOSEN_ZONE_IN_ASIA_SOUTHEAST1> \
   --delete-disks=boot
 ```
 
@@ -338,13 +338,13 @@ gcloud compute instances delete <surname>-<first-name>-public-vm \
 **Guided hands-on lab: Compare VM network attachment in the existing subnets**
 
 1. Review the supplied `bootcamp-vpc` and record the CIDR ranges and region of `bootcamp-public` and `bootcamp-private`, where permissions allow.
-2. Create one temporary VM in `bootcamp-public` and one temporary VM in `bootcamp-private`, named for example `<surname>-<first-name>-public-vm` and `<surname>-<first-name>-private-vm`. Label both VMs as the VM provisioning guardrails require. Use only the approved machine type and boot disk settings.
+2. Create one temporary VM in `bootcamp-public` and one temporary VM in `bootcamp-private`, named for example `<surname>-<first-name>-public-vm` and `<surname>-<first-name>-private-vm`. Label both VMs as the VM provisioning guardrails require. Use a general-purpose machine type and boot disk size chosen by cost and usage.
 3. For each VM, inspect the network interface, subnet, internal IP, zone, and external IP setting.
 4. Compare the two VMs' network attachments and explain which subnet each internal IP belongs to.
 5. Review available routes and firewall configuration only if the trainee has read access. Do not create or modify routes, firewall rules, network tags, or IAM settings.
 6. A connectivity test between the VMs may be attempted only if the existing firewall configuration permits it. A failed test is acceptable learning evidence: trainees should identify which network path or firewall dependency may be responsible, without changing the configuration. Apply identify, scope, inspect, test, and verify to the result.
 7. Delete both VMs and their boot disks before ending the lab. Verify that neither instance remains and that no standalone disk or static external IP address was left behind.
-8. Work through an instructor-provided VM connectivity scenario that contrasts internal and external IP connectivity. Apply identify, scope, inspect, test, and verify, and name the likely layer to investigate first.
+8. Work through a VM connectivity scenario that contrasts internal and external IP connectivity, taken from the two VMs in this lab or from a documented example. Apply identify, scope, inspect, test, and verify, and name the likely layer to investigate first.
 
 **Important:** The subnet labels do not guarantee that one VM is internet-accessible or that traffic between the VMs is permitted. Do not make connectivity success a pass/fail requirement for this guided exercise.
 
@@ -393,11 +393,11 @@ gcloud compute instances delete <surname>-<first-name>-public-vm \
 
 **Guided practice – read and reason about network policy; do not modify it**
 
-- Review instructor-provided firewall rule examples and identify direction, source, target, protocol, port, and action.
-- Use a traffic-flow worksheet to decide whether a sample connection should be allowed or denied.
+- Review firewall rule examples taken from the VPC firewall documentation, or from the project's existing rules where read access is available, and identify direction, source, target, protocol, port, and action.
+- Write traffic-flow cases and decide whether each connection should be allowed or denied.
 - If read permissions are available, inspect the existing firewall rules that apply to the temporary VMs. Do not assume that an IAP rule already exists.
 - Compare an IAM permission failure with a network firewall failure.
-- Work through a sample failed SSH connection using the identify, scope, inspect, test, and verify approach, and decide which of the IAP prerequisites, firewall rules, IAM permissions, or OS Login to check first.
+- Work through a failed SSH connection example taken from the documentation, using the identify, scope, inspect, test, and verify approach, and decide which of the firewall rules, IAM permissions, IAP prerequisites, or OS Login to check first.
 - Trace the secure SSH path: trainee workstation → IAP TCP forwarding → VM internal IP:22 → OS Login authentication.
 - Explain why a private VM without an external IP can still be reached through IAP when the required firewall and IAM prerequisites are in place.
 - Do not create, modify, or delete firewall rules, routes, or IAM permissions.
@@ -465,7 +465,7 @@ gcloud compute instances delete <surname>-<first-name>-public-vm \
 9. Explain why the bucket is private and why public access should not be enabled for this activity.
 10. Delete the three objects individually, then delete the empty bucket.
 11. Verify that the bucket is gone. The instructor should also verify that no bucket or live objects remain for the trainee.
-12. Work through an instructor-provided sample error from a bucket operation, such as a permission or policy error. Apply identify, scope, inspect, test, and verify, and name the likely layer to investigate first.
+12. Work through a sample error from a bucket operation, taken from this lab (captured before cleanup) or from the Cloud Storage documentation, such as a permission or policy error. Apply identify, scope, inspect, test, and verify, and name the likely layer to investigate first.
 
 **Illustrative `gcloud` commands**
 
@@ -554,9 +554,9 @@ The `--soft-delete-duration=0` setting is appropriate only for disposable traini
 
 **Learning activities – no deployment or resource inspection**
 
-- Use instructor-provided architecture diagrams to identify the request path to a Cloud Run service.
-- Compare a VM-based workload with a serverless workload using sample scenarios.
-- Review sample Cloud Run configuration screenshots or YAML supplied by the instructor.
+- Use architecture diagrams from the Google Cloud Architecture Center to identify the request path to a Cloud Run service.
+- Compare a VM-based workload with a serverless workload using scenarios taken from public case studies.
+- Review a sample Cloud Run configuration (YAML or screenshots) taken from the Cloud Run documentation.
 - Match simple business requirements to Cloud SQL, Firestore, BigQuery, Pub/Sub, Cloud Run, or GKE.
 - Compare managed services with self-managed software on Compute Engine.
 - Discuss which services require additional setup, APIs, permissions, or cost review before use. Identify the error that would appear if a required API were not enabled.
@@ -697,7 +697,7 @@ Trainees are not allowed to create or modify firewall rules or IAM bindings. The
 4. **OS Login is enabled on each VM.** The Terraform configuration sets instance metadata `enable-oslogin = "TRUE"` on both instances.
 5. **IAM permissions are pre-granted** to the trainee identities. At minimum, confirm the appropriate permissions for VM creation/deletion and subnet use, IAP TCP forwarding (`roles/iap.tunnelResourceAccessor`), and OS Login (`roles/compute.osLogin`). If the VMs have an attached service account, grant the required `roles/iam.serviceAccountUser` permission on that service account. Use the least-privilege access approved by the sandbox administrator.
 6. The administrator has approved the ephemeral external IPv4 address on the public VM and the expected sandbox cost. Do not reserve a static external IP.
-7. The approved zone, machine type, and boot disk size/type are documented for the learners.
+7. Trainees choose a general-purpose machine type and boot disk size based on cost and usage, and any zone in `asia-southeast1` is acceptable (default `asia-southeast1-a`). No exact machine type is given.
 8. **A remote state bucket is prepared.** The administrator has created a Cloud Storage bucket for Terraform state, granted each trainee permission to read, write and delete only their own state object under a prefix that starts with their surname and first name, and documented the bucket name and prefix rule. Trainees do not create or modify the bucket, its settings, or its IAM.
 
 **If any prerequisite is missing:** do not weaken the security controls or ask trainees to create firewall rules or IAM bindings. Pause the live SSH portion and use instructor-provided screenshots or command output to explain the intended flow. The VM provisioning and Terraform plan can still be discussed, but successful IAP access must not be represented as possible until the prerequisites are in place. If the remote state bucket or a trainee's access to it is missing, the lab runs on local state and the remote-state steps are explained from instructor-provided output.
@@ -706,7 +706,7 @@ Trainees are not allowed to create or modify firewall rules or IAM bindings. The
 
 1. Open the instructor-provided Terraform working directory and review the provider configuration and the two `google_compute_instance` resources.
 2. Confirm the active project is `sandbox-cloud-450205` and the selected zone is in `asia-southeast1`.
-3. Set the trainee's name prefix (surname and first name in lowercase, joined by a hyphen), the approved machine type, and the approved zone.
+3. Set the trainee's name prefix (surname and first name in lowercase, joined by a hyphen), the machine type they chose, and the zone.
 4. Review the two VM definitions. Confirm that both reference `bootcamp-vpc`, the public VM uses `bootcamp-public`, and the private VM uses `bootcamp-private`.
 5. Confirm that the public VM includes an `access_config {}` block, which requests an ephemeral external IP. Confirm that the private VM has no `access_config` block.
 6. Confirm that both VMs set `enable-oslogin = "TRUE"`, carry the required labels, and carry the pre-approved `iap-ssh` network tag if the administrator's firewall rule targets that tag.
@@ -723,19 +723,19 @@ Trainees are not allowed to create or modify firewall rules or IAM bindings. The
 ```bash
 gcloud compute ssh <surname>-<first-name>-public-vm \
   --project=sandbox-cloud-450205 \
-  --zone=<APPROVED_ZONE> \
+  --zone=<CHOSEN_ZONE> \
   --tunnel-through-iap
 
 gcloud compute ssh <surname>-<first-name>-private-vm \
   --project=sandbox-cloud-450205 \
-  --zone=<APPROVED_ZONE> \
+  --zone=<CHOSEN_ZONE> \
   --tunnel-through-iap
 ```
 
 16. Compare the access paths. Explain why the private VM can be reached without an external IP and why the public VM should still use IAP + OS Login rather than exposing SSH directly.
 17. Run `terraform destroy` from the same directory and state. Review the plan and confirm that it deletes only the two trainee-created VMs.
 18. Verify that both VMs and their auto-delete boot disks are gone. Confirm that no static external IP, standalone disk, or other resource was left behind. Preserve the Terraform state until destroy and verification have completed, then delete it: on the remote backend, only the trainee's own state object.
-19. Work through an instructor-provided failed Terraform output (a failed `terraform validate`, `plan`, or `apply`). Apply identify, scope, inspect, test, and verify, and name the likely layer to investigate first.
+19. Work through a failed Terraform output (a failed `terraform validate`, `plan`, or `apply`), produced by introducing a fault into the trainee's own configuration or taken from a documented example. Apply identify, scope, inspect, test, and verify, and name the likely layer to investigate first.
 
 **Illustrative Terraform configuration**
 
@@ -765,12 +765,12 @@ provider "google" {
 }
 
 variable "zone" {
-  description = "Instructor-approved zone in asia-southeast1"
+  description = "Zone in asia-southeast1 chosen by the trainee"
   type        = string
 }
 
 variable "machine_type" {
-  description = "Machine type approved by the sandbox administrator"
+  description = "General-purpose machine type chosen by the trainee"
   type        = string
 }
 
@@ -917,7 +917,7 @@ Use this as a guide for an eight-hour training day. Adjust the balance based on 
 | Recap, questions, and cleanup verification | 1 hour |
 | **Total** | **8 hours** |
 
-For days without live provisioning, use the hands-on allocation for console navigation, command-line exploration, worksheets, architecture diagrams, configuration reading, and instructor-provided examples. Do not create additional GCP resources to fill the lab time.
+For days without live provisioning, use the hands-on allocation for console navigation, command-line exploration, written comparisons, architecture diagrams, configuration reading, examples that trainees source from documentation, and the instructor-provided samples used on Day 6. Do not create additional GCP resources to fill the lab time.
 
 ---
 
@@ -928,8 +928,8 @@ Before the first training day, confirm the following:
 - Trainees can access project `sandbox-cloud-450205`.
 - The VPC `bootcamp-vpc` exists.
 - The subnets `bootcamp-public` and `bootcamp-private` exist in `asia-southeast1`.
-- The approved zones within `asia-southeast1` are known to the instructor.
-- The approved machine type, boot disk size, disk type, and maximum number of concurrent VMs per trainee are documented.
+- Any zone within `asia-southeast1` is acceptable, and the default is `asia-southeast1-a`.
+- Each trainee may run at most two VMs at once, and the budget or usage allowance is documented. Trainees choose a general-purpose machine type and boot disk size by cost and usage. The trainer does not give an exact machine type.
 - The sandbox administrator has confirmed the budget / usage allowance for temporary VM provisioning in Singapore.
 - For the Day 7 Terraform lab, IAP TCP forwarding is available and the IAP TCP forwarding API is enabled where required.
 - The preconfigured ingress firewall rule allows TCP `22` from `35.235.240.0/20` to only the trainee-created VMs, using the agreed network tag `iap-ssh` (or the administrator's documented target selector).
@@ -946,8 +946,8 @@ Before the first training day, confirm the following:
 - Google Cloud authentication for Terraform uses the approved sandbox identity and does not require trainees to create service account keys.
 - The instructor has a starter Terraform directory that creates exactly two `google_compute_instance` resources: one in `bootcamp-public` with an ephemeral external IP and one in `bootcamp-private` without an external IP. Both VMs enable OS Login and use the pre-approved IAP SSH network tag. The Terraform code must not create firewall, IAM, VPC, subnet, route, static IP, Cloud Storage bucket, or service account resources.
 - For the Day 7 Terraform lab, the administrator has prepared a remote state bucket, granted each trainee read, write and delete access to only their own state object under a prefix that starts with their surname and first name, and documented the bucket name and prefix rule.
-- Instructor-provided sample IAM policies, firewall rules, logs, metrics, and architecture diagrams are ready for concept-only exercises.
-- Instructor-provided troubleshooting scenarios are ready for each day: project, region, and API errors and `Permission denied` (Day 1), VM provisioning, unavailable-zone, and connectivity errors (Days 2–3), a failed SSH connection (Day 4), a bucket operation error (Day 5), sample errors with matching logs and metrics (Day 6), and a failed Terraform output (Day 7), plus a sample billing example.
+- Instructor-provided sample logs and metrics are ready for the Day 6 exercises. For the other concept-only days, trainees source IAM policies, firewall rules and architecture diagrams from documentation.
+- Trainees source their own troubleshooting examples from documentation or their own labs: project, region, and API errors and `Permission denied` (Day 1), VM provisioning, unavailable-zone, and connectivity errors (Days 2–3), a failed SSH connection (Day 4), a bucket operation error (Day 5), and a failed Terraform output (Day 7), plus a cost example built from public pricing information. Instructor-provided sample errors with matching logs and metrics are ready for Day 6.
 - The VM naming convention (every resource name starts with the trainee's surname and first name in lowercase, joined by a hyphen) and the required `projectcode` and `owner` labels are distributed to trainees.
 - A cleanup procedure is available to identify and remove trainee-created VMs left behind after each lab, subject to administrator approval.
 
@@ -957,7 +957,7 @@ Before the first training day, confirm the following:
 
 This seven-day bootcamp is intended to establish basic familiarity with Google Cloud, not production-level independent administration. Keep practical work focused on the existing sandbox, temporary Compute Engine instances, and the single small Cloud Storage bucket allowed for the Day 5 lab.
 
-| Cover with guided hands-on practice | Cover conceptually / with instructor-provided examples only |
+| Cover with guided hands-on practice | Cover conceptually / with examples only |
 |---|---|
 | Google Cloud Console, Cloud Shell, and basic `gcloud` commands | API enablement and project-level administration |
 | Reading IAM policy examples | Creating or changing IAM roles, policies, or service accounts |

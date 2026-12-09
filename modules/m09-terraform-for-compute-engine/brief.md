@@ -25,7 +25,7 @@ The trainee can write and modify a basic Terraform configuration, explain the pr
 
 | Constraint | Detail |
 | --- | --- |
-| Project and region | Project `sandbox-cloud-450205`; region Singapore (`asia-southeast1`); a zone in that region, machine type and boot disk size approved by the instructor and sandbox administrator |
+| Project and region | Project `sandbox-cloud-450205`; region Singapore (`asia-southeast1`); any zone in that region (the default is `asia-southeast1-a`); a general-purpose machine type and a boot disk size the trainee chooses by cost and usage |
 | Tooling | Terraform CLI with the Google provider (`hashicorp/google`, version `>= 6.0, < 8.0`) |
 | Authentication | The approved sandbox identity through ADC. No service account keys are created or used |
 | Naming | Every resource name starts with the trainee's surname and first name in lowercase, joined by a hyphen. A name of more than one word, or with accents or apostrophes, is written in lowercase without accents or apostrophes and with its words joined by hyphens, for example `de-la-cruz-maria`. Where two trainees would share an identifier, the trainer assigns a numeric suffix such as `-2` |
@@ -36,7 +36,7 @@ The trainee can write and modify a basic Terraform configuration, explain the pr
 | SSH | Through IAP TCP forwarding and OS Login only. No direct SSH to the public VM's external IP, and no rule allowing `0.0.0.0/0` on TCP port 22 |
 | Administrator prerequisites | Before live access, the administrator has made IAP TCP forwarding available, preconfigured the IAP firewall rule for the training VMs, pre-granted the trainee's IAP, OS Login and VM permissions, prepared the remote state bucket and granted access to the trainee's own state prefix, and approved the ephemeral external IP and its cost. Trainees create or modify none of these |
 | If a prerequisite is missing | Security controls are not weakened and trainees do not create firewall rules or IAM bindings. The live SSH portion pauses and the trainer supplies screenshots or command output. Provisioning and the plan can still proceed. The fallback for a missing state bucket is under Remote state |
-| Inputs | A trainer-provided failed Terraform output (a failed validate, plan or apply) |
+| Inputs | None from the trainer. The trainee produces a failed validate or plan by introducing a fault into their own configuration (such as an undefined variable or an invalid zone), or takes a documented failed Terraform output, citing the source |
 | Cost | VMs in Singapore are sandbox-funded, potentially billable usage and are not Always Free. No static external IP is reserved. No VM is left running beyond the lab |
 | Cleanup | `terraform destroy` removes both VMs. Verification finishes first. Only then does the trainee delete their own state object and remove the local working directory |
 
@@ -53,7 +53,7 @@ The trainee can write and modify a basic Terraform configuration, explain the pr
 | Linux authentication | OS Login | OS Login |
 | Network tag | `iap-ssh`, only if it is the administrator-prepared firewall target tag | `iap-ssh`, only if it is the administrator-prepared firewall target tag |
 | Linux image | Debian 12 | Debian 12 |
-| Boot disk | Standard approved boot disk; auto-delete enabled | Standard approved boot disk; auto-delete enabled |
+| Boot disk | Standard boot disk, size chosen by the trainee; auto-delete enabled | Standard boot disk, size chosen by the trainee; auto-delete enabled |
 
 ## Labs
 
@@ -63,7 +63,7 @@ The trainee can write and modify a basic Terraform configuration, explain the pr
 | --- | --- |
 | 1 | Creates a new Terraform working directory and writes the provider configuration for project `sandbox-cloud-450205` and region `asia-southeast1`. |
 | 2 | Confirms the active project is `sandbox-cloud-450205` and the selected zone is in `asia-southeast1`. |
-| 3 | Defines inputs for the trainee's surname and first name, the approved machine type and the approved zone, and sets them. |
+| 3 | Defines inputs for the trainee's surname and first name, the machine type and the zone the trainee chose, and sets them. |
 | 4 | Defines the two VM resources so that both attach to `bootcamp-vpc`, the public VM to `bootcamp-public` and the private VM to `bootcamp-private`, and adds outputs for each VM's internal and external IP addresses. |
 | 5 | Configures the public VM to receive an ephemeral external IP and the private VM to have no external IP. |
 | 6 | Configures both VMs to match the rest of the target configuration: OS Login, network tag, boot disk, names and labels. |
@@ -77,8 +77,8 @@ The trainee can write and modify a basic Terraform configuration, explain the pr
 | 14 | Compares the two access paths: why the private VM can be reached without an external IP, and why the public VM should still use IAP and OS Login rather than exposing SSH directly. |
 | 15 | Runs `terraform destroy` from the same directory and state, and reviews its plan. |
 | 16 | Verifies that both VMs and their boot disks are gone and that nothing else was left behind, keeping the state until destroy and verification have finished, and then deletes the state: on the remote backend, only the trainee's own state object. |
-| 17 | Works through the trainer-provided failed Terraform output, applying identify, scope, inspect, test and verify and naming the layer to investigate first. |
-| **Acceptance** | The plan shows exactly two Compute Engine VM resources to be created, and no VPC, subnet, route, firewall rule, IAM binding, service account, static address or standalone disk.<br>Both VMs were provisioned to match the target configuration.<br>The trainee compares the two VMs' subnet, internal IP, external IP, zone, machine type and boot disk.<br>Each VM is reached through IAP TCP forwarding and OS Login with no direct SSH to the public VM's external IP. Where the administrator prerequisites are not in place, the trainee explains the intended flow from trainer-provided output instead.<br>The trainee explains the difference between an ephemeral external IP and no external IP, why the private VM is reachable without one, and why the public VM still uses IAP and OS Login.<br>The trainee explains the provider, resource, variable, output and state concepts as used in the configuration.<br>The destroy plan deletes only the two trainee-created VMs.<br>Both VMs and their boot disks are verified gone, with no static external IP, standalone disk or other resource left behind, and the state was preserved until verification finished and then deleted by the trainee.<br>The trainee explains why destroying the VMs differs from stopping them, and which components, such as boot disks and external IP addresses, can keep incurring charges.<br>The trainee applies the identify, scope, inspect, test and verify approach to the trainer-provided failed Terraform output and names the layer to investigate first.<br>The state is stored remotely under the trainee's own prefix with no local state file, and the trainee explains what a remote backend changes compared with local state, including locking and who can access it. Where the state bucket or the trainee's access to it is not in place, the trainee works on local state and gives the explanation from trainer-provided output instead. |
+| 17 | Works through a failed Terraform output (a failed validate, plan or apply), produced by introducing a fault into the trainee's own configuration or taken from a documented example, applying identify, scope, inspect, test and verify and naming the layer to investigate first. |
+| **Acceptance** | The plan shows exactly two Compute Engine VM resources to be created, and no VPC, subnet, route, firewall rule, IAM binding, service account, static address or standalone disk.<br>Both VMs were provisioned to match the target configuration.<br>The trainee compares the two VMs' subnet, internal IP, external IP, zone, machine type and boot disk.<br>Each VM is reached through IAP TCP forwarding and OS Login with no direct SSH to the public VM's external IP. Where the administrator prerequisites are not in place, the trainee explains the intended flow from trainer-provided output instead.<br>The trainee explains the difference between an ephemeral external IP and no external IP, why the private VM is reachable without one, and why the public VM still uses IAP and OS Login.<br>The trainee explains the provider, resource, variable, output and state concepts as used in the configuration.<br>The destroy plan deletes only the two trainee-created VMs.<br>Both VMs and their boot disks are verified gone, with no static external IP, standalone disk or other resource left behind, and the state was preserved until verification finished and then deleted by the trainee.<br>The trainee explains why destroying the VMs differs from stopping them, and which components, such as boot disks and external IP addresses, can keep incurring charges.<br>The trainee applies the identify, scope, inspect, test and verify approach to a failed Terraform output the trainee sourced and names the layer to investigate first.<br>The state is stored remotely under the trainee's own prefix with no local state file, and the trainee explains what a remote backend changes compared with local state, including locking and who can access it. Where the state bucket or the trainee's access to it is not in place, the trainee works on local state and gives the explanation from trainer-provided output instead. |
 
 ## Deliverable
 
@@ -88,14 +88,13 @@ The trainee can write and modify a basic Terraform configuration, explain the pr
 - [ ] Evidence that the state is stored remotely under the trainee's own prefix with no local state file, or, where the bucket was not in place, the trainee's explanation from trainer-provided output
 - [ ] Redacted evidence of the IAP and OS Login connection to each VM, or the trainee's explanation of the intended flow where the prerequisites were missing
 - [ ] The destroy plan and the cleanup verification output
-- [ ] The worked troubleshooting of the trainer-provided failed Terraform output
+- [ ] The worked troubleshooting of the failed Terraform output, with its source
 - [ ] The completed write-up
 
 ## Still open
 
 | Question | Who decides |
 | --- | --- |
-| Which zone, machine type and boot disk size and type are approved? | Trainer and sandbox administrator |
 | Does the IAP firewall rule target the `iap-ssh` tag, or a different selector? | Sandbox administrator |
 | Are all the administrator prerequisites for IAP and OS Login in place? | Sandbox administrator |
 | Is the Terraform CLI installed, or is a supported execution environment available? | Trainer |

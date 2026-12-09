@@ -8,13 +8,13 @@
 
 **Repository:** [Link here]
 **Overview:** [One or two sentences, in the trainee's own words, on what was built in this stage]
-**Deliverable:** Redacted Cloud Shell output, a short project, region and zone note, and the worked sample errors, with this write-up as the companion
+**Deliverable:** Redacted Cloud Shell output, a short project, region and zone note, and the worked sample errors with their sources, with this write-up as the companion
 
 *   **DoD-01:** Evidence (screenshot or output) that the assigned project was opened in the console and the active project ID confirmed as `sandbox-cloud-450205`.
     *   *Output/Evidence:*
 *   **DoD-04:** The Cloud Shell identity and configuration command output, redacted, with a line on what each command reported.
     *   *Output/Evidence:*
-*   **DoD-06:** For each sample error, the error text, what was identified, scoped, inspected, tested and verified, and the layer checked first.
+*   **DoD-06:** For each sample error, its source, the error text, what was identified, scoped, inspected, tested and verified, and the layer checked first.
     *   *Output/Evidence:*
 
 ## 2. How to build it (teach it to the next trainee)

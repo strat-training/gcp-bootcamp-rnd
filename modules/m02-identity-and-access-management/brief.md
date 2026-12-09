@@ -19,8 +19,8 @@ The trainee can explain how GCP IAM controls access, recognize common principal 
 
 | Constraint | Detail |
 | --- | --- |
-| Format | Concept and worksheet practice. No resource is provisioned |
-| Inputs | Trainer-provided IAM policy examples, a role-versus-permission worksheet, and a sample `Permission denied` scenario |
+| Format | Concept and written practice. No resource is provisioned |
+| Inputs | None from the trainer. The trainee takes IAM policy examples from the IAM documentation, or from the project's own policy where it is readable, and finds a documented `Permission denied` example, citing the source of each and redacting any real identities |
 | Not permitted | Creating or modifying IAM roles, service accounts, service account keys or project-level policies |
 | Service accounts | Attaching a service account to a VM is conceptual only |
 
@@ -28,18 +28,18 @@ The trainee can explain how GCP IAM controls access, recognize common principal 
 
 | ID | Definition of done |
 | --- | --- |
-| DoD-01 | Explains how IAM controls access, including the difference between a role and an individual permission on the worksheet. |
-| DoD-02 | Identifies the principal, the role and the scope in each trainer-provided IAM policy example. |
+| DoD-01 | Explains how IAM controls access, including the difference between a role and an individual permission, in the trainee's own written comparison. |
+| DoD-02 | Identifies the principal, the role and the scope in each IAM policy example the trainee sourced. |
 | DoD-03 | Recognizes the common principal types (users, groups, service accounts) in the examples. |
 | DoD-04 | Explains how a role granted at the organization, folder, project or resource level is inherited. |
 | DoD-05 | Identifies the kinds of permissions needed to create and delete a Compute Engine VM and to use an existing subnet. |
-| DoD-06 | Works through the sample `Permission denied` scenario using the identify, scope, inspect, test and verify approach, and identifies whether the issue relates to identity, role assignment or resource access. |
+| DoD-06 | Works through a `Permission denied` example the trainee sourced, using the identify, scope, inspect, test and verify approach, and identifies whether the issue relates to identity, role assignment or resource access. |
 
 ## Deliverable
 
-- [ ] The completed role-versus-permission worksheet
+- [ ] The trainee's written comparison of a role and a permission
 - [ ] The principal, role and scope analysis of each IAM policy example
-- [ ] The worked diagnosis of the sample `Permission denied` scenario, step by step through identify, scope, inspect, test and verify
+- [ ] The worked diagnosis of the `Permission denied` example, with its source, step by step through identify, scope, inspect, test and verify
 - [ ] The completed write-up
 
 ## Still open

@@ -2,7 +2,7 @@
 
 **Objective:** The trainee can write and modify a basic Terraform configuration, explain the provider, resource, variable, output and state concepts, keep the state in a remote backend, provision two Compute Engine VMs in the existing public and private subnets, explain the difference between an ephemeral external IP and no external IP, connect securely to both VMs using IAP TCP forwarding and OS Login, destroy both VMs with Terraform, and troubleshoot a failed Terraform run with the structured approach.
 
-> There is no solutions file for this stage. This checklist guides the work. It does not contain it. The trainee writes the Terraform configuration. The Deliverable list, the trainer-supplied inputs, the administrator prerequisites and the "Still open" questions stay in `brief.md`, and the write-up is `write-up-template.md`.
+> There is no solutions file for this stage. This checklist guides the work. It does not contain it. The trainee writes the Terraform configuration. The Deliverable list, the Inputs constraint, the administrator prerequisites and the "Still open" questions stay in `brief.md`, and the write-up is `write-up-template.md`.
 
 ## ID scheme
 
@@ -46,7 +46,7 @@
 
 - [ ] **B-9.1.1** (Lab 9.1, step 1). Create a new Terraform working directory and write the provider configuration for the assigned project and region.
 - [ ] **B-9.1.2** (Lab 9.1, step 2). Confirm the active project is the assigned project and that the selected zone is in the assigned region.
-- [ ] **B-9.1.3** (Lab 9.1, step 3). Define inputs for the trainee's surname and first name, the approved machine type and the approved zone, and set them.
+- [ ] **B-9.1.3** (Lab 9.1, step 3). Define inputs for the trainee's surname and first name, the machine type and the zone the trainee chose, and set them.
 - [ ] **B-9.1.4** (Lab 9.1, step 4). Define the two VM resources so that both attach to the supplied network and each to its own supplied subnet, and add outputs for each VM's internal and external IP addresses.
 - [ ] **B-9.1.5** (Lab 9.1, step 5). Configure the public VM to receive an ephemeral external IP and the private VM to have no external IP.
 - [ ] **B-9.1.6** (Lab 9.1, step 6). Configure both VMs to match the rest of the brief's Target configuration table.
@@ -60,7 +60,7 @@
 - [ ] **B-9.1.14** (Lab 9.1, step 14). Compare the two access paths: why the private VM can be reached without an external IP, and why the public VM should still use IAP and OS Login rather than exposing SSH directly.
 - [ ] **B-9.1.15** (Lab 9.1, step 15). Run `terraform destroy` from the same directory and state, and review its plan.
 - [ ] **B-9.1.16** (Lab 9.1, step 16). Verify that both VMs and their boot disks are gone and that nothing else was left behind, keeping the state until destroy and verification have finished, and then deleting the state: on the remote backend, only the trainee's own state object.
-- [ ] **B-9.1.17** (Lab 9.1, step 17). Work through the trainer-provided failed Terraform output, applying identify, scope, inspect, test and verify and naming the layer to investigate first.
+- [ ] **B-9.1.17** (Lab 9.1, step 17). Work through a failed Terraform output (a failed validate, plan or apply), produced by introducing a fault into the trainee's own configuration or taken from a documented example, applying identify, scope, inspect, test and verify and naming the layer to investigate first.
 
 ## Verify
 
@@ -75,5 +75,5 @@
 - [ ] **V-9.1.7** checks **DoD-9.1.7**. Confirm the destroy plan deletes only the two trainee-created VMs. Validates: R-05, R-09, B-9.1.15.
 - [ ] **V-9.1.8** checks **DoD-9.1.8**. Confirm both VMs and their boot disks are verified gone, with no static external IP, standalone disk or other resource left behind, and that the state was preserved until verification finished and then deleted by the trainee. Validates: R-03, R-09, B-9.1.15, B-9.1.16.
 - [ ] **V-9.1.9** checks **DoD-9.1.9**. Confirm the trainee explains why destroying the VMs differs from stopping them, and which components, such as boot disks and external IP addresses, can keep incurring charges. Validates: R-09, B-9.1.15, B-9.1.16.
-- [ ] **V-9.1.10** checks **DoD-9.1.10**. Confirm the identify, scope, inspect, test and verify approach was applied to the trainer-provided failed Terraform output, and that the layer to investigate first is named. Validates: R-06, R-10, B-9.1.17.
+- [ ] **V-9.1.10** checks **DoD-9.1.10**. Confirm the identify, scope, inspect, test and verify approach was applied to a failed Terraform output the trainee sourced, and that the layer to investigate first is named. Validates: R-06, R-10, B-9.1.17.
 - [ ] **V-9.1.11** checks **DoD-9.1.11**. Confirm the state is stored remotely under the trainee's own prefix with no local state file, and that the trainee explains what a remote backend changes compared with local state, including locking and who can access it. Where the state bucket or the trainee's access to it is not in place, confirm the trainee gives that explanation from trainer-provided output instead. Validates: R-04, B-9.1.7, B-9.1.11.

@@ -29,7 +29,7 @@ The trainee can create a basic private regional bucket, upload and download smal
 | Labels | The bucket carries the labels `projectcode: cloud-bootcamp` and `owner:` the trainee's surname and first name in lowercase, joined by a hyphen |
 | Soft delete | Disabled on this bucket only, at creation, and only if the administrator approves and project policy allows it. If it is not allowed, live bucket creation does not proceed until the administrator approves the 7-day retention and its cost. No organization-wide setting or existing bucket is changed |
 | Cost | A Singapore bucket is not Always Free. Storage, operations and network transfer can be billed. Only the bucket and objects created for this lab are deleted |
-| Inputs | A trainer-provided sample error from a bucket operation, such as a permission or policy error |
+| Inputs | None from the trainer. The trainee takes a sample bucket error from their own lab, such as requesting an object that does not exist, captured before cleanup, or from a documented Cloud Storage error, citing the source. No IAM or project policy is changed to provoke an error |
 | Cleanup | Objects are deleted individually, then the empty bucket. The instructor also verifies that no bucket or live objects remain for the trainee |
 
 ## Labs
@@ -51,8 +51,8 @@ Scenario: a developer needs a temporary place to store a few non-sensitive files
 | 9 | Explains why the bucket is private and why public access should not be enabled for this activity. |
 | 10 | Deletes the three objects individually, then deletes the empty bucket. |
 | 11 | Verifies that the bucket is gone. |
-| 12 | Works through the trainer-provided sample bucket error, applying identify, scope, inspect, test and verify and naming the layer to investigate first. |
-| **Acceptance** | The bucket was created with only the settings the stack constraints allow: regional `asia-southeast1`, Standard class, uniform bucket-level access, public access prevention, and none of the disabled features.<br>The bucket's name and labels meet the naming and label constraints.<br>The three sample objects were uploaded, with a combined size of at most 5 MB.<br>The trainee reports each object's name, size, content type and update time from its metadata.<br>The content of a downloaded object matches the original.<br>The trainee explains why the bucket is private and why public access should not be enabled.<br>The trainee explains the cost implications of location, storage class, operations and soft delete.<br>The objects and the bucket are deleted, and the bucket no longer appears in the project.<br>The trainee applies the identify, scope, inspect, test and verify approach to the trainer-provided sample bucket error and names the layer to investigate first. |
+| 12 | Works through a sample bucket error taken from the trainee's own lab or from documentation, applying identify, scope, inspect, test and verify and naming the layer to investigate first. |
+| **Acceptance** | The bucket was created with only the settings the stack constraints allow: regional `asia-southeast1`, Standard class, uniform bucket-level access, public access prevention, and none of the disabled features.<br>The bucket's name and labels meet the naming and label constraints.<br>The three sample objects were uploaded, with a combined size of at most 5 MB.<br>The trainee reports each object's name, size, content type and update time from its metadata.<br>The content of a downloaded object matches the original.<br>The trainee explains why the bucket is private and why public access should not be enabled.<br>The trainee explains the cost implications of location, storage class, operations and soft delete.<br>The objects and the bucket are deleted, and the bucket no longer appears in the project.<br>The trainee applies the identify, scope, inspect, test and verify approach to a sample bucket error the trainee sourced and names the layer to investigate first. |
 
 ## Deliverable
 
@@ -60,7 +60,7 @@ Scenario: a developer needs a temporary place to store a few non-sensitive files
 - [ ] The object listing and metadata output
 - [ ] Output showing the downloaded object matches the original
 - [ ] Output verifying the bucket no longer appears in the project
-- [ ] The worked troubleshooting of the trainer-provided sample bucket error
+- [ ] The worked troubleshooting of the sample bucket error, with its source
 - [ ] The completed write-up
 
 ## Still open

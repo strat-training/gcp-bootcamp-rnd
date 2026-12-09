@@ -21,7 +21,7 @@ The trainee can recognize common GCP services, explain their primary purpose, an
 | Constraint | Detail |
 | --- | --- |
 | Format | Concept and scenario practice. No resource is deployed, created or inspected |
-| Inputs | Trainer-provided architecture diagrams, sample Cloud Run configuration screenshots or YAML, and sample business requirements |
+| Inputs | None from the trainer. The trainee chooses and takes architecture diagrams from the Google Cloud Architecture Center (https://docs.cloud.google.com/architecture), a sample Cloud Run configuration from the Cloud Run documentation (https://docs.cloud.google.com/run/docs), and business requirements from the customer case studies (https://cloud.google.com/customers), or writes them, citing each source |
 | Not permitted | Creating or inspecting Cloud Run services, container images, Artifact Registry repositories, databases, messaging topics, load balancers, DNS zones, secrets or Kubernetes clusters |
 
 ## Definition of done
@@ -29,16 +29,16 @@ The trainee can recognize common GCP services, explain their primary purpose, an
 | ID | Definition of done |
 | --- | --- |
 | DoD-01 | Explains the primary purpose of each common GCP service in the scope. |
-| DoD-02 | Identifies the request path to a Cloud Run service on the trainer-provided architecture diagram. |
-| DoD-03 | Compares a VM-based workload with a serverless workload across the sample scenarios. |
-| DoD-04 | Reviews the sample Cloud Run configuration and explains what it sets. |
+| DoD-02 | Identifies the request path to a Cloud Run service on an architecture diagram the trainee sourced. |
+| DoD-03 | Compares a VM-based workload with a serverless workload across the scenarios the trainee sourced. |
+| DoD-04 | Reviews a sample Cloud Run configuration the trainee sourced and explains what it sets. |
 | DoD-05 | Matches each simple business requirement to Cloud SQL, Firestore, BigQuery, Pub/Sub, Cloud Run or GKE, and justifies the match. |
 | DoD-06 | Compares managed services with self-managed software on Compute Engine. |
 | DoD-07 | States which services need additional setup, APIs, permissions or cost review before use, and what error appears when a required API is not enabled. |
 
 ## Deliverable
 
-- [ ] The annotated request path for a Cloud Run service
+- [ ] The annotated request path for a Cloud Run service, with the diagram's source
 - [ ] A comparison of the VM-based and serverless scenarios
 - [ ] A table matching each business requirement to a service, with the reason
 - [ ] The completed write-up

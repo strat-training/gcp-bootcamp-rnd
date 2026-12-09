@@ -8,7 +8,7 @@
 
 **Repository:** [Link here]
 **Overview:** [One or two sentences, in the trainee's own words, on what was built in this stage]
-**Deliverable:** The side-by-side comparison of the two VMs' network attachments, the connectivity or route and firewall output, the worked connectivity scenario and the cleanup verification output, with this write-up as the companion
+**Deliverable:** The side-by-side comparison of the two VMs' network attachments, the connectivity or route and firewall output, the worked connectivity scenario with its source and the cleanup verification output, with this write-up as the companion
 
 *   **DoD-4.1.4:** The two VMs' descriptions side by side, trimmed to subnet, internal IP, zone and external IP setting, with the subnet each internal IP belongs to.
     *   *Output/Evidence:*
