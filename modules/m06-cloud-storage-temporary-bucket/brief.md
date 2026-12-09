@@ -27,7 +27,7 @@ The trainee can create a basic private regional bucket, upload and download smal
 | Data | Synthetic sample files only, 5 MB combined at most; no personal, confidential, production or copyrighted data |
 | Naming | The bucket name is globally unique and starts with the trainee's surname and first name in lowercase, joined by a hyphen, for example `tumnog-toni-` followed by the rest of the name. It contains no other personal or sensitive information. A name of more than one word, or with accents or apostrophes, is written in lowercase without accents or apostrophes and with its words joined by hyphens, for example `de-la-cruz-maria`. Where two trainees would share an identifier, the trainer assigns a numeric suffix such as `-2` |
 | Labels | The bucket carries the labels `projectcode: cloud-bootcamp` and `owner:` the trainee's surname and first name in lowercase, joined by a hyphen |
-| Soft delete | Disabled on this bucket only, at creation, and only if the administrator approves and project policy allows it. If it is not allowed, live bucket creation does not proceed until the administrator approves the 7-day retention and its cost. No organization-wide setting or existing bucket is changed |
+| Soft delete | Disabled on this bucket only, at creation, where project policy allows it, and the administrator has approved this. Where project policy does not allow it, the administrator has approved the 7-day retention and its cost, and the bucket keeps the default. No organization-wide setting or existing bucket is changed |
 | Cost | A Singapore bucket is not Always Free. Storage, operations and network transfer can be billed. Only the bucket and objects created for this lab are deleted |
 | Inputs | None from the trainer. The trainee takes a sample bucket error from their own lab, such as requesting an object that does not exist, captured before cleanup, or from a documented Cloud Storage error, citing the source. No IAM or project policy is changed to provoke an error |
 | Cleanup | Objects are deleted individually, then the empty bucket. The instructor also verifies that no bucket or live objects remain for the trainee |
@@ -43,7 +43,7 @@ Scenario: a developer needs a temporary place to store a few non-sensitive files
 | 1 | Confirms the active project is `sandbox-cloud-450205`. |
 | 2 | Chooses a globally unique bucket name that meets the naming constraint. |
 | 3 | Creates one regional bucket in `asia-southeast1` with Standard storage, uniform bucket-level access, public access prevention and the required labels. |
-| 4 | (Conditional on administrator approval and project policy) Sets the soft-delete duration to zero at bucket creation. |
+| 4 | (Conditional on project policy allowing it) Sets the soft-delete duration to zero at bucket creation. |
 | 5 | Creates three small synthetic sample files named `sample.txt`, `sample.json` and `sample.png`, with a combined size of at most 5 MB. |
 | 6 | Uploads the three objects to the bucket. |
 | 7 | Explores the bucket in the console, covering its location, storage class, access settings and labels, then lists the objects and inspects basic object metadata: name, size, content type and update time. |
@@ -65,7 +65,4 @@ Scenario: a developer needs a temporary place to store a few non-sensitive files
 
 ## Still open
 
-| Question | Who decides |
-| --- | --- |
-| Does project policy permit disabling soft delete on this bucket, or has the administrator approved the cost of any enforced soft-delete retention? | Sandbox administrator |
-| Is one bucket per trainee with a 5 MB cap approved, with immediate end-of-lab cleanup? | Sandbox administrator |
+None. The source leaves no choice open for this stage.

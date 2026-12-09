@@ -54,7 +54,7 @@ Trainees must not create, modify, or delete:
 
 For the Day 6 Terraform lab only, trainees may create one ingress firewall rule on `bootcamp-vpc` that allows only IAP TCP forwarding traffic to their own two VMs. The rule targets a network tag that starts with the trainee's surname and first name, which the trainee also attaches to the two VM instances. The rule is created and destroyed with Terraform along with the VMs. This does not permit trainees to create or modify any other firewall rule, IAM bindings, or service accounts. All other network, firewall, IAM, and project-level configuration remains administrator-managed.
 
-For the Day 6 Terraform lab only, trainees may also keep their Terraform state in a remote state bucket prepared by the administrator, writing and deleting only their own state object under a prefix that starts with their surname and first name. This does not permit trainees to create or modify the bucket, its settings, or its IAM. Where the bucket or a trainee's access to it is not in place, the lab runs on local state and the remote-state steps are explained from instructor-provided output.
+For the Day 6 Terraform lab only, trainees may also keep their Terraform state in a remote state bucket that the administrator prepares for each trainee, writing and deleting only the state object in their own bucket. This does not permit trainees to create or modify the bucket, its settings, or its IAM. Where the bucket or a trainee's access to it is not in place, the lab runs on local state and the remote-state steps are explained from instructor-provided output.
 
 For the Day 7 monitoring lab only, trainees may provision the same two VMs again from their own Terraform configuration, and may create one Cloud Monitoring dashboard and one alerting policy in the console, using built-in VM metrics only and with no notification channel. This does not permit trainees to install an agent, create notification channels, uptime checks, logging sinks, or log-based metrics, or change IAM, firewall, or network settings. The dashboard and the alerting policy are deleted before the VMs are destroyed.
 
@@ -98,8 +98,8 @@ Apply these rules only to the designated Day 5 Cloud Storage activity:
 - Enable uniform bucket-level access and public access prevention. Keep the bucket private. Do not grant public access or change IAM policies.
 - Keep Object Versioning, Autoclass, retention policies/locks, hierarchical namespace, and lifecycle automation disabled for this introductory exercise.
 - Do not use Nearline, Coldline, or Archive storage classes. They have minimum storage durations and can create early-deletion or retrieval charges. Standard storage has no minimum storage duration.
-- New buckets have a default 7-day soft-delete retention duration unless configured otherwise. Soft-deleted objects continue to incur storage charges until the retention period expires. For this short-lived training bucket, the instructor/sandbox administrator should approve disabling soft delete **on this new training bucket only** at creation time (for example, `--soft-delete-duration=0`). This makes deleted data unrecoverable. Do not change organization-wide settings or modify any existing bucket.
-- If the project policy does not allow disabling soft delete, do not proceed with live bucket creation until the sandbox administrator explicitly approves the 7-day retention and associated storage cost. Keep the sample data cap at 5 MB.
+- New buckets have a default 7-day soft-delete retention duration unless configured otherwise. Soft-deleted objects continue to incur storage charges until the retention period expires. For this short-lived training bucket, the sandbox administrator has approved disabling soft delete **on this new training bucket only** at creation time, where project policy allows it (for example, `--soft-delete-duration=0`). This makes deleted data unrecoverable. Do not change organization-wide settings or modify any existing bucket.
+- If the project policy does not allow disabling soft delete, the sandbox administrator has approved the 7-day retention and its storage cost, so create the bucket with the default retention. Keep the sample data cap at 5 MB.
 - At the end of the lab, delete all objects and then delete the bucket. Verify that the bucket no longer appears in the project. If soft delete was not disabled, understand that deleted objects may remain billable during the retention period.
 
 ### Important networking note: “public” and “private” subnet labels
@@ -452,7 +452,7 @@ gcloud compute instances delete <surname>-<first-name>-public-vm \
 - Maximum total object data: 5 MB per trainee
 - Bucket access: uniform bucket-level access and public access prevention enabled
 - Labels: `projectcode: cloud-bootcamp` and `owner: <surname>-<first-name>`
-- Soft delete: disabled on this disposable training bucket only, but only if approved by the sandbox administrator and allowed by project policy
+- Soft delete: disabled on this disposable training bucket only, where allowed by project policy (the sandbox administrator has approved this, and the default 7-day retention where policy does not allow it)
 - No Object Versioning, Autoclass, lifecycle rules, retention locks, hierarchical namespace, public access, or customer-managed encryption keys
 
 **Activity steps**
@@ -460,7 +460,7 @@ gcloud compute instances delete <surname>-<first-name>-public-vm \
 1. Confirm the active project is `sandbox-cloud-450205`.
 2. Choose a globally unique bucket name that starts with the trainee's surname and first name in lowercase, joined by a hyphen, such as `<surname>-<first-name>-bootcamp-<random-suffix>`.
 3. Create one regional bucket in `asia-southeast1`, using Standard storage, uniform bucket-level access, and public access prevention, and apply the required labels.
-4. For this disposable lab only, set soft-delete duration to `0` at bucket creation, if the administrator has approved it and the project policy allows it. This disables recovery of deleted data.
+4. For this disposable lab only, set soft-delete duration to `0` at bucket creation, if the project policy allows it. The administrator has approved this. It disables recovery of deleted data.
 5. Create three small synthetic sample files named `sample.txt`, `sample.json`, and `sample.png`, with a combined size no greater than 5 MB.
 6. Upload the three objects to the bucket.
 7. Explore the bucket in the Console, covering its location, storage class, access settings, and labels. Then list the objects and inspect basic object metadata such as object name, size, content type, and update time.
@@ -507,7 +507,7 @@ gcloud storage rm \
 gcloud storage buckets delete "gs://${BUCKET_NAME}"
 ```
 
-The `--soft-delete-duration=0` setting is appropriate only for disposable training data and means deleted objects cannot be recovered. If the organization enforces soft delete or the sandbox administrator does not approve disabling it, do not run the bucket creation command as written. The instructor must resolve the policy and cost treatment before the lab.
+The `--soft-delete-duration=0` setting is appropriate only for disposable training data and means deleted objects cannot be recovered. If the organization enforces soft delete, leave out the soft-delete flag and create the bucket with the default 7-day retention, which the sandbox administrator has approved along with its cost.
 
 **Cost and safety notes**
 
@@ -592,7 +592,7 @@ The `--soft-delete-duration=0` setting is appropriate only for disposable traini
 - Resources, resource arguments, variables, and outputs
 - Terraform state: what it tracks and why it matters
 - Remote state and remote backends: why teams use them, state locking, and who can read and change the state
-- Configuring a remote backend that uses the administrator-prepared Cloud Storage bucket
+- Configuring a remote backend that uses the trainee's own administrator-prepared Cloud Storage bucket
 - The basic Terraform workflow:
   - `terraform init`
   - `terraform fmt`
@@ -663,7 +663,7 @@ Trainees are not allowed to create or modify IAM bindings. The only firewall rul
 5. **IAM permissions are pre-granted** to the trainee identities. At minimum, confirm the appropriate permissions for VM creation/deletion and subnet use, IAP TCP forwarding (`roles/iap.tunnelResourceAccessor`), and OS Login (`roles/compute.osLogin`). If the VMs have an attached service account, grant the required `roles/iam.serviceAccountUser` permission on that service account. Use the least-privilege access approved by the sandbox administrator.
 6. The administrator has approved the ephemeral external IPv4 address on the public VM and the expected sandbox cost. Do not reserve a static external IP.
 7. Trainees choose a general-purpose machine type and boot disk size based on cost and usage, and any zone in `asia-southeast1` is acceptable (default `asia-southeast1-a`). No exact machine type is given.
-8. **A remote state bucket is prepared.** The administrator has created a Cloud Storage bucket for Terraform state, granted each trainee permission to read, write and delete only their own state object under a prefix that starts with their surname and first name, and documented the bucket name and prefix rule. Trainees do not create or modify the bucket, its settings, or its IAM.
+8. **A remote state bucket is prepared for each trainee.** The administrator has created one Cloud Storage bucket per trainee for Terraform state, granted each trainee permission to read, write and delete only the state object in their own bucket, and documented each bucket name. Trainees do not create or modify the bucket, its settings, or its IAM.
 
 **If any prerequisite is missing:** do not weaken the security controls or ask trainees to create IAM bindings or any firewall rule beyond the one IAP rule. Pause the live SSH portion and use instructor-provided screenshots or command output to explain the intended flow. The VM provisioning and Terraform plan can still be discussed, but successful IAP access must not be represented as possible until the prerequisites are in place. If the remote state bucket or a trainee's access to it is missing, the lab runs on local state and the remote-state steps are explained from instructor-provided output.
 
@@ -675,12 +675,12 @@ Trainees are not allowed to create or modify IAM bindings. The only firewall rul
 4. Define the two VM resources so that both attach to `bootcamp-vpc`, the public VM to `bootcamp-public` and the private VM to `bootcamp-private`, and add outputs for each VM's internal and external IP addresses.
 5. Configure the public VM to receive an ephemeral external IP and the private VM to have no external IP.
 6. Configure both VMs to match the rest of the target configuration: OS Login (`enable-oslogin = "TRUE"`), the required labels, the names, the boot disk, and a network tag that starts with the trainee's name prefix. Also define the one ingress firewall rule that allows only IAP TCP forwarding traffic to the VMs carrying that tag.
-7. (Conditional on the remote state bucket being prepared) Configure the working directory to keep its state remotely in the administrator-prepared bucket, under a prefix that starts with the trainee's surname and first name.
+7. (Conditional on the remote state bucket being prepared) Configure the working directory to keep its state remotely in the trainee's own state bucket.
 8. Run `terraform init`, `terraform fmt`, and `terraform validate`.
 9. Run `terraform plan`. The plan must show exactly two `google_compute_instance` resources and one `google_compute_firewall` resource to be created. It must not create or modify a VPC, subnet, route, other firewall rule, IAM binding, service account, static address, or standalone disk.
 10. Review the plan with the instructor. Apply only after the instructor confirms the resource count, machine type, disk settings, external IP configuration, and firewall rule.
 11. Run `terraform apply` to provision the two VMs.
-12. (Conditional on the remote state bucket being prepared) Confirm that the state is stored in the remote bucket under the trainee's own prefix and that no local state file was created.
+12. (Conditional on the remote state bucket being prepared) Confirm that the state is stored in the trainee's own remote bucket and that no local state file was created.
 13. Explore both VMs in the Console. Compare their subnet, internal IP, external IP, zone, machine type, and boot disk, and check that what the Console shows matches the configuration.
 14. Connect to both VMs using IAP TCP forwarding and OS Login. Do not use direct SSH to the public VM's external IP.
 15. From the trainee workstation, use the following commands, replacing the names and zone with the actual values:
@@ -704,15 +704,14 @@ gcloud compute ssh <surname>-<first-name>-private-vm \
 
 **Illustrative Terraform configuration (instructor reference, not starter code)**
 
-This is a reference for the instructor to check a trainee's plan against at the apply gate. Do not hand it to trainees; each trainee writes their own configuration. It creates exactly two `google_compute_instance` resources and one `google_compute_firewall` resource. It does not create a VPC, subnet, other firewall rule, IAM binding, service account, or static external address resource, and it does not create the state bucket: the `backend` block only points Terraform at the administrator-prepared bucket. The public VM receives an ephemeral external IP through the VM network interface; the private VM has no external IP because its `access_config` block is omitted. Both use OS Login and the trainee-defined network tag that the firewall rule targets.
+This is a reference for the instructor to check a trainee's plan against at the apply gate. Do not hand it to trainees; each trainee writes their own configuration. It creates exactly two `google_compute_instance` resources and one `google_compute_firewall` resource. It does not create a VPC, subnet, other firewall rule, IAM binding, service account, or static external address resource, and it does not create the state bucket: the `backend` block only points Terraform at the trainee's own administrator-prepared bucket. The public VM receives an ephemeral external IP through the VM network interface; the private VM has no external IP because its `access_config` block is omitted. Both use OS Login and the trainee-defined network tag that the firewall rule targets.
 
-Replace the zone, machine type, name prefix, and state bucket name before use. A `backend` block cannot use variables, so the bucket name and prefix are written into it directly. If the local-state fallback applies, leave out the `backend` block. The sandbox administrator must confirm that the required IAM permissions, including the permission to create the firewall rule, are already granted.
+Replace the zone, machine type, name prefix, and state bucket name before use. A `backend` block cannot use variables, so the bucket name is written into it directly. If the local-state fallback applies, leave out the `backend` block. The sandbox administrator must confirm that the required IAM permissions, including the permission to create the firewall rule, are already granted.
 
 ```hcl
 terraform {
   backend "gcs" {
-    bucket = "<ADMIN_PREPARED_STATE_BUCKET>"
-    prefix = "<surname>-<first-name>"
+    bucket = "<TRAINEE_STATE_BUCKET>"
   }
 
   required_providers {
@@ -957,7 +956,7 @@ Before the first training day, confirm the following:
 - No broader firewall rule exposes SSH on TCP `22` to `0.0.0.0/0` for the public VM.
 - Trainees have the required IAP TCP forwarding role (`roles/iap.tunnelResourceAccessor`) and OS Login role (`roles/compute.osLogin`), plus the least-privilege Compute Engine permissions needed to create/delete VMs and use the supplied subnets. If a VM has an attached service account, the required `roles/iam.serviceAccountUser` permission is granted on that service account.
 - The approved VM access method is documented. Do not assume IAP, SSH, external IP access, or internet egress is configured.
-- Trainees are granted these roles before the labs: Compute Instance Admin (v1), Compute Network User, Compute OS Login, Compute Security Admin, IAP-secured Tunnel User, Service Account User, Storage Admin, and Viewer (Legacy). This gives them read access to routes and firewall rules, and the IAP and OS Login access the labs need.
+- Trainees are granted these roles before the labs: Compute Instance Admin (v1), Compute Network User, Compute OS Login, Compute Security Admin, IAP-secured Tunnel User, Service Account User, Storage Admin, and Viewer (Legacy). Before the Day 7 monitoring lab, the sandbox administrator also grants a Cloud Monitoring role that lets each trainee create, view, and delete one dashboard and one alerting policy. The roles give trainees read access to routes and firewall rules, and the IAP and OS Login access the labs need.
 - These roles are broader than the labs need: they also allow creating firewall rules and extra buckets. The guardrails in section 1 are enforced by instruction, not by IAM, so check for out-of-scope resources after each lab and do not grant further roles.
 - For the Day 5 Cloud Storage activity, the sandbox administrator has approved one temporary bucket per trainee in `asia-southeast1`, with a maximum of 5 MB of sample objects per trainee and immediate end-of-lab cleanup.
 - Trainees hold the Storage Admin role, which covers the permissions needed to create/list/describe/delete their training bucket and create/list/get/delete objects. Bucket creation requires `storage.buckets.create`; Console bucket creation may also require `storage.buckets.list` and `resourcemanager.projects.get`. Bucket and object cleanup requires the corresponding bucket/object delete and list permissions. Storage Admin also reaches other buckets, so the one-bucket and 5 MB limits are kept by instruction.
@@ -967,7 +966,7 @@ Before the first training day, confirm the following:
 - Terraform CLI is installed or a supported execution environment is available.
 - Google Cloud authentication for Terraform uses the approved sandbox identity and does not require trainees to create service account keys.
 - The instructor has a reference Terraform configuration, which is not given to trainees as starter code and is used to check each trainee's plan at the apply gate. It creates exactly two `google_compute_instance` resources, one in `bootcamp-public` with an ephemeral external IP and one in `bootcamp-private` without an external IP, plus one `google_compute_firewall` resource. Both VMs enable OS Login and use the trainee-defined IAP SSH network tag that the firewall rule targets. The Terraform code must not create any other firewall rule, or any IAM, VPC, subnet, route, static IP, Cloud Storage bucket, or service account resources.
-- For the Day 6 Terraform lab, the administrator has prepared a remote state bucket, granted each trainee read, write and delete access to only their own state object under a prefix that starts with their surname and first name, and documented the bucket name and prefix rule.
+- For the Day 6 Terraform lab, the administrator has prepared a state bucket for each trainee, granted each trainee read, write and delete access to only their own bucket, and documented each bucket name.
 - For the Day 7 monitoring lab, the sandbox administrator has approved one dashboard and one alerting policy per trainee and granted the access to create, view, and delete them and to view logs, and each trainee has kept their Terraform configuration from Day 6.
 - Instructor-provided sample logs and metrics are ready for the Day 7 exercises. For the other concept-only days, trainees source IAM policies, firewall rules and architecture diagrams from documentation.
 - Trainees source their own troubleshooting examples from documentation or their own labs: project, region, and API errors and `Permission denied` (Day 1), VM provisioning, unavailable-zone, and connectivity errors (Days 2–3), a failed SSH connection (Day 4), a bucket operation error (Day 5), and a failed Terraform output (Day 6), plus a cost example built from public pricing information. Instructor-provided sample errors with matching logs and metrics are ready for Day 7.

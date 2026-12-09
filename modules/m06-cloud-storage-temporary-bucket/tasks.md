@@ -39,7 +39,7 @@ B-6.1.1 and B-6.1.12 apply across subjects rather than to a single one. V-6.1.9 
 - [ ] **B-6.1.1** (step 1). Confirm the active project is the sandbox project the brief names.
 - [ ] **B-6.1.2** (step 2). Choose a globally unique bucket name that meets the brief's Naming constraint.
 - [ ] **B-6.1.3** (step 3). Create the one regional bucket with the settings and labels step 3 lists, using the name from B-6.1.2.
-- [ ] **B-6.1.4** (step 4, conditional on administrator approval and project policy, per the brief's Soft delete constraint). Carry out the soft-delete step at bucket creation, together with B-6.1.3.
+- [ ] **B-6.1.4** (step 4, conditional on project policy, per the brief's Soft delete constraint). Carry out the soft-delete step at bucket creation, together with B-6.1.3.
 - [ ] **B-6.1.5** (step 5). Create the three synthetic sample files step 5 names, keeping their combined size within the cap.
 - [ ] **B-6.1.6** (step 6). Upload the three objects to the bucket.
 - [ ] **B-6.1.7** (step 7). Explore the bucket in the console, covering the settings step 7 names, then list the objects and inspect the metadata fields step 7 names.

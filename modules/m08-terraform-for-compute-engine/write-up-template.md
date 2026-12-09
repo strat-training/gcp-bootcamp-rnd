@@ -14,7 +14,7 @@
     *   *Output/Evidence:*
 *   **DoD-8.1.8:** The verification output after destroy showing both VMs and their boot disks are gone and nothing else was left behind.
     *   *Output/Evidence:*
-*   **DoD-8.1.11:** Evidence that the state is stored remotely under the trainee's own prefix and that no local state file exists, or, where the bucket was not in place, the explanation of the remote backend drawn from the trainer's output.
+*   **DoD-8.1.11:** Evidence that the state is stored remotely in the trainee's own state bucket and that no local state file exists, or, where the bucket was not in place, the explanation of the remote backend drawn from the trainer's output.
     *   *Output/Evidence:*
 
 ## 2. How to build it (teach it to the next trainee)

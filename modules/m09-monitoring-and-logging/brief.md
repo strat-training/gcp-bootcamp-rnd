@@ -60,6 +60,4 @@ The trainee can explain what Cloud Monitoring and Cloud Logging are used for, ex
 
 ## Still open
 
-| Question | Who decides |
-| --- | --- |
-| May each trainee create one dashboard and one alerting policy, and do they have the access to create, view and delete them and to view logs? | Sandbox administrator |
+None. The source leaves no choice open for this stage.
