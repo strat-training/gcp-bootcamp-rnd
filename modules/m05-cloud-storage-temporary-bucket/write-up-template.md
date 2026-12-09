@@ -8,19 +8,19 @@
 
 **Repository:** [Link here]
 **Overview:** [One or two sentences, in the trainee's own words, on what was built in this stage]
-**Deliverable:** The bucket description, the object metadata output, the post-deletion verification output and the worked bucket error, with this write-up as the companion
+**Deliverable:** The bucket description, the object listing before and after the page was replaced, the not found error output, the post-deletion verification output and the worked bucket error, with this write-up as the companion
 
 *   **DoD-5.1.1:** The bucket's description output showing its location, storage class, access settings and labels.
     *   *Output/Evidence:*
 *   **DoD-5.1.8:** The output after deletion showing the bucket no longer appears in the project.
     *   *Output/Evidence:*
-*   **DoD-5.1.9:** The sample bucket error and its source, worked through identify, scope, inspect, test and verify, naming the layer investigated first and why.
+*   **DoD-5.1.10:** The object listing before and after the page was replaced, showing the changed size or update time, and a line on why the first version is no longer in the bucket.
     *   *Output/Evidence:*
 
 ## 2. How to build it (teach it to the next trainee)
 > Write a guide covering the scope below, in the order the work was tackled and with the reason for that order. Use the trainee's own output and logs to show reasoning, not just a list of commands. Assume the reader is a peer who has not started this stage yet.
 
-**Guide scope:** from an empty project to a verified clean project after one private bucket was created, used and removed, plus a worked bucket error
+**Guide scope:** from an empty project to a verified clean project after one private bucket was created, used to publish, replace and retire a small test website's files, and removed, plus a worked bucket error
 
 ## 3. Decisions & Core Concepts
 > This section covers the *why* behind the build and the theory applied.

@@ -118,7 +118,7 @@ Trainees may inspect the supplied network and subnet information where their per
 | **Day 2** | Compute Engine fundamentals, VM lifecycle, and cost | Module 3 | Create, inspect, and delete one temporary VM in `bootcamp-public`. Work through documented VM provisioning and connection errors, review what continues to incur charges, and build a cost example for the VM. |
 | **Day 3** | VPC and subnet fundamentals | Module 4 (Lab 4.1) | Review the supplied network and create temporary VMs in the supplied public and private subnets to compare network interfaces. Delete both VMs. Troubleshoot a failed or blocked connection with the structured approach. |
 | **Day 4** | Firewall rules, secure connectivity, and tracing connectivity | Module 4 (Lab 4.2) | Trace a connection between the two VMs and the secure SSH path to them, using what was recorded on Day 3. Read and reason about firewall examples, and inspect the existing firewall configuration read-only. No network changes. Troubleshoot a sample failed SSH connection by working through firewall rules and IAP prerequisites. |
-| **Day 5** | Cloud Storage and common GCP services | Modules 5–6 | Create one small private Cloud Storage bucket, upload/download a maximum of 5 MB of sample objects, inspect metadata, then delete the objects and bucket. Work through a sample bucket error with the structured approach. Review other GCP services conceptually only. |
+| **Day 5** | Cloud Storage and common GCP services | Modules 5–6 | Create one small private Cloud Storage bucket, upload, replace, and download a maximum of 5 MB of sample website files, inspect metadata, delete a file, then delete the remaining objects and bucket. Work through a sample bucket error with the structured approach. Review other GCP services conceptually only. |
 | **Day 6** | Basic Terraform for Compute Engine | Module 7 | Use Terraform to provision one VM in `bootcamp-public` with an ephemeral external IP and one VM in `bootcamp-private` without an external IP, keeping the Terraform state in an administrator-prepared remote bucket. Create the IAP firewall rule for the two VMs in the same configuration. Connect to both using IAP + OS Login, compare their network configurations, change a label in the console to see drift, read plans for an update in place and a replacement, then destroy both and verify cleanup. Work through a sample failed Terraform run. |
 | **Day 7** | Monitoring, logging, and troubleshooting in practice | Module 8 | Provision the VMs again from the trainee's own Terraform configuration, explore Cloud Monitoring and Cloud Logging in the console, build one dashboard and one alerting policy, and review the VM's own log entries. Stop one VM to open and close an incident, cause one harmless error and find it in the logs, and use the logs and metrics to confirm which layer failed. Delete the monitoring resources and destroy the VMs. |
 
@@ -434,7 +434,7 @@ Do not create, modify, or delete firewall rules, routes, or IAM permissions.
 
 **Guided hands-on activity: Create, use, and delete a temporary Cloud Storage bucket**
 
-**Scenario:** A developer needs a temporary place to store a few non-sensitive files for a short test. Create a private Cloud Storage bucket, upload a few sample objects, inspect their metadata, download them, and remove the bucket when finished.
+**Scenario:** A developer needs a temporary place to store a few non-sensitive files for a short test. The bucket acts as the document root of a small test website, whose files are published, checked, replaced, and retired. Create a private Cloud Storage bucket, upload the website files, inspect their metadata, replace and download the page, delete a file, and remove the bucket when finished.
 
 **Lab constraints**
 
@@ -454,14 +454,16 @@ Do not create, modify, or delete firewall rules, routes, or IAM permissions.
 2. Choose a globally unique bucket name that starts with the trainee's surname and first name in lowercase, joined by a hyphen, such as `<surname>-<first-name>-bootcamp-<random-suffix>`.
 3. Create one regional bucket in `asia-southeast1`, using Standard storage, uniform bucket-level access, and public access prevention, and apply the required labels.
 4. For this disposable lab only, set soft-delete duration to `0` at bucket creation, if the project policy allows it. The administrator has approved this. It disables recovery of deleted data.
-5. Create three small synthetic sample files named `sample.txt`, `sample.json`, and `sample.png`, with a combined size no greater than 5 MB.
+5. Create three small synthetic website files named `index.html`, `config.json`, and `logo.png`, with a combined size no greater than 5 MB.
 6. Upload the three objects to the bucket.
 7. Explore the bucket in the Console, covering its location, storage class, access settings, and labels. Then list the objects and inspect basic object metadata such as object name, size, content type, and update time.
-8. Download one object and confirm that its content matches the original.
-9. Explain why the bucket is private and why public access should not be enabled for this activity.
-10. Delete the three objects individually, then delete the empty bucket.
-11. Verify that the bucket is gone. The instructor should also verify that no bucket or live objects remain for the trainee.
-12. Work through a sample error from a bucket operation, taken from this lab (captured before cleanup) or from the Cloud Storage documentation, such as a permission or policy error. Apply identify, scope, inspect, test, and verify, and name the likely layer to investigate first.
+8. Change the page locally, upload it again under the same name, and list the objects again to see what changed in its metadata. Object Versioning is disabled, so the new copy replaces the first one.
+9. Download the live copy of the page and confirm that its content matches the changed version, not the first one.
+10. Delete one object individually, list the bucket to confirm it is gone, and request it once more to capture the not found error.
+11. Explain why the bucket is private and why public access should not be enabled for this activity.
+12. Delete the remaining objects individually, then delete the empty bucket.
+13. Verify that the bucket is gone. The instructor should also verify that no bucket or live objects remain for the trainee.
+14. Work through a sample error from a bucket operation, taken from this lab (captured before cleanup) or from the Cloud Storage documentation, such as a permission or policy error. Apply identify, scope, inspect, test, and verify, and name the likely layer to investigate first.
 
 **Illustrative `gcloud` commands**
 
@@ -480,22 +482,32 @@ gcloud storage buckets create "gs://${BUCKET_NAME}" \
   --labels=projectcode=cloud-bootcamp,owner=<surname>-<first-name>
 ```
 
-Upload and inspect sample files (keep the combined file size at or below 5 MB):
+Upload and inspect the website files (keep the combined file size at or below 5 MB):
 
 ```bash
-gcloud storage cp ./sample.txt ./sample.json ./sample.png "gs://${BUCKET_NAME}/"
+gcloud storage cp ./index.html ./config.json ./logo.png "gs://${BUCKET_NAME}/"
 gcloud storage ls "gs://${BUCKET_NAME}/"
-gcloud storage objects describe "gs://${BUCKET_NAME}/sample.txt"
-gcloud storage cp "gs://${BUCKET_NAME}/sample.txt" ./downloaded-sample.txt
+gcloud storage objects describe "gs://${BUCKET_NAME}/index.html"
 ```
 
-Cleanup: remove the known sample objects individually, then remove the empty bucket. This avoids accidentally deleting unrelated objects.
+Replace the page, download the live copy, and retire one file:
+
+```bash
+gcloud storage cp ./index.html "gs://${BUCKET_NAME}/"
+gcloud storage cp "gs://${BUCKET_NAME}/index.html" ./live-index.html
+gcloud storage rm "gs://${BUCKET_NAME}/logo.png"
+gcloud storage ls "gs://${BUCKET_NAME}/"
+gcloud storage objects describe "gs://${BUCKET_NAME}/logo.png"
+```
+
+The last command is expected to fail with a not found error. Capture it before cleanup.
+
+Cleanup: remove the remaining known objects individually, then remove the empty bucket. This avoids accidentally deleting unrelated objects.
 
 ```bash
 gcloud storage rm \
-  "gs://${BUCKET_NAME}/sample.txt" \
-  "gs://${BUCKET_NAME}/sample.json" \
-  "gs://${BUCKET_NAME}/sample.png"
+  "gs://${BUCKET_NAME}/index.html" \
+  "gs://${BUCKET_NAME}/config.json"
 
 gcloud storage buckets delete "gs://${BUCKET_NAME}"
 ```
@@ -510,7 +522,7 @@ The `--soft-delete-duration=0` setting is appropriate only for disposable traini
 - Soft-deleted objects continue to accrue storage charges until the retention period expires. The default soft-delete retention for new buckets is 7 days unless disabled or changed. Disabling soft delete on this disposable bucket avoids that temporary retention cost but also removes recovery protection.
 - Never upload personal, confidential, production, or customer data.
 
-**Expected learning outcome:** Trainees can create a basic private regional bucket, upload and download small objects, inspect object metadata, understand basic access controls and storage classes, and clean up the bucket while recognizing the cost implications of location, storage class, operations, and soft delete. They can also apply the structured troubleshooting approach to a sample bucket error.
+**Expected learning outcome:** Trainees can create a basic private regional bucket, upload, list, replace, download and delete small objects, inspect object metadata, understand basic access controls and storage classes, and clean up the bucket while recognizing the cost implications of location, storage class, operations, and soft delete. They can also apply the structured troubleshooting approach to a sample bucket error.
 
 **References**
 
