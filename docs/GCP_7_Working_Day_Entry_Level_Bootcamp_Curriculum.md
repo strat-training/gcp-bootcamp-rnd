@@ -58,7 +58,7 @@ For the Day 7 Terraform lab only, trainees may also keep their Terraform state i
 
 ### Free Tier, Singapore region, and sandbox cost expectations
 
-Google Cloud's published Always Free Compute Engine offer covers one non-preemptible `e2-micro` VM per month in `us-west1`, `us-central1`, or `us-east1`, plus an allowance for standard persistent disk. Singapore (`asia-southeast1`) is not one of the eligible Compute Engine Always Free regions. Therefore, a VM deployed in the supplied Singapore subnets **must not be described as Always Free or assumed to cost nothing**. See the [Google Cloud Free Program – Free Tier details](https://docs.cloud.google.com/free/docs/free-cloud-features).
+Google Cloud's published Always Free Compute Engine offer covers one small non-preemptible VM per month in `us-west1`, `us-central1`, or `us-east1`, plus an allowance for standard persistent disk. Singapore (`asia-southeast1`) is not one of the eligible Compute Engine Always Free regions. Therefore, a VM deployed in the supplied Singapore subnets **must not be described as Always Free or assumed to cost nothing**. See the [Google Cloud Free Program – Free Tier details](https://docs.cloud.google.com/free/docs/free-cloud-features).
 
 For this bootcamp, short-lived Compute Engine provisioning is permitted because it is part of the approved sandbox training activity. Treat it as **sandbox-funded / potentially billable usage**, not as guaranteed Always Free usage. Before training, the sandbox administrator must confirm the budget or usage allowance. Each learner may run up to two VMs at once. Learners choose a general-purpose machine type and boot disk size based on cost and usage, and the trainer does not give an exact machine type. Do not select a larger machine type than the lab needs or leave a VM running beyond the scheduled lab.
 
@@ -71,7 +71,7 @@ Apply these rules to every live VM lab:
 - Use only the project `sandbox-cloud-450205`.
 - Use only the existing VPC `bootcamp-vpc` and one of the supplied subnets.
 - Use a zone in `asia-southeast1` that the instructor has approved.
-- Choose a general-purpose machine type based on cost and usage; the trainer does not give an exact type. Do not assume `e2-micro` is Always Free in Singapore.
+- Choose a general-purpose machine type based on cost and usage; the trainer does not give an exact type. Do not assume any machine type is Always Free in Singapore.
 - Use the smallest approved boot disk configuration and a standard disk type, unless the administrator specifies otherwise.
 - Create only the number of VMs required by the current exercise. Do not leave idle VMs running between lab sessions.
 - Do not add GPUs, Local SSDs, additional persistent disks, snapshots, reservations, or static external IP address resources.
