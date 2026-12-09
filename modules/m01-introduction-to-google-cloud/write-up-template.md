@@ -12,9 +12,9 @@
 
 *   **DoD-01:** Evidence (screenshot or output) that the assigned project was opened in the console and the active project ID confirmed as `sandbox-cloud-450205`.
     *   *Output/Evidence:*
-*   **DoD-04:** The Cloud Shell identity and configuration command output, redacted, with a line on what each command reported.
+*   **DoD-04:** The Cloud Shell identity and configuration command output, redacted, with a line on what each command reported, as a screenshot or pasted text.
     *   *Output/Evidence:*
-*   **DoD-06:** For each sample error, its source, the error text, what was identified, scoped, inspected, tested and verified, and the layer checked first.
+*   **DoD-06:** For each sample error, its source, the error text, what was identified, scoped, inspected, tested and verified, and the layer checked first, as a screenshot or pasted text.
     *   *Output/Evidence:*
 
 ## 2. How to build it (teach it to the next trainee)

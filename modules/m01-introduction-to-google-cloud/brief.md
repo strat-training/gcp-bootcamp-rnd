@@ -29,6 +29,8 @@ The trainee can navigate the assigned GCP project, identify the configured proje
 
 ## Definition of done
 
+A screenshot is accepted as evidence for any item below, for example of the console, of Cloud Shell output, of an annotated diagram or example, or of the trainee's own notes. Screenshots are redacted. For an item that asks the trainee to explain or decide, the screenshot shows the trainee's own explanation, not the source alone.
+
 | ID | Definition of done |
 | --- | --- |
 | DoD-01 | Navigates the assigned project in the console and confirms the active project ID is `sandbox-cloud-450205`. |

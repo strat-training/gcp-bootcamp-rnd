@@ -27,6 +27,8 @@ The trainee can read basic firewall rules, distinguish network reachability from
 
 ## Definition of done
 
+A screenshot is accepted as evidence for any item below, for example of the console, of Cloud Shell output, of an annotated diagram or example, or of the trainee's own notes. Screenshots are redacted. For an item that asks the trainee to explain or decide, the screenshot shows the trainee's own explanation, not the source alone.
+
 | ID | Definition of done |
 | --- | --- |
 | DoD-01 | Reads each firewall rule example the trainee sourced and identifies its direction, source, target, protocol, port and action. |

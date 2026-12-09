@@ -26,6 +26,8 @@ The trainee can recognize common GCP services, explain their primary purpose, an
 
 ## Definition of done
 
+A screenshot is accepted as evidence for any item below, for example of the console, of Cloud Shell output, of an annotated diagram or example, or of the trainee's own notes. Screenshots are redacted. For an item that asks the trainee to explain or decide, the screenshot shows the trainee's own explanation, not the source alone.
+
 | ID | Definition of done |
 | --- | --- |
 | DoD-01 | Explains the primary purpose of each common GCP service in the scope. |

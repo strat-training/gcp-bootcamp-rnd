@@ -10,11 +10,11 @@
 **Overview:** [One or two sentences, in the trainee's own words, on what was built in this stage]
 **Deliverable:** The written role-versus-permission comparison, the IAM example analysis and the worked `Permission denied` diagnosis, with this write-up as the companion
 
-*   **DoD-02:** The principal, role and scope identified for each IAM policy example, with its source.
+*   **DoD-02:** The principal, role and scope identified for each IAM policy example, with its source, as a screenshot or pasted text.
     *   *Output/Evidence:*
-*   **DoD-05:** The kinds of permissions identified for creating and deleting a VM and using an existing subnet, with where each applies.
+*   **DoD-05:** The kinds of permissions identified for creating and deleting a VM and using an existing subnet, with where each applies, as a screenshot or pasted text.
     *   *Output/Evidence:*
-*   **DoD-06:** The `Permission denied` diagnosis worked through identify, scope, inspect, test and verify: the example's source, the error text, the layer found (identity, role assignment or resource access) and the reasoning.
+*   **DoD-06:** The `Permission denied` diagnosis worked through identify, scope, inspect, test and verify: the example's source, the error text, the layer found (identity, role assignment or resource access) and the reasoning, as a screenshot or pasted text.
     *   *Output/Evidence:*
 
 ## 2. How to build it (teach it to the next trainee)

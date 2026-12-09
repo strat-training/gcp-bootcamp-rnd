@@ -26,6 +26,8 @@ The trainee can explain how GCP IAM controls access, recognize common principal 
 
 ## Definition of done
 
+A screenshot is accepted as evidence for any item below, for example of the console, of Cloud Shell output, of an annotated diagram or example, or of the trainee's own notes. Screenshots are redacted. For an item that asks the trainee to explain or decide, the screenshot shows the trainee's own explanation, not the source alone.
+
 | ID | Definition of done |
 | --- | --- |
 | DoD-01 | Explains how IAM controls access, including the difference between a role and an individual permission, in the trainee's own written comparison. |
