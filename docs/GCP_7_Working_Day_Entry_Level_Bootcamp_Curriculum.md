@@ -114,7 +114,7 @@ Trainees may inspect the supplied network and subnet information where their per
 
 | Day | Training focus | Modules | Hands-on emphasis |
 |---|---|---|---|
-| **Day 1** | Google Cloud fundamentals and IAM | Modules 1–2 | Install the Google Cloud CLI, navigate the assigned project, use Cloud Shell / `gcloud`, interpret IAM examples, and understand required access. Learn the structured troubleshooting approach and apply it to sample project, region, API, and `Permission denied` errors. No resource provisioning. |
+| **Day 1** | Google Cloud fundamentals and IAM | Modules 1–2 | Install and sign in to the Google Cloud CLI, navigate the assigned project, use Cloud Shell / `gcloud`, interpret IAM examples, and understand required access. Learn the structured troubleshooting approach and apply it to sample project, region, API, and `Permission denied` errors. No resource provisioning. |
 | **Day 2** | VPC and subnet fundamentals | Module 3 | Review the supplied network and create temporary VMs in the supplied public and private subnets to compare network interfaces. Delete both VMs. Troubleshoot a failed or blocked connection with the structured approach. |
 | **Day 3** | Compute Engine fundamentals, VM lifecycle, and cost | Module 4 | Create, inspect, and delete one temporary VM in `bootcamp-public`. Work through documented VM provisioning and connection errors, review what continues to incur charges, and build a cost example for the VM. |
 | **Day 4** | Firewall rules and secure connectivity | Module 5 | Read and reason about firewall examples and connection paths. Inspect the existing firewall configuration read-only. No network changes. Troubleshoot a sample failed SSH connection by working through firewall rules and IAP prerequisites. |
@@ -163,7 +163,7 @@ Troubleshooting, VM lifecycle, and cost awareness are not taught as a separate m
 - Enabling APIs and services (conceptual overview; trainees must not enable APIs unless explicitly authorized)
 - Google Cloud Console navigation
 - Cloud Shell and the Google Cloud CLI (`gcloud`)
-- Installing the Google Cloud CLI on a trainee workstation
+- Installing the Google Cloud CLI on a trainee workstation and signing in with the trainee's own account
 - Basic `gcloud` configuration and project selection
 - Google Cloud billing concepts, budgets, Free Tier limits, and cost awareness
 - A structured troubleshooting approach: identify, scope, inspect, test, and verify
@@ -173,15 +173,16 @@ Troubleshooting, VM lifecycle, and cost awareness are not taught as a separate m
 **Guided hands-on lab: Install the Google Cloud CLI and orient yourself in the assigned project**
 
 1. Install the Google Cloud CLI on your workstation by following Google's official installation instructions for your operating system, and confirm the installed version.
-2. Navigate the assigned project in the Google Cloud console and confirm the active project ID is `sandbox-cloud-450205`.
-3. Open Cloud Shell, run basic identity and configuration commands such as `gcloud auth list`, `gcloud config list`, and `gcloud config get-value project`, and read their output.
-4. Identify the configured project and region from the configuration output. The environment is already configured, so confirm the active project rather than setting it.
-5. Explain the difference between a project, region, and zone using the supplied training environment.
-6. Review the sandbox usage rules and build a cost example from public Free Program and pricing information. Explain which usage drives cost and where Free Tier limits do and do not apply. Do not assume you have permission to view or modify billing settings.
-7. Trigger a wrong project error and a wrong region or zone error read-only in Cloud Shell, and take an example of an API that is not enabled from the documentation. Cite the source of each. Do not enable or disable any API.
-8. Apply identify, scope, inspect, test, and verify to each error, and name the layer to check first.
+2. Sign in to the Google Cloud CLI on your workstation with your own sandbox account, and confirm the account the CLI reports as signed in.
+3. Navigate the assigned project in the Google Cloud console and confirm the active project ID is `sandbox-cloud-450205`.
+4. Open Cloud Shell, run basic identity and configuration commands such as `gcloud auth list`, `gcloud config list`, and `gcloud config get-value project`, and read their output.
+5. Identify the configured project and region from the configuration output. The environment is already configured, so confirm the active project rather than setting it.
+6. Explain the difference between a project, region, and zone using the supplied training environment.
+7. Review the sandbox usage rules and build a cost example from public Free Program and pricing information. Explain which usage drives cost and where Free Tier limits do and do not apply. Do not assume you have permission to view or modify billing settings.
+8. Trigger a wrong project error and a wrong region or zone error read-only in Cloud Shell, and take an example of an API that is not enabled from the documentation. Cite the source of each. Do not enable or disable any API.
+9. Apply identify, scope, inspect, test, and verify to each error, and name the layer to check first.
 
-**Expected learning outcome:** Trainees can install the Google Cloud CLI on their workstation, navigate their assigned GCP project, identify the configured project and region, distinguish regions from zones, and use basic Cloud Shell / `gcloud` commands. They can also apply a structured troubleshooting approach to basic project, region, zone, and API errors.
+**Expected learning outcome:** Trainees can install the Google Cloud CLI on their workstation and sign in to it, navigate their assigned GCP project, identify the configured project and region, distinguish regions from zones, and use basic Cloud Shell / `gcloud` commands. They can also apply a structured troubleshooting approach to basic project, region, zone, and API errors.
 
 **References**
 
@@ -989,7 +990,7 @@ This seven-day bootcamp is intended to establish basic familiarity with Google C
 
 | Cover with guided hands-on practice | Cover conceptually / with examples only |
 |---|---|
-| Google Cloud Console, Cloud Shell, and basic `gcloud` commands, including installing the Google Cloud CLI on the workstation | API enablement and project-level administration |
+| Google Cloud Console, Cloud Shell, and basic `gcloud` commands, including installing and signing in to the Google Cloud CLI on the workstation | API enablement and project-level administration |
 | Reading IAM policy examples | Creating or changing IAM roles, policies, or service accounts |
 | Creating, inspecting, and deleting a temporary Compute Engine VM | Creating disks, snapshots, static IP resources, or other standalone infrastructure |
 | Using the existing `bootcamp-vpc` and supplied subnets | Creating or modifying VPCs, subnets, routes, firewall rules, or network tags (other than the Day 6 IAP rule and its tag) |
