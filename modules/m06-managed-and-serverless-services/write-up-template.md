@@ -1,4 +1,4 @@
-# M06 Write-Up: Cloud Storage Fundamentals and Temporary Bucket Lab
+# M06 Write-Up: Managed and Serverless Google Cloud Services (Concepts Only)
 
 > **Instructions for the trainee:**
 > Copy this file to `write-up.md` in this folder and fill it in as the work goes, not at the end. A write-up finished after the build already works tends to be thin, and it is both the checkpoint evidence and the draft teaching content for the next cohort. Write it so a trainee starting this stage next cohort could follow the same path. Delete all blockquotes (like this one) before submitting. **Never paste credentials, tokens, or key material.**
@@ -8,19 +8,19 @@
 
 **Repository:** [Link here]
 **Overview:** [One or two sentences, in the trainee's own words, on what was built in this stage]
-**Deliverable:** The bucket description, the object metadata output, the post-deletion verification output and the worked bucket error, with this write-up as the companion
+**Deliverable:** The annotated Cloud Run request path, the VM-versus-serverless comparison and the requirement-to-service table, with this write-up as the companion
 
-*   **DoD-6.1.1:** The bucket's description output showing its location, storage class, access settings and labels.
+*   **DoD-02:** The annotated request path to a Cloud Run service, on an architecture diagram the trainee sourced, with its source, as a screenshot or pasted text.
     *   *Output/Evidence:*
-*   **DoD-6.1.8:** The output after deletion showing the bucket no longer appears in the project.
+*   **DoD-05:** The table matching each business requirement to a service, with the reason and what ruled the alternatives out, as a screenshot or pasted text.
     *   *Output/Evidence:*
-*   **DoD-6.1.9:** The sample bucket error and its source, worked through identify, scope, inspect, test and verify, naming the layer investigated first and why.
+*   **DoD-07:** The list of services that need additional setup, APIs, permissions or cost review before use, what each needs, and the error shown when a required API is not enabled, as a screenshot or pasted text.
     *   *Output/Evidence:*
 
 ## 2. How to build it (teach it to the next trainee)
 > Write a guide covering the scope below, in the order the work was tackled and with the reason for that order. Use the trainee's own output and logs to show reasoning, not just a list of commands. Assume the reader is a peer who has not started this stage yet.
 
-**Guide scope:** from an empty project to a verified clean project after one private bucket was created, used and removed, plus a worked bucket error
+**Guide scope:** from an unfamiliar service catalogue to matching simple workload requirements to a suitable service
 
 ## 3. Decisions & Core Concepts
 > This section covers the *why* behind the build and the theory applied.
@@ -28,14 +28,14 @@
 **Key Decisions**
 > Design choices and trade-offs, including any alternative that was considered and rejected.
 
-*   **Why did the trainee choose a regional Standard bucket, and what would each alternative location type or storage class have changed in cost or behaviour?:**
-*   **What does each access setting on the bucket (uniform bucket-level access, public access prevention) prevent, and how did the trainee confirm it?:**
-*   **What did the soft-delete decision change about cost and recoverability, and what approval was needed?:**
+*   **How did the trainee decide which service fits each business requirement, and what ruled the others out?:**
+*   **Where did the trainee draw the line between running a workload on Compute Engine and on Cloud Run, and what would tip it back?:**
+*   **What does a request pass through on the way to a Cloud Run service, and what controls access at each point?:**
 
 **Concepts Applied**
 > Pick 2 to 3 of the ideas below. Explain each in the trainee's own words, based on how it was actually used in this stage, as if teaching someone who has never seen it.
 
-**Ideas this stage covers:** buckets, objects and prefixes, default encryption, Object Versioning and lifecycle management, or Cloud Storage versus persistent disks.
+**Ideas this stage covers:** containers and container images, Cloud Run jobs, request-based scaling and concurrency, or Pub/Sub and asynchronous messaging.
 
 ## 4. AI Collaboration Log
 > Be specific, and answer each prompt below in as many lines as it needs. Only if no AI was used at all, say so in one line and skip the rest.

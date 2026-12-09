@@ -1,6 +1,6 @@
-# M08 Brief: Infrastructure as Code and Terraform Fundamentals
+# M07 Brief: Infrastructure as Code and Terraform Fundamentals
 
-**Day:** 6 · **Builds on:** M04 (VM lifecycle and cleanup verification), M03 and M05 (the supplied subnets, IAP and OS Login concepts) and M06 (buckets and objects, the home of remote state)
+**Day:** 6 · **Builds on:** M03 (VM lifecycle and cleanup verification), M04 (the supplied subnets, IAP and OS Login concepts) and M05 (buckets and objects, the home of remote state)
 
 ## Objective
 
@@ -40,7 +40,7 @@ The trainee can write and modify a basic Terraform configuration, explain the pr
 | If a prerequisite is missing | Security controls are not weakened and trainees do not create IAM bindings or any firewall rule beyond the one in the Firewall rule constraint. The live SSH portion pauses and the trainer supplies screenshots or command output. Provisioning and the plan can still proceed. The fallback for a missing state bucket is under Remote state |
 | Inputs | None from the trainer. The trainee produces a failed validate or plan by introducing a fault into their own configuration (such as an undefined variable or an invalid zone), or takes a documented failed Terraform output, citing the source |
 | Cost | VMs in Singapore are sandbox-funded, potentially billable usage and are not Always Free. No static external IP is reserved. The sandbox budget is $5 per month, shared by all trainees. No VM is left running beyond the lab |
-| Cleanup | `terraform destroy` removes both VMs. Verification finishes first. Only then does the trainee delete their own state object and any local state files. The configuration files are kept, because M09 provisions the VMs again from them |
+| Cleanup | `terraform destroy` removes both VMs. Verification finishes first. Only then does the trainee delete their own state object and any local state files. The configuration files are kept, because M08 provisions the VMs again from them |
 
 ### Target configuration
 
@@ -59,7 +59,7 @@ The trainee can write and modify a basic Terraform configuration, explain the pr
 
 ## Labs
 
-### Lab 8.1: Provision and securely access one public VM and one private VM
+### Lab 7.1: Provision and securely access one public VM and one private VM
 
 | Step | What the trainee does |
 | --- | --- |

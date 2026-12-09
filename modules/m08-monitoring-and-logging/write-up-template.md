@@ -1,4 +1,4 @@
-# M09 Write-Up: Cloud Monitoring and Cloud Logging (Console Lab)
+# M08 Write-Up: Cloud Monitoring and Cloud Logging (Console Lab)
 
 > **Instructions for the trainee:**
 > Copy this file to `write-up.md` in this folder and fill it in as the work goes, not at the end. A write-up finished after the build already works tends to be thin, and it is both the checkpoint evidence and the draft teaching content for the next cohort. Write it so a trainee starting this stage next cohort could follow the same path. Delete all blockquotes (like this one) before submitting. **Never paste credentials, tokens, or key material.**
@@ -10,11 +10,11 @@
 **Overview:** [One or two sentences, in the trainee's own words, on what was built in this stage]
 **Deliverable:** The dashboard and alerting policy screenshots with the incident, the annotated log entries including those for the stop, restart and caused error, the worked troubleshooting of that error and the cleanup verification output, with this write-up as the companion
 
-*   **DoD-9.1.3:** A screenshot of the dashboard with its charts, taken before it was deleted.
+*   **DoD-8.1.3:** A screenshot of the dashboard with its charts, taken before it was deleted.
     *   *Output/Evidence:*
-*   **DoD-9.1.4:** The alerting policy's condition, a screenshot of its incident opening and closing, and the explanation of why stopping the VM triggered it.
+*   **DoD-8.1.4:** The alerting policy's condition, a screenshot of its incident opening and closing, and the explanation of why stopping the VM triggered it.
     *   *Output/Evidence:*
-*   **DoD-9.1.9:** The destroy output and the verification output showing both VMs and their boot disks are gone and that no monitoring resource or other resource was left behind.
+*   **DoD-8.1.9:** The destroy output and the verification output showing both VMs and their boot disks are gone and that no monitoring resource or other resource was left behind.
     *   *Output/Evidence:*
 
 ## 2. How to build it (teach it to the next trainee)

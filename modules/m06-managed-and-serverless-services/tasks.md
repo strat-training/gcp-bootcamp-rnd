@@ -1,4 +1,4 @@
-# M07 Tasks: Managed and Serverless Google Cloud Services (Concepts Only)
+# M06 Tasks: Managed and Serverless Google Cloud Services (Concepts Only)
 
 **Objective:** Recognize common GCP services, explain their primary purpose, and identify suitable services for simple application scenarios without provisioning them.
 

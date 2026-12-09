@@ -1,4 +1,4 @@
-# M08 Write-Up: Infrastructure as Code and Terraform Fundamentals
+# M05 Write-Up: Cloud Storage Fundamentals and Temporary Bucket Lab
 
 > **Instructions for the trainee:**
 > Copy this file to `write-up.md` in this folder and fill it in as the work goes, not at the end. A write-up finished after the build already works tends to be thin, and it is both the checkpoint evidence and the draft teaching content for the next cohort. Write it so a trainee starting this stage next cohort could follow the same path. Delete all blockquotes (like this one) before submitting. **Never paste credentials, tokens, or key material.**
@@ -8,19 +8,19 @@
 
 **Repository:** [Link here]
 **Overview:** [One or two sentences, in the trainee's own words, on what was built in this stage]
-**Deliverable:** The Terraform configuration, the plan, the remote state evidence, the access evidence, the drift and replacement plans, the cleanup verification output and the worked failed run, with this write-up as the companion
+**Deliverable:** The bucket description, the object metadata output, the post-deletion verification output and the worked bucket error, with this write-up as the companion
 
-*   **DoD-8.1.4:** Redacted evidence of an IAP and OS Login connection to each VM, or, where prerequisites were missing, the explanation of the intended flow from the trainer's output.
+*   **DoD-5.1.1:** The bucket's description output showing its location, storage class, access settings and labels.
     *   *Output/Evidence:*
-*   **DoD-8.1.8:** The verification output after destroy showing both VMs and their boot disks are gone and nothing else was left behind.
+*   **DoD-5.1.8:** The output after deletion showing the bucket no longer appears in the project.
     *   *Output/Evidence:*
-*   **DoD-8.1.11:** Evidence that the state is stored remotely in the trainee's own state bucket and that no local state file exists, or, where the bucket was not in place, the explanation of the remote backend drawn from the trainer's output.
+*   **DoD-5.1.9:** The sample bucket error and its source, worked through identify, scope, inspect, test and verify, naming the layer investigated first and why.
     *   *Output/Evidence:*
 
 ## 2. How to build it (teach it to the next trainee)
 > Write a guide covering the scope below, in the order the work was tackled and with the reason for that order. Use the trainee's own output and logs to show reasoning, not just a list of commands. Assume the reader is a peer who has not started this stage yet.
 
-**Guide scope:** from an empty directory to two VMs created with their state kept remotely, reached over IAP with OS Login, a drift and replacement exercise, destroyed and verified gone, plus a worked failed run
+**Guide scope:** from an empty project to a verified clean project after one private bucket was created, used and removed, plus a worked bucket error
 
 ## 3. Decisions & Core Concepts
 > This section covers the *why* behind the build and the theory applied.
@@ -28,14 +28,14 @@
 **Key Decisions**
 > Design choices and trade-offs, including any alternative that was considered and rejected.
 
-*   **How did the trainee structure the configuration (variables and outputs included), and what was left as an input rather than fixed?:**
-*   **What does the plan tell the trainee that the apply would not, and how did the trainee decide it was safe to apply?:**
-*   **How did the trainee show that both VMs were reached the same secure way, and what differs in their addressing?:**
+*   **Why did the trainee choose a regional Standard bucket, and what would each alternative location type or storage class have changed in cost or behaviour?:**
+*   **What does each access setting on the bucket (uniform bucket-level access, public access prevention) prevent, and how did the trainee confirm it?:**
+*   **What did the soft-delete decision change about cost and recoverability, and what approval was needed?:**
 
 **Concepts Applied**
 > Pick 2 to 3 of the ideas below. Explain each in the trainee's own words, based on how it was actually used in this stage, as if teaching someone who has never seen it.
 
-**Ideas this stage covers:** Infrastructure as Code and its benefits, Application Default Credentials, remote state, state locking and state protection, drift and replacement in a plan, referencing existing network resources without creating them, or troubleshooting a failed Terraform run.
+**Ideas this stage covers:** buckets, objects and prefixes, default encryption, Object Versioning and lifecycle management, or Cloud Storage versus persistent disks.
 
 ## 4. AI Collaboration Log
 > Be specific, and answer each prompt below in as many lines as it needs. Only if no AI was used at all, say so in one line and skip the rest.

@@ -1,4 +1,4 @@
-# M06 Brief: Cloud Storage Fundamentals and Temporary Bucket Lab
+# M05 Brief: Cloud Storage Fundamentals and Temporary Bucket Lab
 
 **Day:** 5 · **Builds on:** M01 (the troubleshooting approach) and M02 (IAM concepts for bucket access)
 
@@ -34,7 +34,7 @@ The trainee can create a basic private regional bucket, upload and download smal
 
 ## Labs
 
-### Lab 6.1: Create, use and delete a temporary Cloud Storage bucket
+### Lab 5.1: Create, use and delete a temporary Cloud Storage bucket
 
 Scenario: a developer needs a temporary place to store a few non-sensitive files for a short test.
 

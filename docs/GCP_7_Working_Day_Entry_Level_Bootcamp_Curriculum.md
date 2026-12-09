@@ -115,12 +115,12 @@ Trainees may inspect the supplied network and subnet information where their per
 | Day | Training focus | Modules | Hands-on emphasis |
 |---|---|---|---|
 | **Day 1** | Google Cloud fundamentals and IAM | Modules 1–2 | Install and sign in to the Google Cloud CLI, navigate the assigned project, use Cloud Shell / `gcloud`, interpret IAM examples, and understand required access. Learn the structured troubleshooting approach and apply it to sample project, region, API, and `Permission denied` errors. No resource provisioning. |
-| **Day 2** | VPC and subnet fundamentals | Module 3 | Review the supplied network and create temporary VMs in the supplied public and private subnets to compare network interfaces. Delete both VMs. Troubleshoot a failed or blocked connection with the structured approach. |
-| **Day 3** | Compute Engine fundamentals, VM lifecycle, and cost | Module 4 | Create, inspect, and delete one temporary VM in `bootcamp-public`. Work through documented VM provisioning and connection errors, review what continues to incur charges, and build a cost example for the VM. |
-| **Day 4** | Firewall rules and secure connectivity | Module 5 | Read and reason about firewall examples and connection paths. Inspect the existing firewall configuration read-only. No network changes. Troubleshoot a sample failed SSH connection by working through firewall rules and IAP prerequisites. |
-| **Day 5** | Cloud Storage and common GCP services | Modules 6–7 | Create one small private Cloud Storage bucket, upload/download a maximum of 5 MB of sample objects, inspect metadata, then delete the objects and bucket. Work through a sample bucket error with the structured approach. Review other GCP services conceptually only. |
-| **Day 6** | Basic Terraform for Compute Engine | Module 8 | Use Terraform to provision one VM in `bootcamp-public` with an ephemeral external IP and one VM in `bootcamp-private` without an external IP, keeping the Terraform state in an administrator-prepared remote bucket. Create the IAP firewall rule for the two VMs in the same configuration. Connect to both using IAP + OS Login, compare their network configurations, change a label in the console to see drift, read plans for an update in place and a replacement, then destroy both and verify cleanup. Work through a sample failed Terraform run. |
-| **Day 7** | Monitoring, logging, and troubleshooting in practice | Module 9 | Provision the VMs again from the trainee's own Terraform configuration, explore Cloud Monitoring and Cloud Logging in the console, build one dashboard and one alerting policy, and review the VM's own log entries. Stop one VM to open and close an incident, cause one harmless error and find it in the logs, and use the logs and metrics to confirm which layer failed. Delete the monitoring resources and destroy the VMs. |
+| **Day 2** | Compute Engine fundamentals, VM lifecycle, and cost | Module 3 | Create, inspect, and delete one temporary VM in `bootcamp-public`. Work through documented VM provisioning and connection errors, review what continues to incur charges, and build a cost example for the VM. |
+| **Day 3** | VPC and subnet fundamentals | Module 4 (Lab 4.1) | Review the supplied network and create temporary VMs in the supplied public and private subnets to compare network interfaces. Delete both VMs. Troubleshoot a failed or blocked connection with the structured approach. |
+| **Day 4** | Firewall rules, secure connectivity, and tracing connectivity | Module 4 (Lab 4.2) | Trace a connection between the two VMs and the secure SSH path to them, using what was recorded on Day 3. Read and reason about firewall examples, and inspect the existing firewall configuration read-only. No network changes. Troubleshoot a sample failed SSH connection by working through firewall rules and IAP prerequisites. |
+| **Day 5** | Cloud Storage and common GCP services | Modules 5–6 | Create one small private Cloud Storage bucket, upload/download a maximum of 5 MB of sample objects, inspect metadata, then delete the objects and bucket. Work through a sample bucket error with the structured approach. Review other GCP services conceptually only. |
+| **Day 6** | Basic Terraform for Compute Engine | Module 7 | Use Terraform to provision one VM in `bootcamp-public` with an ephemeral external IP and one VM in `bootcamp-private` without an external IP, keeping the Terraform state in an administrator-prepared remote bucket. Create the IAP firewall rule for the two VMs in the same configuration. Connect to both using IAP + OS Login, compare their network configurations, change a label in the console to see drift, read plans for an update in place and a replacement, then destroy both and verify cleanup. Work through a sample failed Terraform run. |
+| **Day 7** | Monitoring, logging, and troubleshooting in practice | Module 8 | Provision the VMs again from the trainee's own Terraform configuration, explore Cloud Monitoring and Cloud Logging in the console, build one dashboard and one alerting policy, and review the VM's own log entries. Stop one VM to open and close an incident, cause one harmless error and find it in the logs, and use the logs and metrics to confirm which layer failed. Delete the monitoring resources and destroy the VMs. |
 
 ### Troubleshooting, VM lifecycle, and cost: a progressive thread
 
@@ -130,13 +130,13 @@ Troubleshooting, VM lifecycle, and cost awareness are not taught as a separate m
 |---|---|---|---|
 | 1 | 1 | The structured approach; wrong project, wrong region or zone, and API not enabled errors | Billing concepts, budgets, and Free Tier limits |
 | 1 | 2 | IAM: `Permission denied` errors | None |
-| 2 | 3 | Network: routing, internal vs. external IP connectivity, and firewall dependencies | Cleanup of two VMs, with no standalone disk or static external IP left behind |
-| 3 | 4 | VM provisioning errors, unavailable zones, quotas, and VM startup and connection problems | Stopping vs. deleting, components that keep incurring charges, reviewing the instance and boot disk before and after deletion, labels and naming, and a cost example the trainee builds |
-| 4 | 5 | Access: firewall rules, IAP prerequisites, IAM, and OS Login | None |
-| 5 | 6 | Storage: a sample bucket operation error | Soft delete, what continues to incur charges after a delete, and cleanup verification |
-| 5 | 7 | Service prerequisites: API not enabled errors | Cost review before using a service |
-| 6 | 8 | A failed Terraform validate, plan, or apply | Destroying vs. stopping, and cleanup verification |
-| 7 | 9 | Logs and metrics used to confirm which layer failed | Deleting the monitoring resources before the VMs, and cleanup verification |
+| 2 | 3 | VM provisioning errors, unavailable zones, quotas, and VM startup and connection problems | Stopping vs. deleting, components that keep incurring charges, reviewing the instance and boot disk before and after deletion, labels and naming, and a cost example the trainee builds |
+| 3 | 4 | Network: routing, internal vs. external IP connectivity, and firewall dependencies | Cleanup of two VMs, with no standalone disk or static external IP left behind |
+| 4 | 4 | Access: firewall rules, IAP prerequisites, IAM, and OS Login | None |
+| 5 | 5 | Storage: a sample bucket operation error | Soft delete, what continues to incur charges after a delete, and cleanup verification |
+| 5 | 6 | Service prerequisites: API not enabled errors | Cost review before using a service |
+| 6 | 7 | A failed Terraform validate, plan, or apply | Destroying vs. stopping, and cleanup verification |
+| 7 | 8 | Logs and metrics used to confirm which layer failed | Deleting the monitoring resources before the VMs, and cleanup verification |
 
 ---
 
@@ -174,15 +174,17 @@ Troubleshooting, VM lifecycle, and cost awareness are not taught as a separate m
 
 1. Install the Google Cloud CLI on your workstation by following Google's official installation instructions for your operating system, and confirm the installed version.
 2. Sign in to the Google Cloud CLI on your workstation with your own sandbox account, and confirm the account the CLI reports as signed in.
-3. Navigate the assigned project in the Google Cloud console and confirm the active project ID is `sandbox-cloud-450205`.
-4. Open Cloud Shell, run basic identity and configuration commands such as `gcloud auth list`, `gcloud config list`, and `gcloud config get-value project`, and read their output.
-5. Identify the configured project and region from the configuration output. The environment is already configured, so confirm the active project rather than setting it.
-6. Explain the difference between a project, region, and zone using the supplied training environment.
-7. Review the sandbox usage rules and build a cost example from public Free Program and pricing information. Explain which usage drives cost and where Free Tier limits do and do not apply. Do not assume you have permission to view or modify billing settings.
-8. Trigger a wrong project error and a wrong region or zone error read-only in Cloud Shell, and take an example of an API that is not enabled from the documentation. Cite the source of each. Do not enable or disable any API.
-9. Apply identify, scope, inspect, test, and verify to each error, and name the layer to check first.
+3. Set the active project on your workstation CLI to `sandbox-cloud-450205`, for example with `gcloud config set project`, and confirm the CLI reports it.
+4. Navigate the assigned project in the Google Cloud console and confirm the active project ID is `sandbox-cloud-450205`.
+5. Open Cloud Shell, run basic identity and configuration commands such as `gcloud auth list`, `gcloud config list`, and `gcloud config get-value project`, and read their output.
+6. Identify the configured project and region from the configuration output. Cloud Shell is already configured, so confirm the active project there rather than setting it.
+7. Compare the workstation CLI with Cloud Shell, show that both report the same account and project, and explain any difference.
+8. Explain the difference between a project, region, and zone using the supplied training environment.
+9. Review the sandbox usage rules and build a cost example from public Free Program and pricing information. Explain which usage drives cost and where Free Tier limits do and do not apply. Do not assume you have permission to view or modify billing settings.
+10. Trigger a wrong project error and a wrong region or zone error read-only in Cloud Shell, and take an example of an API that is not enabled from the documentation. Cite the source of each. Do not enable or disable any API.
+11. Apply identify, scope, inspect, test, and verify to each error, and name the layer to check first.
 
-**Expected learning outcome:** Trainees can install the Google Cloud CLI on their workstation and sign in to it, navigate their assigned GCP project, identify the configured project and region, distinguish regions from zones, and use basic Cloud Shell / `gcloud` commands. They can also apply a structured troubleshooting approach to basic project, region, zone, and API errors.
+**Expected learning outcome:** Trainees can install the Google Cloud CLI on their workstation, sign in to it, set its project, navigate their assigned GCP project, identify the configured project and region, distinguish regions from zones, and use basic Cloud Shell / `gcloud` commands. They can also apply a structured troubleshooting approach to basic project, region, zone, and API errors.
 
 **References**
 
@@ -228,55 +230,9 @@ Troubleshooting, VM lifecycle, and cost awareness are not taught as a separate m
 
 ---
 
-## Day 2 – Google Cloud VPC and Subnet Fundamentals
+## Day 2 – Compute Engine Fundamentals
 
-### Module 3: Virtual Private Cloud (VPC) Fundamentals
-
-**Topics**
-
-- Introduction to Google Cloud VPC
-- VPC networks and network isolation
-- Global VPC networks and regional subnets
-- Auto mode vs. custom mode VPC networks
-- IPv4 ranges and CIDR notation
-- Subnet IP ranges and secondary IP ranges (conceptual overview)
-- Internal and external IP addresses
-- Routes and default routes
-- How VM instances communicate within a VPC
-- Troubleshooting connectivity between VMs: internal vs. external IP connectivity, routing, and firewall dependencies
-- VPC network peering (conceptual overview)
-- Shared VPC (conceptual overview)
-- Understanding the supplied `bootcamp-vpc`, `bootcamp-public`, and `bootcamp-private`
-- Understanding that Google Cloud's public/private subnet labels do not by themselves determine internet reachability
-
-**Guided hands-on lab: Compare VM network attachment in the existing subnets**
-
-1. Explore the supplied `bootcamp-vpc` in the Console and record the CIDR ranges and region of `bootcamp-public` and `bootcamp-private`, where permissions allow.
-2. Create one temporary VM in `bootcamp-public` and one temporary VM in `bootcamp-private`, named for example `<surname>-<first-name>-public-vm` and `<surname>-<first-name>-private-vm`. Label both VMs as the VM provisioning guardrails require. Use a general-purpose machine type and boot disk size chosen by cost and usage.
-3. For each VM, inspect in the Console the network interface, subnet, internal IP, zone, and external IP setting.
-4. Compare the two VMs' network attachments and explain which subnet each internal IP belongs to.
-5. Explore the available routes and firewall configuration in the Console. Do not create or modify routes, firewall rules, network tags, or IAM settings.
-6. A connectivity test between the VMs may be attempted only if the existing firewall configuration permits it. A failed test is acceptable learning evidence: trainees should identify which network path or firewall dependency may be responsible, without changing the configuration. Apply identify, scope, inspect, test, and verify to the result.
-7. Delete both VMs and their boot disks before ending the lab. Verify that neither instance remains and that no standalone disk or static external IP address was left behind.
-8. Work through a VM connectivity scenario that contrasts internal and external IP connectivity, taken from the two VMs in this lab or from a documented example. Apply identify, scope, inspect, test, and verify, and name the likely layer to investigate first.
-
-**Important:** The subnet labels do not guarantee that one VM is internet-accessible or that traffic between the VMs is permitted. Do not make connectivity success a pass/fail requirement for this guided exercise.
-
-**Expected learning outcome:** Trainees can describe the relationship between a VPC, subnet, route, and VM network interface; distinguish the network attachment of a VM in each supplied subnet; understand the dependencies that affect connectivity, and troubleshoot a failed connection between VMs with the structured approach.
-
-**References**
-
-- [VPC overview](https://docs.cloud.google.com/vpc/docs/overview)
-- [VPC networks](https://docs.cloud.google.com/vpc/docs/vpc)
-- [VPC subnets](https://docs.cloud.google.com/vpc/docs/subnets)
-- [Routes](https://docs.cloud.google.com/vpc/docs/routes)
-- [Networking overview for Compute Engine instances](https://docs.cloud.google.com/compute/docs/networking/network-overview)
-
----
-
-## Day 3 – Compute Engine Fundamentals
-
-### Module 4: Compute Engine and Virtual Machine Management
+### Module 3: Compute Engine and Virtual Machine Management
 
 **Topics**
 
@@ -366,12 +322,25 @@ gcloud compute instances delete <surname>-<first-name>-public-vm \
 
 ---
 
-## Day 4 – VPC Firewall Rules and Secure Connectivity
+## Days 3–4 – Google Cloud VPC, Firewall Rules, and Secure Connectivity
 
-### Module 5: Cloud Network Security and VM Connectivity
+### Module 4: VPC Fundamentals, Firewall Rules, and Secure Connectivity
 
 **Topics**
 
+- Introduction to Google Cloud VPC
+- VPC networks and network isolation
+- Global VPC networks and regional subnets
+- Auto mode vs. custom mode VPC networks
+- IPv4 ranges and CIDR notation
+- Subnet IP ranges and secondary IP ranges (conceptual overview)
+- Internal and external IP addresses
+- Routes and default routes
+- How VM instances communicate within a VPC
+- VPC network peering (conceptual overview)
+- Shared VPC (conceptual overview)
+- Understanding the supplied `bootcamp-vpc`, `bootcamp-public`, and `bootcamp-private`
+- Understanding that Google Cloud's public/private subnet labels do not by themselves determine internet reachability
 - Introduction to VPC firewall rules
 - Ingress vs. egress traffic
 - Firewall rule direction, priority, action, and targets
@@ -388,7 +357,7 @@ gcloud compute instances delete <surname>-<first-name>-public-vm \
 - Required IAP and OS Login IAM roles
 - IAP firewall source range and SSH port requirements
 - Why unrestricted SSH access from `0.0.0.0/0` should be avoided
-- Basic connectivity troubleshooting, including firewall issues and IAP connection prerequisites
+- Tracing and troubleshooting connectivity between VMs and over SSH: internal vs. external IP connectivity, routing, firewall, IAP, and OS Login dependencies
 
 **Key distinction: IAP and OS Login solve different parts of secure VM access**
 
@@ -397,23 +366,42 @@ gcloud compute instances delete <surname>-<first-name>-public-vm \
 - For SSH through IAP, the network firewall must allow ingress from IAP's TCP forwarding range `35.235.240.0/20` to TCP port `22` on the target VMs. The users also need the appropriate IAP and OS Login IAM permissions.
 - A public VM can still use IAP + OS Login. Having an external IP does not mean SSH should be exposed directly to the internet. Do not allow SSH from `0.0.0.0/0`.
 
-**Guided hands-on lab: Read and reason about network policy; do not modify it**
+**Guided hands-on lab 1 (Day 3): Compare VM network attachment in the existing subnets**
+
+1. Explore the supplied `bootcamp-vpc` in the Console and record the CIDR ranges and region of `bootcamp-public` and `bootcamp-private`, where permissions allow.
+2. Create one temporary VM in `bootcamp-public` and one temporary VM in `bootcamp-private`, named for example `<surname>-<first-name>-public-vm` and `<surname>-<first-name>-private-vm`. Label both VMs as the VM provisioning guardrails require. Use a general-purpose machine type and boot disk size chosen by cost and usage.
+3. For each VM, inspect in the Console the network interface, subnet, internal IP, zone, and external IP setting.
+4. Compare the two VMs' network attachments and explain which subnet each internal IP belongs to.
+5. Explore the available routes and firewall configuration in the Console. Do not create or modify routes, firewall rules, network tags, or IAM settings.
+6. A connectivity test between the VMs may be attempted only if the existing firewall configuration permits it. A failed test is acceptable learning evidence: trainees should identify which network path or firewall dependency may be responsible, without changing the configuration. Apply identify, scope, inspect, test, and verify to the result.
+7. Delete both VMs and their boot disks before ending the lab. Verify that neither instance remains and that no standalone disk or static external IP address was left behind.
+8. Work through a VM connectivity scenario that contrasts internal and external IP connectivity, taken from the two VMs in this lab or from a documented example. Apply identify, scope, inspect, test, and verify, and name the likely layer to investigate first.
+
+**Important:** The subnet labels do not guarantee that one VM is internet-accessible or that traffic between the VMs is permitted. Do not make connectivity success a pass/fail requirement for this guided exercise.
+
+**Guided hands-on lab 2 (Day 4): Trace connectivity to the two VMs and reason about network policy; do not modify it**
 
 1. Review firewall rule examples taken from the VPC firewall documentation, or from the project's existing rules, and identify direction, source, target, protocol, port, and action.
 2. Write traffic-flow cases and decide whether each connection should be allowed or denied.
 3. Compare an IAM permission failure with a network firewall failure.
 4. Distinguish network reachability from SSH authentication.
-5. Trace the secure SSH path: trainee workstation → IAP TCP forwarding → VM internal IP:22 → OS Login authentication. Explain how IAP and OS Login work together.
-6. Explain why a private VM without an external IP can still be reached through IAP when the required firewall and IAM prerequisites are in place.
-7. Inspect, read-only, the existing firewall rules that apply to the temporary VMs. Do not assume that an IAP rule already exists.
-8. Work through a failed SSH connection example taken from the documentation, using the identify, scope, inspect, test, and verify approach, and decide which of the firewall rules, IAM permissions, IAP prerequisites, or OS Login to check first.
+5. Inspect, read-only, the existing firewall rules that apply to the temporary VMs. Do not assume that an IAP rule already exists.
+6. Trace a connection between the two VMs from Day 3 layer by layer, using their recorded network attachments, the routes, and the inspected firewall rules: the addresses, the route, the firewall rule that decides it, and the verdict.
+7. Trace the secure SSH path to the two VMs: trainee workstation → IAP TCP forwarding → VM internal IP:22 → OS Login authentication. Mark at each hop what must be in place and whether the inspected configuration provides it, and explain how IAP and OS Login work together.
+8. Explain why a private VM without an external IP can still be reached through IAP when the required firewall and IAM prerequisites are in place.
+9. Work through a failed SSH connection example taken from the documentation, using the identify, scope, inspect, test, and verify approach, and decide which of the firewall rules, IAM permissions, IAP prerequisites, or OS Login to check first.
 
 Do not create, modify, or delete firewall rules, routes, or IAM permissions.
 
-**Expected learning outcome:** Trainees can read basic firewall rules, distinguish network reachability from SSH authentication, and explain how IAP and OS Login work together to provide secure VM access. They can also troubleshoot a failed SSH connection through the firewall and IAP prerequisites.
+**Expected learning outcome:** Trainees can describe the relationship between a VPC, subnet, route, and VM network interface; distinguish the network attachment of a VM in each supplied subnet; read basic firewall rules; trace a connection through the addressing, route, firewall, IAP, and OS Login layers; distinguish network reachability from SSH authentication; explain how IAP and OS Login work together to provide secure VM access; and troubleshoot a failed connection with the structured approach.
 
 **References**
 
+- [VPC overview](https://docs.cloud.google.com/vpc/docs/overview)
+- [VPC networks](https://docs.cloud.google.com/vpc/docs/vpc)
+- [VPC subnets](https://docs.cloud.google.com/vpc/docs/subnets)
+- [Routes](https://docs.cloud.google.com/vpc/docs/routes)
+- [Networking overview for Compute Engine instances](https://docs.cloud.google.com/compute/docs/networking/network-overview)
 - [VPC firewall rules](https://docs.cloud.google.com/firewall/docs/firewalls)
 - [Connect to Linux VMs using IAP](https://docs.cloud.google.com/compute/docs/connect/ssh-using-iap)
 - [Set up OS Login](https://docs.cloud.google.com/compute/docs/oslogin/set-up-oslogin)
@@ -424,7 +412,7 @@ Do not create, modify, or delete firewall rules, routes, or IAM permissions.
 
 ## Day 5 – Cloud Storage and Common GCP Services
 
-### Module 6: Cloud Storage Fundamentals and Temporary Bucket Lab
+### Module 5: Cloud Storage Fundamentals and Temporary Bucket Lab
 
 **Topics**
 
@@ -535,7 +523,7 @@ The `--soft-delete-duration=0` setting is appropriate only for disposable traini
 - [Disable soft delete](https://docs.cloud.google.com/storage/docs/disable-soft-delete)
 - [Delete buckets](https://docs.cloud.google.com/storage/docs/deleting-buckets)
 
-### Module 7: Managed and Serverless Google Cloud Services – Concepts Only
+### Module 6: Managed and Serverless Google Cloud Services – Concepts Only
 
 **Topics**
 
@@ -585,7 +573,7 @@ The `--soft-delete-duration=0` setting is appropriate only for disposable traini
 
 ## Day 6 – Basic Terraform for Compute Engine
 
-### Module 8: Infrastructure as Code and Terraform Fundamentals
+### Module 7: Infrastructure as Code and Terraform Fundamentals
 
 **Topics**
 
@@ -890,7 +878,7 @@ Review the proposed deletion and confirm it removes only the two trainee-created
 
 ## Day 7 – Monitoring, Logging, and Troubleshooting in Practice
 
-### Module 9: Cloud Monitoring and Cloud Logging – Console Lab
+### Module 8: Cloud Monitoring and Cloud Logging – Console Lab
 
 **Topics**
 

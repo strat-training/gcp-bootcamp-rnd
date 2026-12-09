@@ -1,6 +1,6 @@
-# M04 Brief: Compute Engine and VM Management
+# M03 Brief: Compute Engine and VM Management
 
-**Day:** 3 · **Builds on:** M03 (the supplied VPC and subnets, and creating and deleting VMs in them) and M01 (the troubleshooting approach)
+**Day:** 2 · **Builds on:** M01 (the troubleshooting approach and the Cloud Shell and CLI basics) and M02 (the IAM permissions needed to create and delete a VM and to use a subnet)
 
 ## Objective
 
@@ -23,7 +23,7 @@ The trainee can create a temporary VM in the existing public subnet, identify it
 | Constraint | Detail |
 | --- | --- |
 | Project and region | Project `sandbox-cloud-450205`; region Singapore (`asia-southeast1`); any zone in that region (the default is `asia-southeast1-a`) |
-| Network | The existing VPC `bootcamp-vpc` and subnet `bootcamp-public` only |
+| Network | The existing VPC `bootcamp-vpc` and subnet `bootcamp-public` only. The trainee uses them as supplied, and how the network works is covered in M04 |
 | VM | One temporary VM; a general-purpose machine type the trainee chooses by cost and usage (the brief names none); Debian 12; a standard boot disk whose size the trainee chooses by cost and usage, set to auto-delete with the VM |
 | External access | No external IP and no static external IP address. No connection method and no internet egress is assumed to be configured, so the trainee connects only where the method they found is already in place and changes no firewall or IAM setting |
 | Not permitted | Creating or changing VPCs, subnets, routes, firewall rules, IAM roles, service accounts or static IP addresses; GPUs, Local SSDs, additional disks, snapshots or reservations; changing firewall or IAM settings when access is unavailable |
@@ -35,7 +35,7 @@ The trainee can create a temporary VM in the existing public subnet, identify it
 
 ## Labs
 
-### Lab 4.1: Create and decommission a VM in the existing public subnet
+### Lab 3.1: Create and decommission a VM in the existing public subnet
 
 | Step | What the trainee does |
 | --- | --- |

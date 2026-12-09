@@ -1,4 +1,4 @@
-# M04 Write-Up: Compute Engine and VM Management
+# M03 Write-Up: Compute Engine and VM Management
 
 > **Instructions for the trainee:**
 > Copy this file to `write-up.md` in this folder and fill it in as the work goes, not at the end. A write-up finished after the build already works tends to be thin, and it is both the checkpoint evidence and the draft teaching content for the next cohort. Write it so a trainee starting this stage next cohort could follow the same path. Delete all blockquotes (like this one) before submitting. **Never paste credentials, tokens, or key material.**
@@ -10,11 +10,11 @@
 **Overview:** [One or two sentences, in the trainee's own words, on what was built in this stage]
 **Deliverable:** The VM's description output before deletion, the post-deletion verification output, the worked VM examples with their sources and the cost example, with this write-up as the companion
 
-*   **DoD-4.1.3:** The VM's description output, trimmed to the name, labels, zone, machine type, status, boot disk, network interface, subnet and internal IP fields, with a line on what each tells the reader.
+*   **DoD-3.1.3:** The VM's description output, trimmed to the name, labels, zone, machine type, status, boot disk, network interface, subnet and internal IP fields, with a line on what each tells the reader.
     *   *Output/Evidence:*
-*   **DoD-4.1.5:** The output after deletion showing the VM and its boot disk are gone, and that no standalone disk or static external IP address remains.
+*   **DoD-3.1.5:** The output after deletion showing the VM and its boot disk are gone, and that no standalone disk or static external IP address remains.
     *   *Output/Evidence:*
-*   **DoD-4.1.7:** For each VM example, its source, the error, what was identified, scoped, inspected, tested and verified, and the layer to investigate first.
+*   **DoD-3.1.7:** For each VM example, its source, the error, what was identified, scoped, inspected, tested and verified, and the layer to investigate first.
     *   *Output/Evidence:*
 
 ## 2. How to build it (teach it to the next trainee)
