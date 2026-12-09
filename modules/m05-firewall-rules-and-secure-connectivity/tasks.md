@@ -42,5 +42,5 @@ No build tasks. This stage has no labs.
 - [ ] **V-04** checks **DoD-04**. Confirm network reachability was distinguished from SSH authentication. Validates: R-03, R-04.
 - [ ] **V-05** checks **DoD-05**. Confirm the secure SSH path was traced from the trainee workstation through IAP TCP forwarding and the VM's internal IP address to OS Login authentication, and that how IAP and OS Login work together was explained. Validates: R-03, R-04.
 - [ ] **V-06** checks **DoD-06**. Confirm the trainee explains why a private VM with no external IP can still be reached through IAP when the firewall and IAM prerequisites are in place. Validates: R-02, R-03.
-- [ ] **V-07** checks **DoD-07**. Conditional: only where read access is available. Confirm the existing firewall rules that would apply to the training VMs were inspected, without assuming an IAP rule exists. Validates: R-01.
+- [ ] **V-07** checks **DoD-07**. Confirm the existing firewall rules that would apply to the training VMs were inspected, without assuming an IAP rule exists. Validates: R-01.
 - [ ] **V-08** checks **DoD-08**. Confirm the identify, scope, inspect, test and verify approach was applied to a failed SSH connection example the trainee sourced, naming which firewall rule, IAM permission, IAP prerequisite or OS Login setting to check first. Validates: R-01, R-03, R-04, R-05.

@@ -41,7 +41,7 @@
 - [ ] **B-3.1.2** (Lab 3.1, step 2). Create one temporary VM in `bootcamp-public` and one in `bootcamp-private`, using a general-purpose machine type and boot disk size chosen by cost and usage, named and labelled as the stack constraints require.
 - [ ] **B-3.1.3** (Lab 3.1, step 3). For each VM, inspect in the console the network interface, subnet, internal IP, zone and external IP setting.
 - [ ] **B-3.1.4** (Lab 3.1, step 4). Compare the two VMs' network attachments and explain which subnet each internal IP belongs to.
-- [ ] **B-3.1.5** (Lab 3.1, step 5, optional, only with read access). Explore the available routes and firewall configuration in the console.
+- [ ] **B-3.1.5** (Lab 3.1, step 5). Explore the available routes and firewall configuration in the console.
 - [ ] **B-3.1.6** (Lab 3.1, step 6, optional, only if the existing firewall configuration permits it). Attempt a connectivity test between the VMs. If it fails, identify which dependency may be responsible, applying identify, scope, inspect, test and verify to the result.
 - [ ] **B-3.1.7** (Lab 3.1, step 7). Delete both VMs and their boot disks before ending the lab, then verify that neither instance remains and that no standalone disk or static external IP address was left behind.
 - [ ] **B-3.1.8** (Lab 3.1, step 8). Work through a connectivity scenario contrasting internal and external IP connectivity, taken from the two VMs or from a documented example, applying identify, scope, inspect, test and verify, and name the layer to investigate first.

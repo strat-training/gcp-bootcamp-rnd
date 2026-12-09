@@ -24,13 +24,13 @@ The trainee can describe the relationship between a VPC, a subnet, a route and a
 | Project and region | Project `sandbox-cloud-450205`; region Singapore (`asia-southeast1`); any zone in that region (the default is `asia-southeast1-a`) |
 | Network | The existing VPC `bootcamp-vpc` with subnets `bootcamp-public` and `bootcamp-private` only |
 | VMs | Two temporary VMs, one in each supplied subnet, using a general-purpose machine type and boot disk size the trainee chooses by cost and usage. A trainee may run up to two VMs at once. Boot disks auto-delete with the VM. No external IP and no static external IP address |
-| Read-only inspection | Routes and firewall configuration are reviewed only where the trainee has read access |
+| Read-only inspection | Trainees have read access to routes and firewall configuration, which are reviewed read-only |
 | Not permitted | Creating or modifying routes, firewall rules, network tags or IAM settings; GPUs, Local SSDs, additional disks, snapshots or reservations |
 | Connectivity | A test between the VMs is attempted only if the existing firewall configuration permits it. The configuration is never changed to force a result. The subnet names `bootcamp-public` and `bootcamp-private` do not guarantee internet access or traffic between the VMs |
 | Naming | Every resource name starts with the trainee's surname and first name in lowercase, joined by a hyphen, for example `tumnog-toni-public-vm`. A name of more than one word, or with accents or apostrophes, is written in lowercase without accents or apostrophes and with its words joined by hyphens, for example `de-la-cruz-maria`. Where two trainees would share an identifier, the trainer assigns a numeric suffix such as `-2` |
 | Labels | Every VM carries the labels `projectcode: cloud-bootcamp` and `owner:` the trainee's surname and first name in lowercase, joined by a hyphen |
 | Inputs | None from the trainer. The trainee takes the scenario from their own two VMs, contrasting internal and external IP connectivity, or from a documented example where the firewall blocks the test, citing the source |
-| Cost | VMs in Singapore are sandbox-funded, potentially billable usage and are not Always Free. No VM is left running beyond the lab |
+| Cost | VMs in Singapore are sandbox-funded, potentially billable usage and are not Always Free. The sandbox budget is $5 per month, shared by all trainees. No VM is left running beyond the lab |
 | Cleanup | Both VMs are deleted, not stopped. Only the VMs created for this lab are deleted |
 
 ## Labs
@@ -43,7 +43,7 @@ The trainee can describe the relationship between a VPC, a subnet, a route and a
 | 2 | Creates one temporary VM in `bootcamp-public` and one in `bootcamp-private`, with unique names and a general-purpose machine type and boot disk size the trainee chooses by cost and usage, named and labelled as the stack constraints require. |
 | 3 | For each VM, inspects in the console the network interface, subnet, internal IP, zone and external IP setting. |
 | 4 | Compares the two VMs' network attachments and explains which subnet each internal IP belongs to. |
-| 5 | (Optional, only with read access) Explores the available routes and firewall configuration in the console. |
+| 5 | Explores the available routes and firewall configuration in the console. |
 | 6 | (Optional, only if the existing firewall configuration permits it) Attempts a connectivity test between the VMs. If it fails, identifies which network path or firewall dependency may be responsible, applying identify, scope, inspect, test and verify to the result. |
 | 7 | Deletes both VMs and their boot disks before ending the lab and verifies that neither instance remains and that no standalone disk or static external IP address was left behind. |
 | 8 | Works through a VM connectivity scenario that contrasts internal and external IP connectivity, taken from the trainee's own two VMs or from a documented example, applying identify, scope, inspect, test and verify and naming the layer to investigate first. |
@@ -60,6 +60,4 @@ The trainee can describe the relationship between a VPC, a subnet, a route and a
 
 ## Still open
 
-| Question | Who decides |
-| --- | --- |
-| Does the trainee have read access to routes and firewall rules? | Trainer |
+None. The source leaves no choice open for this stage.

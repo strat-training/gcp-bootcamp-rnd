@@ -30,7 +30,7 @@ The trainee can create a temporary VM in the existing public subnet, identify it
 | Naming | Every resource name starts with the trainee's surname and first name in lowercase, joined by a hyphen, for example `tumnog-toni-public-vm`. A name of more than one word, or with accents or apostrophes, is written in lowercase without accents or apostrophes and with its words joined by hyphens, for example `de-la-cruz-maria`. Where two trainees would share an identifier, the trainer assigns a numeric suffix such as `-2` |
 | Labels | Every VM carries the labels `projectcode: cloud-bootcamp` and `owner:` the trainee's surname and first name in lowercase, joined by a hyphen |
 | Inputs | None from the trainer. The trainee finds a documented example of each of a VM provisioning error, an unavailable zone and a VM connection problem, and builds a cost example for the VM from public pricing information, citing each source |
-| Cost | A VM in Singapore is sandbox-funded, potentially billable usage and is not Always Free. A trainee may run up to two VMs at once. No VM is left running beyond the lab |
+| Cost | A VM in Singapore is sandbox-funded, potentially billable usage and is not Always Free. A trainee may run up to two VMs at once. The sandbox budget is $5 per month, shared by all trainees. No VM is left running beyond the lab |
 | Cleanup | The VM is deleted, not stopped. Only the VM created for this lab is deleted, and no resource the trainee did not create |
 
 ## Labs
@@ -61,6 +61,4 @@ The trainee can create a temporary VM in the existing public subnet, identify it
 
 ## Still open
 
-| Question | Who decides |
-| --- | --- |
-| What is the budget or usage allowance for each trainee? | Sandbox administrator |
+None. The source leaves no choice open for this stage.

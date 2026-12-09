@@ -69,4 +69,3 @@ Scenario: a developer needs a temporary place to store a few non-sensitive files
 | --- | --- |
 | Does project policy permit disabling soft delete on this bucket, or has the administrator approved the cost of any enforced soft-delete retention? | Sandbox administrator |
 | Is one bucket per trainee with a 5 MB cap approved, with immediate end-of-lab cleanup? | Sandbox administrator |
-| Which Cloud Storage permissions does the trainee hold for creating, listing, describing and deleting the bucket and its objects? | Sandbox administrator |
