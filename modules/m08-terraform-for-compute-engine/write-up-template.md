@@ -8,7 +8,7 @@
 
 **Repository:** [Link here]
 **Overview:** [One or two sentences, in the trainee's own words, on what was built in this stage]
-**Deliverable:** The Terraform configuration, the plan, the remote state evidence, the access evidence, the cleanup verification output and the worked failed run, with this write-up as the companion
+**Deliverable:** The Terraform configuration, the plan, the remote state evidence, the access evidence, the drift and replacement plans, the cleanup verification output and the worked failed run, with this write-up as the companion
 
 *   **DoD-8.1.4:** Redacted evidence of an IAP and OS Login connection to each VM, or, where prerequisites were missing, the explanation of the intended flow from the trainer's output.
     *   *Output/Evidence:*
@@ -20,7 +20,7 @@
 ## 2. How to build it (teach it to the next trainee)
 > Write a guide covering the scope below, in the order the work was tackled and with the reason for that order. Use the trainee's own output and logs to show reasoning, not just a list of commands. Assume the reader is a peer who has not started this stage yet.
 
-**Guide scope:** from an empty directory to two VMs created with their state kept remotely, reached over IAP with OS Login, destroyed and verified gone, plus a worked failed run
+**Guide scope:** from an empty directory to two VMs created with their state kept remotely, reached over IAP with OS Login, a drift and replacement exercise, destroyed and verified gone, plus a worked failed run
 
 ## 3. Decisions & Core Concepts
 > This section covers the *why* behind the build and the theory applied.
@@ -35,7 +35,7 @@
 **Concepts Applied**
 > Pick 2 to 3 of the ideas below. Explain each in the trainee's own words, based on how it was actually used in this stage, as if teaching someone who has never seen it.
 
-**Ideas this stage covers:** Infrastructure as Code and its benefits, Application Default Credentials, remote state, state locking and state protection, referencing existing network resources without creating them, or troubleshooting a failed Terraform run.
+**Ideas this stage covers:** Infrastructure as Code and its benefits, Application Default Credentials, remote state, state locking and state protection, drift and replacement in a plan, referencing existing network resources without creating them, or troubleshooting a failed Terraform run.
 
 ## 4. AI Collaboration Log
 > Be specific, and answer each prompt below in as many lines as it needs. Only if no AI was used at all, say so in one line and skip the rest.

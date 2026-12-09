@@ -1,4 +1,4 @@
-# M09 Write-Up: Cloud Monitoring and Cloud Logging (Console Lab and Samples)
+# M09 Write-Up: Cloud Monitoring and Cloud Logging (Console Lab)
 
 > **Instructions for the trainee:**
 > Copy this file to `write-up.md` in this folder and fill it in as the work goes, not at the end. A write-up finished after the build already works tends to be thin, and it is both the checkpoint evidence and the draft teaching content for the next cohort. Write it so a trainee starting this stage next cohort could follow the same path. Delete all blockquotes (like this one) before submitting. **Never paste credentials, tokens, or key material.**
@@ -8,11 +8,11 @@
 
 **Repository:** [Link here]
 **Overview:** [One or two sentences, in the trainee's own words, on what was built in this stage]
-**Deliverable:** The dashboard and alerting policy screenshots, the annotated log entries and sample metrics, the worked sample error and the cleanup verification output, with this write-up as the companion
+**Deliverable:** The dashboard and alerting policy screenshots with the incident, the annotated log entries including those for the stop, restart and caused error, the worked troubleshooting of that error and the cleanup verification output, with this write-up as the companion
 
 *   **DoD-9.1.3:** A screenshot of the dashboard with its charts, taken before it was deleted.
     *   *Output/Evidence:*
-*   **DoD-9.1.4:** The alerting policy's condition and threshold, a screenshot of its observed state, and the explanation of why it did or did not fire.
+*   **DoD-9.1.4:** The alerting policy's condition, a screenshot of its incident opening and closing, and the explanation of why stopping the VM triggered it.
     *   *Output/Evidence:*
 *   **DoD-9.1.9:** The destroy output and the verification output showing both VMs and their boot disks are gone and that no monitoring resource or other resource was left behind.
     *   *Output/Evidence:*
@@ -20,7 +20,7 @@
 ## 2. How to build it (teach it to the next trainee)
 > Write a guide covering the scope below, in the order the work was tackled and with the reason for that order. Use the trainee's own output and logs to show reasoning, not just a list of commands. Assume the reader is a peer who has not started this stage yet.
 
-**Guide scope:** from VMs provisioned again with the trainee's own Terraform to a dashboard, an alerting policy, the VM's own log entries and a worked sample error, then a clean teardown
+**Guide scope:** from VMs provisioned again with the trainee's own Terraform to a dashboard, an alerting policy that fires when a VM is stopped, the log entries behind the incident and behind an error the trainee caused, then a clean teardown
 
 ## 3. Decisions & Core Concepts
 > This section covers the *why* behind the build and the theory applied.
@@ -29,8 +29,8 @@
 > Design choices and trade-offs, including any alternative that was considered and rejected.
 
 *   **Which built-in metrics did the trainee choose for the dashboard and the alerting policy, and why do they show VM health?:**
-*   **How did the trainee choose the alert condition and threshold, and what did the policy's state show about that choice?:**
-*   **How did the trainee combine a metric and a log entry to confirm which layer failed in the sample error, and what ruled the other layers out?:**
+*   **How did the trainee choose the alert condition so that a stopped VM would trigger it, and what did the incident show about that choice?:**
+*   **How did the trainee combine the log entry for the caused error with the VM metrics to confirm which layer failed, and which layers did the metrics rule out?:**
 
 **Concepts Applied**
 > Pick 2 to 3 of the ideas below. Explain each in the trainee's own words, based on how it was actually used in this stage, as if teaching someone who has never seen it.

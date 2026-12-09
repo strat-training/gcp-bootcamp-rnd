@@ -18,22 +18,22 @@
 | --- | --- | --- | --- |
 | 1. Infrastructure as Code | R-01 | none | none (no Acceptance clause covers it) |
 | 2. Configuration language | R-02 | B-8.1.1, B-8.1.3, B-8.1.4 | V-8.1.1, V-8.1.2, V-8.1.6 |
-| 3. Terraform state | R-03 | B-8.1.16 | V-8.1.6, V-8.1.8 |
+| 3. Terraform state | R-03 | B-8.1.15, B-8.1.18 | V-8.1.6, V-8.1.8, V-8.1.12 |
 | 4. Remote state | R-04 | B-8.1.7, B-8.1.11 | V-8.1.11 |
-| 5. The Terraform workflow | R-05 | B-8.1.8, B-8.1.9, B-8.1.10, B-8.1.15 | V-8.1.1, V-8.1.7 |
+| 5. The Terraform workflow | R-05 | B-8.1.8, B-8.1.9, B-8.1.10, B-8.1.15, B-8.1.16, B-8.1.17 | V-8.1.1, V-8.1.7, V-8.1.12, V-8.1.13 |
 | 6. Authentication | R-06 | B-8.1.1, B-8.1.2 | V-8.1.10 |
 | 7. VM network interfaces | R-07 | B-8.1.4, B-8.1.5, B-8.1.12 | V-8.1.2, V-8.1.3, V-8.1.5 |
 | 8. Secure access | R-08 | B-8.1.6, B-8.1.13, B-8.1.14 | V-8.1.2, V-8.1.4, V-8.1.5 |
-| 9. Destroy, lifecycle and cost | R-09 | B-8.1.15, B-8.1.16 | V-8.1.7, V-8.1.8, V-8.1.9 |
-| 10. Troubleshooting a Terraform run | R-10 | B-8.1.17 | V-8.1.10 |
+| 9. Destroy, lifecycle and cost | R-09 | B-8.1.17, B-8.1.18 | V-8.1.7, V-8.1.8, V-8.1.9 |
+| 10. Troubleshooting a Terraform run | R-10 | B-8.1.19 | V-8.1.10 |
 
 ## Research
 
 - [ ] **R-01 Infrastructure as Code** (Scope 1). Research what problem IaC solves compared with working in the console, and how Terraform turns configuration into resources. Look in the Terraform overview for Google Cloud.
 - [ ] **R-02 Configuration language** (Scope 2). Research how provider, resource, variable and output blocks fit together, and how a configuration refers to infrastructure it does not manage. Look in the Terraform language documentation and the Google provider documentation.
-- [ ] **R-03 Terraform state** (Scope 3). Research what state records, what goes wrong if it is lost before a destroy, and how it is protected.
+- [ ] **R-03 Terraform state** (Scope 3). Research what state records, what goes wrong if it is lost before a destroy, how it is protected, and what happens when a resource is changed outside Terraform.
 - [ ] **R-04 Remote state** (Scope 4). Research what a remote backend changes compared with local state (where the state lives, who can read or change it, and what happens when two runs overlap), and what must exist before the workflow can use one. Look in the Terraform documentation on state and backends.
-- [ ] **R-05 The Terraform workflow** (Scope 5). Research what each workflow step does (init, fmt, validate, plan, apply, destroy), and what the plan must show before an apply is safe. Look in the Terraform CLI workflow documentation.
+- [ ] **R-05 The Terraform workflow** (Scope 5). Research what each workflow step does (init, fmt, validate, plan, apply, destroy), what the plan must show before an apply is safe, and how a plan shows an update in place versus a replacement. Look in the Terraform CLI workflow documentation.
 - [ ] **R-06 Authentication** (Scope 6). Research how Terraform obtains credentials from Application Default Credentials, and why service account keys are avoided. Look in the Terraform authentication for Google Cloud documentation.
 - [ ] **R-07 VM network interfaces** (Scope 7). Research how a VM's network interface ends up with an external IP or without one, and the difference between an ephemeral and a static address. Look in the Google provider documentation for VM instances and the Compute Engine IP address documentation.
 - [ ] **R-08 Secure access** (Scope 8). Research how OS Login is enabled on a VM instance, and what must be in place before an IAP tunnel to a VM's internal IP works. Look in the OS Login and IAP TCP forwarding documentation.
@@ -58,9 +58,11 @@
 - [ ] **B-8.1.12** (Lab 8.1, step 12). Explore both VMs in the console, compare their subnet, internal IP, external IP, zone, machine type and boot disk, and check that what the console shows matches the configuration.
 - [ ] **B-8.1.13** (Lab 8.1, step 13). (Conditional on the administrator prerequisites) Connect to each VM using IAP TCP forwarding and OS Login, not by direct SSH to the public VM's external IP. Look in the IAP TCP forwarding and OS Login documentation.
 - [ ] **B-8.1.14** (Lab 8.1, step 14). Compare the two access paths: why the private VM can be reached without an external IP, and why the public VM should still use IAP and OS Login rather than exposing SSH directly.
-- [ ] **B-8.1.15** (Lab 8.1, step 15). Run `terraform destroy` from the same directory and state, and review its plan.
-- [ ] **B-8.1.16** (Lab 8.1, step 16). Verify that both VMs, their boot disks and the firewall rule are gone and that nothing else was left behind, keeping the state until destroy and verification have finished, and then deleting the state: on the remote backend, only the trainee's own state object.
-- [ ] **B-8.1.17** (Lab 8.1, step 17). Work through a failed Terraform output (a failed validate, plan or apply), produced by introducing a fault into the trainee's own configuration or taken from a documented example, applying identify, scope, inspect, test and verify and naming the layer to investigate first.
+- [ ] **B-8.1.15** (Lab 8.1, step 15). Change one label on one VM in the console, run a plan and record the drift it reports, then apply the plan, once the Apply gate in the brief's stack constraints is met, so the VM matches the configuration again.
+- [ ] **B-8.1.16** (Lab 8.1, step 16). Make two changes to the configuration, one that the plan shows as an update in place and one that it shows as a replacement, run a plan for each without applying it, and explain from the provider documentation why the two plans differ. Then revert both changes.
+- [ ] **B-8.1.17** (Lab 8.1, step 17). Run `terraform destroy` from the same directory and state, and review its plan.
+- [ ] **B-8.1.18** (Lab 8.1, step 18). Verify that both VMs, their boot disks and the firewall rule are gone and that nothing else was left behind, keeping the state until destroy and verification have finished, and then deleting the state: on the remote backend, only the trainee's own state object.
+- [ ] **B-8.1.19** (Lab 8.1, step 19). Work through a failed Terraform output (a failed validate, plan or apply), produced by introducing a fault into the trainee's own configuration or taken from a documented example, applying identify, scope, inspect, test and verify and naming the layer to investigate first.
 
 ## Verify
 
@@ -72,8 +74,10 @@
 - [ ] **V-8.1.4** checks **DoD-8.1.4**. Confirm each VM is reached through IAP TCP forwarding and OS Login with no direct SSH to the public VM's external IP. Where the administrator prerequisites are not in place, confirm the trainee explains the intended flow from trainer-provided output instead. Validates: R-08, B-8.1.6, B-8.1.13.
 - [ ] **V-8.1.5** checks **DoD-8.1.5**. Confirm the trainee explains the difference between an ephemeral external IP and no external IP, why the private VM is reachable without one, and why the public VM still uses IAP and OS Login. Validates: R-07, R-08, B-8.1.5, B-8.1.14.
 - [ ] **V-8.1.6** checks **DoD-8.1.6**. Confirm the trainee explains the provider, resource, variable, output and state concepts as used in their own configuration. Validates: R-02, R-03, B-8.1.1, B-8.1.3, B-8.1.4, B-8.1.11.
-- [ ] **V-8.1.7** checks **DoD-8.1.7**. Confirm the destroy plan deletes only the two trainee-created VMs and the trainee's firewall rule. Validates: R-05, R-09, B-8.1.15.
-- [ ] **V-8.1.8** checks **DoD-8.1.8**. Confirm both VMs, their boot disks and the firewall rule are verified gone, with no static external IP, standalone disk or other resource left behind, and that the state was preserved until verification finished and then deleted by the trainee. Validates: R-03, R-09, B-8.1.15, B-8.1.16.
-- [ ] **V-8.1.9** checks **DoD-8.1.9**. Confirm the trainee explains why destroying the VMs differs from stopping them, and which components, such as boot disks and external IP addresses, can keep incurring charges. Validates: R-09, B-8.1.15, B-8.1.16.
-- [ ] **V-8.1.10** checks **DoD-8.1.10**. Confirm the identify, scope, inspect, test and verify approach was applied to a failed Terraform output the trainee sourced, and that the layer to investigate first is named. Validates: R-06, R-10, B-8.1.17.
+- [ ] **V-8.1.7** checks **DoD-8.1.7**. Confirm the destroy plan deletes only the two trainee-created VMs and the trainee's firewall rule. Validates: R-05, R-09, B-8.1.17.
+- [ ] **V-8.1.8** checks **DoD-8.1.8**. Confirm both VMs, their boot disks and the firewall rule are verified gone, with no static external IP, standalone disk or other resource left behind, and that the state was preserved until verification finished and then deleted by the trainee. Validates: R-03, R-09, B-8.1.17, B-8.1.18.
+- [ ] **V-8.1.9** checks **DoD-8.1.9**. Confirm the trainee explains why destroying the VMs differs from stopping them, and which components, such as boot disks and external IP addresses, can keep incurring charges. Validates: R-09, B-8.1.17, B-8.1.18.
+- [ ] **V-8.1.10** checks **DoD-8.1.10**. Confirm the identify, scope, inspect, test and verify approach was applied to a failed Terraform output the trainee sourced, and that the layer to investigate first is named. Validates: R-06, R-10, B-8.1.19.
 - [ ] **V-8.1.11** checks **DoD-8.1.11**. Confirm the state is stored remotely in the trainee's own state bucket with no local state file, and that the trainee explains what a remote backend changes compared with local state, including locking and who can access it. Where the state bucket or the trainee's access to it is not in place, confirm the trainee gives that explanation from trainer-provided output instead. Validates: R-04, B-8.1.7, B-8.1.11.
+- [ ] **V-8.1.12** checks **DoD-8.1.12**. Confirm the trainee reports the drift the plan showed after the console change, explains why it appeared, and shows the VM matching the configuration again after the apply. Validates: R-03, R-05, B-8.1.15.
+- [ ] **V-8.1.13** checks **DoD-8.1.13**. Confirm the trainee shows one change planned as an update in place and one planned as a replacement, and explains from the provider documentation why the two plans differ. Validates: R-05, B-8.1.16.

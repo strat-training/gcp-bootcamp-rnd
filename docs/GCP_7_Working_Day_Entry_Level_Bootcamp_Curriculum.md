@@ -52,11 +52,11 @@ Trainees must not create, modify, or delete:
 - Monitoring dashboards or alerting policies other than the one dashboard and one alerting policy of the Day 7 monitoring lab, and any notification channels, uptime checks, logging sinks, or log-based metrics
 - Snapshots, standalone disks, or any other GCP resource outside the approved Compute Engine VM instance, its automatically managed boot disk, and the single temporary Day 5 Cloud Storage bucket with up to 5 MB of sample objects
 
-For the Day 6 Terraform lab only, trainees may create one ingress firewall rule on `bootcamp-vpc` that allows only IAP TCP forwarding traffic to their own two VMs. The rule targets a network tag that starts with the trainee's surname and first name, which the trainee also attaches to the two VM instances. The rule is created and destroyed with Terraform along with the VMs. This does not permit trainees to create or modify any other firewall rule, IAM bindings, or service accounts. All other network, firewall, IAM, and project-level configuration remains administrator-managed.
+For the Day 6 Terraform lab only, trainees may create one ingress firewall rule on `bootcamp-vpc` that allows only IAP TCP forwarding traffic to their own two VMs. The rule targets a network tag that starts with the trainee's surname and first name, which the trainee also attaches to the two VM instances. The rule is created and destroyed with Terraform along with the VMs. This does not permit trainees to create or modify any other firewall rule, IAM bindings, or service accounts. For the drift exercise, trainees may also change one label on one of their own VMs in the console. All other network, firewall, IAM, and project-level configuration remains administrator-managed.
 
 For the Day 6 Terraform lab only, trainees may also keep their Terraform state in a remote state bucket that the administrator prepares for each trainee, named `<surname>-<first-name>-state-bucket`, writing and deleting only the state object in their own bucket. This does not permit trainees to create or modify the bucket, its settings, or its IAM. Where the bucket or a trainee's access to it is not in place, the lab runs on local state and the remote-state steps are explained from instructor-provided output.
 
-For the Day 7 monitoring lab only, trainees may provision the same two VMs again from their own Terraform configuration, and may create one Cloud Monitoring dashboard and one alerting policy in the console, using built-in VM metrics only and with no notification channel. This does not permit trainees to install an agent, create notification channels, uptime checks, logging sinks, or log-based metrics, or change IAM, firewall, or network settings. The dashboard and the alerting policy are deleted before the VMs are destroyed.
+For the Day 7 monitoring lab only, trainees may provision the same two VMs again from their own Terraform configuration, and may create one Cloud Monitoring dashboard and one alerting policy in the console, using built-in VM metrics only and with no notification channel. They may stop and restart one of the two VMs to trigger the alerting policy, and cause one harmless error that changes nothing. This does not permit trainees to install an agent, create notification channels, uptime checks, logging sinks, or log-based metrics, or change IAM, firewall, or network settings. The dashboard and the alerting policy are deleted before the VMs are destroyed.
 
 ### Free Tier, Singapore region, and sandbox cost expectations
 
@@ -119,8 +119,8 @@ Trainees may inspect the supplied network and subnet information where their per
 | **Day 3** | Compute Engine fundamentals, VM lifecycle, and cost | Module 4 | Create, inspect, and delete one temporary VM in `bootcamp-public`. Work through documented VM provisioning and connection errors, review what continues to incur charges, and build a cost example for the VM. |
 | **Day 4** | Firewall rules and secure connectivity | Module 5 | Read and reason about firewall examples and connection paths. Inspect the existing firewall configuration read-only. No network changes. Troubleshoot a sample failed SSH connection by working through firewall rules and IAP prerequisites. |
 | **Day 5** | Cloud Storage and common GCP services | Modules 6–7 | Create one small private Cloud Storage bucket, upload/download a maximum of 5 MB of sample objects, inspect metadata, then delete the objects and bucket. Work through a sample bucket error with the structured approach. Review other GCP services conceptually only. |
-| **Day 6** | Basic Terraform for Compute Engine | Module 8 | Use Terraform to provision one VM in `bootcamp-public` with an ephemeral external IP and one VM in `bootcamp-private` without an external IP, keeping the Terraform state in an administrator-prepared remote bucket. Create the IAP firewall rule for the two VMs in the same configuration. Connect to both using IAP + OS Login, compare their network configurations, then destroy both and verify cleanup. Work through a sample failed Terraform run. |
-| **Day 7** | Monitoring, logging, and troubleshooting in practice | Module 9 | Provision the VMs again from the trainee's own Terraform configuration, explore Cloud Monitoring and Cloud Logging in the console, build one dashboard and one alerting policy, and review the VM's own log entries. Delete the monitoring resources and destroy the VMs, then use instructor-provided metrics and logs to confirm which layer failed in sample errors from the earlier days. |
+| **Day 6** | Basic Terraform for Compute Engine | Module 8 | Use Terraform to provision one VM in `bootcamp-public` with an ephemeral external IP and one VM in `bootcamp-private` without an external IP, keeping the Terraform state in an administrator-prepared remote bucket. Create the IAP firewall rule for the two VMs in the same configuration. Connect to both using IAP + OS Login, compare their network configurations, change a label in the console to see drift, read plans for an update in place and a replacement, then destroy both and verify cleanup. Work through a sample failed Terraform run. |
+| **Day 7** | Monitoring, logging, and troubleshooting in practice | Module 9 | Provision the VMs again from the trainee's own Terraform configuration, explore Cloud Monitoring and Cloud Logging in the console, build one dashboard and one alerting policy, and review the VM's own log entries. Stop one VM to open and close an incident, cause one harmless error and find it in the logs, and use the logs and metrics to confirm which layer failed. Delete the monitoring resources and destroy the VMs. |
 
 ### Troubleshooting, VM lifecycle, and cost: a progressive thread
 
@@ -601,6 +601,8 @@ The `--soft-delete-duration=0` setting is appropriate only for disposable traini
   - `terraform apply`
   - `terraform destroy`
 - Understanding the difference between `plan` and `apply`
+- Reading a plan: updates in place versus replacements
+- Drift: what happens when a resource is changed outside Terraform
 - Basic authentication using the approved training environment and Application Default Credentials (ADC)
 - Why long-lived service account keys should not be used
 - Referencing the existing VPC and subnet names without creating network resources
@@ -698,9 +700,11 @@ gcloud compute ssh <surname>-<first-name>-private-vm \
 ```
 
 16. Compare the access paths. Explain why the private VM can be reached without an external IP and why the public VM should still use IAP + OS Login rather than exposing SSH directly.
-17. Run `terraform destroy` from the same directory and state. Review the plan and confirm that it deletes only the two trainee-created VMs and the trainee's firewall rule.
-18. Verify that both VMs, their auto-delete boot disks, and the firewall rule are gone. Confirm that no static external IP, standalone disk, or other resource was left behind. Preserve the Terraform state until destroy and verification have completed, then delete it: on the remote backend, only the trainee's own state object.
-19. Work through a failed Terraform output (a failed `terraform validate`, `plan`, or `apply`), produced by introducing a fault into the trainee's own configuration or taken from a documented example. Apply identify, scope, inspect, test, and verify, and name the likely layer to investigate first.
+17. Change one label on one of your VMs in the Console, run `terraform plan`, and record the drift it reports. Apply the plan, once the instructor confirms what it changes, so the VM matches the configuration again.
+18. Make two changes to your configuration, one that the plan shows as an update in place and one that it shows as a replacement. Run a plan for each without applying it, explain from the provider documentation why the two plans differ, and then revert both changes.
+19. Run `terraform destroy` from the same directory and state. Review the plan and confirm that it deletes only the two trainee-created VMs and the trainee's firewall rule.
+20. Verify that both VMs, their auto-delete boot disks, and the firewall rule are gone. Confirm that no static external IP, standalone disk, or other resource was left behind. Preserve the Terraform state until destroy and verification have completed, then delete it: on the remote backend, only the trainee's own state object.
+21. Work through a failed Terraform output (a failed `terraform validate`, `plan`, or `apply`), produced by introducing a fault into the trainee's own configuration or taken from a documented example. Apply identify, scope, inspect, test, and verify, and name the likely layer to investigate first.
 
 **Illustrative Terraform configuration (instructor reference, not starter code)**
 
@@ -863,7 +867,7 @@ terraform destroy
 
 Review the proposed deletion and confirm it removes only the two trainee-created Compute Engine VMs. The `auto_delete = true` setting configures each boot disk to be deleted with its VM. Verify that both instances and disks are gone before deleting any state. Keep the state until verification has finished. The trainee then deletes their own state object, or removes the local state if the local-state fallback was used. The configuration files are kept, because the Day 7 monitoring lab provisions the VMs again from them.
 
-**Expected learning outcome:** Trainees can write and modify a basic Terraform configuration, understand provider/resource/variable/output/state concepts, keep Terraform state in a remote backend, provision two Compute Engine VMs in existing public and private subnets, explain the difference between an ephemeral external IP and no external IP, securely connect to both VMs using IAP TCP forwarding and OS Login, destroy both VMs with Terraform, and troubleshoot a failed Terraform run with the structured approach.
+**Expected learning outcome:** Trainees can write and modify a basic Terraform configuration, understand provider/resource/variable/output/state concepts, keep Terraform state in a remote backend, provision two Compute Engine VMs in existing public and private subnets, explain the difference between an ephemeral external IP and no external IP, securely connect to both VMs using IAP TCP forwarding and OS Login, destroy both VMs with Terraform, explain drift and the difference between an in-place update and a replacement in a plan, and troubleshoot a failed Terraform run with the structured approach.
 
 **References**
 
@@ -881,7 +885,7 @@ Review the proposed deletion and confirm it removes only the two trainee-created
 
 ## Day 7 – Monitoring, Logging, and Troubleshooting in Practice
 
-### Module 9: Cloud Monitoring and Cloud Logging – Console Lab and Samples
+### Module 9: Cloud Monitoring and Cloud Logging – Console Lab
 
 **Topics**
 
@@ -904,17 +908,17 @@ Review the proposed deletion and confirm it removes only the two trainee-created
 1. Confirm the active project is `sandbox-cloud-450205` and provision the VMs again from your own Terraform configuration from Day 6, following the same workflow and instructor apply gate.
 2. Explore Cloud Monitoring in the Console and identify the built-in metrics a VM reports and what each shows about the VM's health.
 3. Build one dashboard with at least two charts of a VM's metrics. Start its name with your surname and first name in lowercase, joined by a hyphen.
-4. Create one alerting policy on a VM metric, with a condition and threshold you choose by reasoning about the VM's normal behavior. Name it the same way and attach no notification channel.
-5. Observe the alerting policy. Record its state and any incident, and explain why it did or did not fire.
-6. Explore Logs Explorer in the Console, find the log entries that record the creation of a VM, and record each entry's timestamp, severity, resource type, and message.
-7. Pick one point on a dashboard chart, find the log entry that explains it, and explain how the metric and the log entry together support troubleshooting.
-8. Delete the alerting policy and the dashboard. Then run `terraform destroy`, verify that both VMs and their boot disks are gone and that no monitoring resource, standalone disk, or static external IP address was left behind, and only then delete the state (on the remote backend, only your own state object) and the local working directory.
-9. Interpret the instructor-provided sample metrics and, for each instructor-provided sample log entry, identify the timestamp, severity, resource type, and error message.
-10. Work through an instructor-provided sample error from the earlier days (project, API, IAM, VM, network, or access) with matching sample logs and metrics. Apply identify, scope, inspect, test, and verify, and use the logs and metrics together to confirm which layer failed.
+4. Create one alerting policy on a VM metric, with a condition you choose by reasoning about what a stopped VM looks like in that metric. Name it the same way and attach no notification channel.
+5. Stop one VM and observe the alerting policy until its incident opens. Restart the VM, observe the incident close, and record when each happened and what the metric showed.
+6. Explore Logs Explorer in the Console, find the log entries that record the creation, stop, and restart of a VM, and record each entry's timestamp, severity, resource type, and message.
+7. Pick the point on a dashboard chart where the incident opened, find the log entries that explain it, and explain how the metric and the log entries together support troubleshooting.
+8. Cause one harmless error that changes nothing, such as a create request with a zone or machine type that does not exist, or a request for a VM that does not exist. Find its log entry in Logs Explorer and record the timestamp, severity, resource type, and error message. If the error leaves no log entry, explain why and cause a second one.
+9. Apply identify, scope, inspect, test, and verify to the error. Use its log entry and the VM metrics together to confirm which layer failed, and state which layers the metrics rule out.
+10. Delete the alerting policy and the dashboard. Then run `terraform destroy`, verify that both VMs, their boot disks, and the firewall rule are gone and that no monitoring resource, standalone disk, or static external IP address was left behind, and only then delete the state (on the remote backend, only your own state object) and the local working directory.
 
-**Important:** Use built-in VM metrics only. Do not install an agent. Do not create notification channels, uptime checks, logging sinks, log-based metrics, or any monitoring resource beyond the one dashboard and one alerting policy. Do not assume that dashboards, alerting policies, notification channels, logging sinks, or Ops Agent installations already exist. Check the current Cloud Monitoring and Cloud Logging pricing before creating a monitoring resource.
+**Important:** Use built-in VM metrics only. Do not install an agent. Do not create notification channels, uptime checks, logging sinks, log-based metrics, or any monitoring resource beyond the one dashboard and one alerting policy. Cause only the one harmless error described in step 8, and never change IAM, firewall, network, or project settings to provoke an error. Do not assume that dashboards, alerting policies, notification channels, logging sinks, or Ops Agent installations already exist. Check the current Cloud Monitoring and Cloud Logging pricing before creating a monitoring resource.
 
-**Expected learning outcome:** Trainees can explain what Cloud Monitoring and Cloud Logging are used for, explore them in the Console on VMs provisioned from their own Terraform configuration, build a simple dashboard and an alerting policy, interpret basic metrics and logs, understand how observability supports troubleshooting, and use logs and metrics together to confirm which layer failed in a sample error.
+**Expected learning outcome:** Trainees can explain what Cloud Monitoring and Cloud Logging are used for, explore them in the Console on VMs provisioned from their own Terraform configuration, build a simple dashboard and an alerting policy, interpret basic metrics and logs, understand how observability supports troubleshooting, and use logs and metrics together to confirm which layer failed in an error they caused.
 
 **References**
 
@@ -937,7 +941,7 @@ Use this as a guide for an eight-hour training day. Adjust the balance based on 
 | Recap, questions, and cleanup verification | 1 hour |
 | **Total** | **8 hours** |
 
-For days without live provisioning, use the hands-on allocation for console navigation, command-line exploration, written comparisons, architecture diagrams, configuration reading, examples that trainees source from documentation, and the instructor-provided samples used on Day 7. Do not create additional GCP resources to fill the lab time.
+For days without live provisioning, use the hands-on allocation for console navigation, command-line exploration, written comparisons, architecture diagrams, configuration reading, and examples that trainees source from documentation. Do not create additional GCP resources to fill the lab time.
 
 ---
 
@@ -968,8 +972,8 @@ Before the first training day, confirm the following:
 - The instructor has a reference Terraform configuration, which is not given to trainees as starter code and is used to check each trainee's plan at the apply gate. It creates exactly two `google_compute_instance` resources, one in `bootcamp-public` with an ephemeral external IP and one in `bootcamp-private` without an external IP, plus one `google_compute_firewall` resource. Both VMs enable OS Login and use the trainee-defined IAP SSH network tag that the firewall rule targets. The Terraform code must not create any other firewall rule, or any IAM, VPC, subnet, route, static IP, Cloud Storage bucket, or service account resources.
 - For the Day 6 Terraform lab, the administrator has prepared a state bucket for each trainee, granted each trainee read, write and delete access to only their own bucket, and named each bucket `<surname>-<first-name>-state-bucket`.
 - For the Day 7 monitoring lab, the sandbox administrator has approved one dashboard and one alerting policy per trainee and granted the access to create, view, and delete them and to view logs, and each trainee has kept their Terraform configuration from Day 6.
-- Instructor-provided sample logs and metrics are ready for the Day 7 exercises. For the other concept-only days, trainees source IAM policies, firewall rules and architecture diagrams from documentation.
-- Trainees source their own troubleshooting examples from documentation or their own labs: project, region, and API errors and `Permission denied` (Day 1), VM provisioning, unavailable-zone, and connectivity errors (Days 2–3), a failed SSH connection (Day 4), a bucket operation error (Day 5), and a failed Terraform output (Day 6), plus a cost example built from public pricing information. Instructor-provided sample errors with matching logs and metrics are ready for Day 7.
+- On the concept-only days, trainees source IAM policies, firewall rules and architecture diagrams from documentation.
+- Trainees source their own troubleshooting examples from documentation or their own labs: project, region, and API errors and `Permission denied` (Day 1), VM provisioning, unavailable-zone, and connectivity errors (Days 2–3), a failed SSH connection (Day 4), a bucket operation error (Day 5), and a failed Terraform output (Day 6), a harmless error they cause themselves and find in the logs (Day 7), plus a cost example built from public pricing information.
 - The VM naming convention (every resource name starts with the trainee's surname and first name in lowercase, joined by a hyphen) and the required `projectcode` and `owner` labels are distributed to trainees.
 - A cleanup procedure is available to identify and remove trainee-created VMs left behind after each lab, subject to administrator approval.
 
@@ -989,7 +993,7 @@ This seven-day bootcamp is intended to establish basic familiarity with Google C
 | Reading firewall examples and reasoning about traffic | Deploying VPN, Cloud NAT, peering, load balancing, or hybrid connectivity |
 | Creating one temporary private Cloud Storage bucket in `asia-southeast1`, uploading up to 5 MB of sample objects, and deleting the bucket after the lab | Creating additional buckets, public buckets, large object sets, or storage configurations outside the Day 5 exercise |
 | Reviewing Cloud Run and managed-service architecture diagrams | Deploying Cloud Run, GKE, databases, Pub/Sub, or other managed services |
-| Interpreting sample metrics, logs, and error output; exploring a lab VM's metrics and logs in the Console and building one dashboard and one alerting policy in the Day 7 lab | Creating further dashboards or alerts, notification channels, uptime checks, logging sinks, or log-based metrics |
+| Interpreting metrics, logs, and error output; in the Day 7 lab, exploring a lab VM's metrics and logs in the Console, building one dashboard and one alerting policy, and finding a harmless error the trainee caused in the logs | Creating further dashboards or alerts, notification channels, uptime checks, logging sinks, or log-based metrics |
 | Terraform plan/apply/destroy for two Compute Engine VMs (one public-subnet VM with an ephemeral external IP and one private-subnet VM with no external IP), using IAP + OS Login, with the state kept in an administrator-prepared remote bucket | Terraform provisioning of networks, IAM, firewall rules other than the one IAP rule, Cloud Storage, databases, static external IPs, or any non-VM resource |
 
 ## Final recommendation
