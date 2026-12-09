@@ -20,25 +20,27 @@ The trainee can read basic firewall rules, distinguish network reachability from
 
 | Constraint | Detail |
 | --- | --- |
-| Format | Concept and read-only practice. No resource is provisioned |
+| Format | A read-and-reason lab with a read-only inspection of the existing firewall rules. No resource is provisioned or changed |
 | Inputs | None from the trainer. The trainee takes firewall rule examples from the VPC firewall documentation, or from the project's existing rules, writes their own traffic-flow cases, and finds a documented failed SSH connection example, citing each source |
 | Read-only inspection | Trainees have read access to the existing firewall rules, which are inspected read-only. The existence of an IAP rule is not assumed |
 | Not permitted | Creating, modifying or deleting firewall rules, routes or IAM permissions |
+| Evidence | A screenshot is accepted as evidence for any Acceptance clause, for example of the console, of Cloud Shell or terminal output, or of the trainee's own notes. Screenshots are redacted. For a clause that asks the trainee to explain or decide, the screenshot shows the trainee's own explanation, not the source alone |
 
-## Definition of done
+## Labs
 
-A screenshot is accepted as evidence for any item below, for example of the console, of Cloud Shell output, of an annotated diagram or example, or of the trainee's own notes. Screenshots are redacted. For an item that asks the trainee to explain or decide, the screenshot shows the trainee's own explanation, not the source alone.
+### Lab 5.1: Read and reason about the network policy for the training VMs
 
-| ID | Definition of done |
+| Step | What the trainee does |
 | --- | --- |
-| DoD-01 | Reads each firewall rule example the trainee sourced and identifies its direction, source, target, protocol, port and action. |
-| DoD-02 | Decides, for each traffic-flow case the trainee writes, whether the connection should be allowed or denied, and why. |
-| DoD-03 | Compares an IAM permission failure with a network firewall failure. |
-| DoD-04 | Distinguishes network reachability from SSH authentication. |
-| DoD-05 | Traces the secure SSH path from the trainee workstation through IAP TCP forwarding and the VM's internal IP address to OS Login authentication, explaining how IAP and OS Login work together. |
-| DoD-06 | Explains why a private VM with no external IP can still be reached through IAP when the firewall and IAM prerequisites are in place. |
-| DoD-07 | Inspects the existing firewall rules that would apply to the training VMs, without assuming an IAP rule exists. |
-| DoD-08 | Applies the identify, scope, inspect, test and verify approach to a failed SSH connection example the trainee sourced and names which firewall rule, IAM permission, IAP prerequisite or OS Login setting to check first. |
+| 1 | Reads each firewall rule example the trainee sourced and identifies its direction, source, target, protocol, port and action. |
+| 2 | Writes traffic-flow cases and decides, for each connection, whether it should be allowed or denied, and why. |
+| 3 | Compares an IAM permission failure with a network firewall failure. |
+| 4 | Distinguishes network reachability from SSH authentication. |
+| 5 | Traces the secure SSH path from the trainee workstation through IAP TCP forwarding and the VM's internal IP address to OS Login authentication, explaining how IAP and OS Login work together. |
+| 6 | Explains why a private VM with no external IP can still be reached through IAP when the firewall and IAM prerequisites are in place. |
+| 7 | Inspects the existing firewall rules that would apply to the training VMs, read-only, without assuming an IAP rule exists. |
+| 8 | Applies the identify, scope, inspect, test and verify approach to a failed SSH connection example the trainee sourced and names which firewall rule, IAM permission, IAP prerequisite or OS Login setting to check first. |
+| **Acceptance** | The trainee read each firewall rule example the trainee sourced and identified its direction, source, target, protocol, port and action.<br>For each traffic-flow case the trainee wrote, the trainee decided whether the connection should be allowed or denied, and gave the reason.<br>The trainee compared an IAM permission failure with a network firewall failure.<br>The trainee distinguished network reachability from SSH authentication.<br>The trainee traced the secure SSH path from the trainee workstation through IAP TCP forwarding and the VM's internal IP address to OS Login authentication, and explained how IAP and OS Login work together.<br>The trainee explains why a private VM with no external IP can still be reached through IAP when the firewall and IAM prerequisites are in place.<br>The existing firewall rules that would apply to the training VMs were inspected read-only, and the trainee reports what they found without assuming an IAP rule exists.<br>The identify, scope, inspect, test and verify approach was applied to a failed SSH connection example the trainee sourced, naming which firewall rule, IAM permission, IAP prerequisite or OS Login setting to check first. |
 
 ## Deliverable
 

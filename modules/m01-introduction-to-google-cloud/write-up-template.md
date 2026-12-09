@@ -8,19 +8,19 @@
 
 **Repository:** [Link here]
 **Overview:** [One or two sentences, in the trainee's own words, on what was built in this stage]
-**Deliverable:** Redacted Cloud Shell output, a short project, region and zone note, and the worked sample errors with their sources, with this write-up as the companion
+**Deliverable:** The installed CLI version output, redacted Cloud Shell output, a short project, region and zone note, the cost example and the worked sample errors with their sources, with this write-up as the companion
 
-*   **DoD-01:** Evidence (screenshot or output) that the assigned project was opened in the console and the active project ID confirmed as `sandbox-cloud-450205`.
+*   **DoD-1.1.4:** The Cloud Shell identity and configuration command output, redacted, with a line on what each command reported, as a screenshot or pasted text.
     *   *Output/Evidence:*
-*   **DoD-04:** The Cloud Shell identity and configuration command output, redacted, with a line on what each command reported, as a screenshot or pasted text.
+*   **DoD-1.1.6:** For each sample error, its source, the error text, what was identified, scoped, inspected, tested and verified, and the layer checked first, as a screenshot or pasted text.
     *   *Output/Evidence:*
-*   **DoD-06:** For each sample error, its source, the error text, what was identified, scoped, inspected, tested and verified, and the layer checked first, as a screenshot or pasted text.
+*   **DoD-1.1.7:** The output showing the installed Google Cloud CLI version, as a screenshot or pasted text.
     *   *Output/Evidence:*
 
 ## 2. How to build it (teach it to the next trainee)
 > Write a guide covering the scope below, in the order the work was tackled and with the reason for that order. Use the trainee's own output and logs to show reasoning, not just a list of commands. Assume the reader is a peer who has not started this stage yet.
 
-**Guide scope:** from an unopened console to a verified active project and region, a working Cloud Shell session, and a first worked sample error
+**Guide scope:** from an unopened console and no local CLI to an installed Google Cloud CLI, a verified active project and region, a working Cloud Shell session, and worked sample errors
 
 ## 3. Decisions & Core Concepts
 > This section covers the *why* behind the build and the theory applied.

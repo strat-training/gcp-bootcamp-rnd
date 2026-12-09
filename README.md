@@ -26,11 +26,11 @@ The stage folders are under `modules/`, and the curriculum and framework are und
 
 | Stage | Day | Folder | Shape |
 | --- | --- | --- | --- |
-| M01 Introduction to Google Cloud | 1 | `modules/m01-introduction-to-google-cloud` | Definition of done |
+| M01 Introduction to Google Cloud | 1 | `modules/m01-introduction-to-google-cloud` | Lab |
 | M02 Identity and Access Management | 1 | `modules/m02-identity-and-access-management` | Definition of done |
 | M03 VPC Fundamentals | 2 | `modules/m03-vpc-fundamentals` | Lab |
 | M04 Compute Engine and VM Management | 3 | `modules/m04-compute-engine-and-vm-management` | Lab |
-| M05 Firewall Rules and Secure Connectivity | 4 | `modules/m05-firewall-rules-and-secure-connectivity` | Definition of done |
+| M05 Firewall Rules and Secure Connectivity | 4 | `modules/m05-firewall-rules-and-secure-connectivity` | Lab |
 | M06 Cloud Storage and the Temporary Bucket | 5 | `modules/m06-cloud-storage-temporary-bucket` | Lab |
 | M07 Managed and Serverless Services | 5 | `modules/m07-managed-and-serverless-services` | Definition of done |
 | M08 Terraform for Compute Engine | 6 | `modules/m08-terraform-for-compute-engine` | Lab |

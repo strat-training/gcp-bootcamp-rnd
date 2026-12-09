@@ -114,7 +114,7 @@ Trainees may inspect the supplied network and subnet information where their per
 
 | Day | Training focus | Modules | Hands-on emphasis |
 |---|---|---|---|
-| **Day 1** | Google Cloud fundamentals and IAM | Modules 1–2 | Navigate the assigned project, use Cloud Shell / `gcloud`, interpret IAM examples, and understand required access. Learn the structured troubleshooting approach and apply it to sample project, region, API, and `Permission denied` errors. No resource provisioning. |
+| **Day 1** | Google Cloud fundamentals and IAM | Modules 1–2 | Install the Google Cloud CLI, navigate the assigned project, use Cloud Shell / `gcloud`, interpret IAM examples, and understand required access. Learn the structured troubleshooting approach and apply it to sample project, region, API, and `Permission denied` errors. No resource provisioning. |
 | **Day 2** | VPC and subnet fundamentals | Module 3 | Review the supplied network and create temporary VMs in the supplied public and private subnets to compare network interfaces. Delete both VMs. Troubleshoot a failed or blocked connection with the structured approach. |
 | **Day 3** | Compute Engine fundamentals, VM lifecycle, and cost | Module 4 | Create, inspect, and delete one temporary VM in `bootcamp-public`. Work through documented VM provisioning and connection errors, review what continues to incur charges, and build a cost example for the VM. |
 | **Day 4** | Firewall rules and secure connectivity | Module 5 | Read and reason about firewall examples and connection paths. Inspect the existing firewall configuration read-only. No network changes. Troubleshoot a sample failed SSH connection by working through firewall rules and IAP prerequisites. |
@@ -163,23 +163,25 @@ Troubleshooting, VM lifecycle, and cost awareness are not taught as a separate m
 - Enabling APIs and services (conceptual overview; trainees must not enable APIs unless explicitly authorized)
 - Google Cloud Console navigation
 - Cloud Shell and the Google Cloud CLI (`gcloud`)
+- Installing the Google Cloud CLI on a trainee workstation
 - Basic `gcloud` configuration and project selection
 - Google Cloud billing concepts, budgets, Free Tier limits, and cost awareness
 - A structured troubleshooting approach: identify, scope, inspect, test, and verify
 - API not enabled / service not available errors
 - Region and zone selection mistakes
 
-**Guided practice**
+**Guided hands-on lab: Install the Google Cloud CLI and orient yourself in the assigned project**
 
-- Navigate the assigned project in the Google Cloud console.
-- Confirm the active project ID is `sandbox-cloud-450205`.
-- Open Cloud Shell and run basic identity and configuration commands such as `gcloud auth list`, `gcloud config list`, and `gcloud config get-value project`.
-- The trainee's environment is already configured, so confirm the active project rather than setting it.
-- Explain the difference between a project, region, and zone using the supplied training environment.
-- Review the sandbox usage rules and build a cost example from public Free Program and pricing information. Do not assume trainees have permission to view or modify billing settings.
-- Source and work through examples of a wrong project, a wrong region or zone, and an API that is not enabled (trigger the first two read-only in Cloud Shell, and take the API example from the documentation). Apply identify, scope, inspect, test, and verify, and name the layer to check first. Do not enable or disable any API.
+1. Install the Google Cloud CLI on your workstation by following Google's official installation instructions for your operating system, and confirm the installed version.
+2. Navigate the assigned project in the Google Cloud console and confirm the active project ID is `sandbox-cloud-450205`.
+3. Open Cloud Shell, run basic identity and configuration commands such as `gcloud auth list`, `gcloud config list`, and `gcloud config get-value project`, and read their output.
+4. Identify the configured project and region from the configuration output. The environment is already configured, so confirm the active project rather than setting it.
+5. Explain the difference between a project, region, and zone using the supplied training environment.
+6. Review the sandbox usage rules and build a cost example from public Free Program and pricing information. Explain which usage drives cost and where Free Tier limits do and do not apply. Do not assume you have permission to view or modify billing settings.
+7. Trigger a wrong project error and a wrong region or zone error read-only in Cloud Shell, and take an example of an API that is not enabled from the documentation. Cite the source of each. Do not enable or disable any API.
+8. Apply identify, scope, inspect, test, and verify to each error, and name the layer to check first.
 
-**Expected learning outcome:** Trainees can navigate their assigned GCP project, identify the configured project and region, distinguish regions from zones, and use basic Cloud Shell / `gcloud` commands. They can also apply a structured troubleshooting approach to basic project, region, zone, and API errors.
+**Expected learning outcome:** Trainees can install the Google Cloud CLI on their workstation, navigate their assigned GCP project, identify the configured project and region, distinguish regions from zones, and use basic Cloud Shell / `gcloud` commands. They can also apply a structured troubleshooting approach to basic project, region, zone, and API errors.
 
 **References**
 
@@ -394,16 +396,18 @@ gcloud compute instances delete <surname>-<first-name>-public-vm \
 - For SSH through IAP, the network firewall must allow ingress from IAP's TCP forwarding range `35.235.240.0/20` to TCP port `22` on the target VMs. The users also need the appropriate IAP and OS Login IAM permissions.
 - A public VM can still use IAP + OS Login. Having an external IP does not mean SSH should be exposed directly to the internet. Do not allow SSH from `0.0.0.0/0`.
 
-**Guided practice – read and reason about network policy; do not modify it**
+**Guided hands-on lab: Read and reason about network policy; do not modify it**
 
-- Review firewall rule examples taken from the VPC firewall documentation, or from the project's existing rules, and identify direction, source, target, protocol, port, and action.
-- Write traffic-flow cases and decide whether each connection should be allowed or denied.
-- If read permissions are available, inspect the existing firewall rules that apply to the temporary VMs. Do not assume that an IAP rule already exists.
-- Compare an IAM permission failure with a network firewall failure.
-- Work through a failed SSH connection example taken from the documentation, using the identify, scope, inspect, test, and verify approach, and decide which of the firewall rules, IAM permissions, IAP prerequisites, or OS Login to check first.
-- Trace the secure SSH path: trainee workstation → IAP TCP forwarding → VM internal IP:22 → OS Login authentication.
-- Explain why a private VM without an external IP can still be reached through IAP when the required firewall and IAM prerequisites are in place.
-- Do not create, modify, or delete firewall rules, routes, or IAM permissions.
+1. Review firewall rule examples taken from the VPC firewall documentation, or from the project's existing rules, and identify direction, source, target, protocol, port, and action.
+2. Write traffic-flow cases and decide whether each connection should be allowed or denied.
+3. Compare an IAM permission failure with a network firewall failure.
+4. Distinguish network reachability from SSH authentication.
+5. Trace the secure SSH path: trainee workstation → IAP TCP forwarding → VM internal IP:22 → OS Login authentication. Explain how IAP and OS Login work together.
+6. Explain why a private VM without an external IP can still be reached through IAP when the required firewall and IAM prerequisites are in place.
+7. Inspect, read-only, the existing firewall rules that apply to the temporary VMs. Do not assume that an IAP rule already exists.
+8. Work through a failed SSH connection example taken from the documentation, using the identify, scope, inspect, test, and verify approach, and decide which of the firewall rules, IAM permissions, IAP prerequisites, or OS Login to check first.
+
+Do not create, modify, or delete firewall rules, routes, or IAM permissions.
 
 **Expected learning outcome:** Trainees can read basic firewall rules, distinguish network reachability from SSH authentication, and explain how IAP and OS Login work together to provide secure VM access. They can also troubleshoot a failed SSH connection through the firewall and IAP prerequisites.
 
@@ -985,7 +989,7 @@ This seven-day bootcamp is intended to establish basic familiarity with Google C
 
 | Cover with guided hands-on practice | Cover conceptually / with examples only |
 |---|---|
-| Google Cloud Console, Cloud Shell, and basic `gcloud` commands | API enablement and project-level administration |
+| Google Cloud Console, Cloud Shell, and basic `gcloud` commands, including installing the Google Cloud CLI on the workstation | API enablement and project-level administration |
 | Reading IAM policy examples | Creating or changing IAM roles, policies, or service accounts |
 | Creating, inspecting, and deleting a temporary Compute Engine VM | Creating disks, snapshots, static IP resources, or other standalone infrastructure |
 | Using the existing `bootcamp-vpc` and supplied subnets | Creating or modifying VPCs, subnets, routes, firewall rules, or network tags (other than the Day 6 IAP rule and its tag) |
