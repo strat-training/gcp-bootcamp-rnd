@@ -42,7 +42,7 @@ B-6.1.1 and B-6.1.12 apply across subjects rather than to a single one. V-6.1.9 
 - [ ] **B-6.1.4** (step 4, conditional on administrator approval and project policy, per the brief's Soft delete constraint). Carry out the soft-delete step at bucket creation, together with B-6.1.3.
 - [ ] **B-6.1.5** (step 5). Create the three synthetic sample files step 5 names, keeping their combined size within the cap.
 - [ ] **B-6.1.6** (step 6). Upload the three objects to the bucket.
-- [ ] **B-6.1.7** (step 7). List the objects and inspect the metadata fields step 7 names.
+- [ ] **B-6.1.7** (step 7). Explore the bucket in the console, covering the settings step 7 names, then list the objects and inspect the metadata fields step 7 names.
 - [ ] **B-6.1.8** (step 8). Download one object and compare the downloaded copy with the original to confirm the content matches.
 - [ ] **B-6.1.9** (step 9). Explain why the bucket is private and why public access should not be enabled for this activity.
 - [ ] **B-6.1.10** (step 10). Delete the three objects individually, then delete the empty bucket. Delete only what was created for this lab.

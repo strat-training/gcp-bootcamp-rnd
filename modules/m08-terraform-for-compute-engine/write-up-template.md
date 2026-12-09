@@ -1,4 +1,4 @@
-# M04 Write-Up: Virtual Private Cloud (VPC) Fundamentals
+# M08 Write-Up: Infrastructure as Code and Terraform Fundamentals
 
 > **Instructions for the trainee:**
 > Copy this file to `write-up.md` in this folder and fill it in as the work goes, not at the end. A write-up finished after the build already works tends to be thin, and it is both the checkpoint evidence and the draft teaching content for the next cohort. Write it so a trainee starting this stage next cohort could follow the same path. Delete all blockquotes (like this one) before submitting. **Never paste credentials, tokens, or key material.**
@@ -8,19 +8,19 @@
 
 **Repository:** [Link here]
 **Overview:** [One or two sentences, in the trainee's own words, on what was built in this stage]
-**Deliverable:** The side-by-side comparison of the two VMs' network attachments, the connectivity or route and firewall output, the worked connectivity scenario with its source and the cleanup verification output, with this write-up as the companion
+**Deliverable:** The Terraform configuration, the plan, the remote state evidence, the access evidence, the cleanup verification output and the worked failed run, with this write-up as the companion
 
-*   **DoD-4.1.4:** The two VMs' descriptions side by side, trimmed to subnet, internal IP, zone and external IP setting, with the subnet each internal IP belongs to.
+*   **DoD-8.1.4:** Redacted evidence of an IAP and OS Login connection to each VM, or, where prerequisites were missing, the explanation of the intended flow from the trainer's output.
     *   *Output/Evidence:*
-*   **DoD-4.1.6:** The output of the connectivity attempt, or of the route and firewall review, and the dependency it points to, worked through identify, scope, inspect, test and verify (a failed result is acceptable).
+*   **DoD-8.1.8:** The verification output after destroy showing both VMs and their boot disks are gone and nothing else was left behind.
     *   *Output/Evidence:*
-*   **DoD-4.1.7:** The output after deletion showing neither VM, either boot disk, any standalone disk nor any static external IP address remains.
+*   **DoD-8.1.11:** Evidence that the state is stored remotely under the trainee's own prefix and that no local state file exists, or, where the bucket was not in place, the explanation of the remote backend drawn from the trainer's output.
     *   *Output/Evidence:*
 
 ## 2. How to build it (teach it to the next trainee)
 > Write a guide covering the scope below, in the order the work was tackled and with the reason for that order. Use the trainee's own output and logs to show reasoning, not just a list of commands. Assume the reader is a peer who has not started this stage yet.
 
-**Guide scope:** from the supplied VPC and subnets to a verified side-by-side comparison of two VMs, a worked connectivity scenario and a clean project
+**Guide scope:** from an empty directory to two VMs created with their state kept remotely, reached over IAP with OS Login, destroyed and verified gone, plus a worked failed run
 
 ## 3. Decisions & Core Concepts
 > This section covers the *why* behind the build and the theory applied.
@@ -28,14 +28,14 @@
 **Key Decisions**
 > Design choices and trade-offs, including any alternative that was considered and rejected.
 
-*   **How did the trainee work out which subnet each internal IP belongs to, and what differs between the two VMs' network interfaces?:**
-*   **Which dependencies (routes, firewall rules, external IPs) did the trainee identify as deciding whether the VMs can reach each other or the internet, and how was each confirmed or ruled out?:**
-*   **How would the trainee explain the relationship between a VPC, a subnet, a route and a VM network interface to someone who has never seen them?:**
+*   **How did the trainee structure the configuration (variables and outputs included), and what was left as an input rather than fixed?:**
+*   **What does the plan tell the trainee that the apply would not, and how did the trainee decide it was safe to apply?:**
+*   **How did the trainee show that both VMs were reached the same secure way, and what differs in their addressing?:**
 
 **Concepts Applied**
 > Pick 2 to 3 of the ideas below. Explain each in the trainee's own words, based on how it was actually used in this stage, as if teaching someone who has never seen it.
 
-**Ideas this stage covers:** auto mode versus custom mode VPC networks, CIDR notation and secondary IP ranges, VPC network peering and Shared VPC, or internal versus external IP connectivity.
+**Ideas this stage covers:** Infrastructure as Code and its benefits, Application Default Credentials, remote state, state locking and state protection, referencing existing network resources without creating them, or troubleshooting a failed Terraform run.
 
 ## 4. AI Collaboration Log
 > Be specific, and answer each prompt below in as many lines as it needs. Only if no AI was used at all, say so in one line and skip the rest.

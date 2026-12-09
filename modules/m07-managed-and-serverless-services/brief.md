@@ -1,6 +1,6 @@
 # M07 Brief: Managed and Serverless Google Cloud Services (Concepts Only)
 
-**Day:** 5 · **Builds on:** M03 (Compute Engine, as the baseline for the VM-versus-serverless comparison)
+**Day:** 5 · **Builds on:** M04 (Compute Engine, as the baseline for the VM-versus-serverless comparison)
 
 ## Objective
 

@@ -46,7 +46,7 @@ Scenario: a developer needs a temporary place to store a few non-sensitive files
 | 4 | (Conditional on administrator approval and project policy) Sets the soft-delete duration to zero at bucket creation. |
 | 5 | Creates three small synthetic sample files named `sample.txt`, `sample.json` and `sample.png`, with a combined size of at most 5 MB. |
 | 6 | Uploads the three objects to the bucket. |
-| 7 | Lists the objects and inspects basic object metadata: name, size, content type and update time. |
+| 7 | Explores the bucket in the console, covering its location, storage class, access settings and labels, then lists the objects and inspects basic object metadata: name, size, content type and update time. |
 | 8 | Downloads one object and confirms its content matches the original. |
 | 9 | Explains why the bucket is private and why public access should not be enabled for this activity. |
 | 10 | Deletes the three objects individually, then deletes the empty bucket. |

@@ -1,6 +1,6 @@
 # M05 Brief: Cloud Network Security and VM Connectivity
 
-**Day:** 4 · **Builds on:** M04 (VM network attachment, routes and the supplied subnets)
+**Day:** 4 · **Builds on:** M03 (VM network attachment, routes and the supplied subnets)
 
 ## Objective
 

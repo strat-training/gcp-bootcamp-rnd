@@ -1,6 +1,6 @@
-# M04 Brief: Virtual Private Cloud (VPC) Fundamentals
+# M03 Brief: Virtual Private Cloud (VPC) Fundamentals
 
-**Day:** 3 · **Builds on:** M03 (creating, inspecting and deleting a VM) and M01 (the troubleshooting approach)
+**Day:** 2 · **Builds on:** M01 (the troubleshooting approach) and M02 (the IAM permissions needed to use a subnet and to create and delete a VM)
 
 ## Objective
 
@@ -23,7 +23,7 @@ The trainee can describe the relationship between a VPC, a subnet, a route and a
 | --- | --- |
 | Project and region | Project `sandbox-cloud-450205`; region Singapore (`asia-southeast1`); any zone in that region (the default is `asia-southeast1-a`) |
 | Network | The existing VPC `bootcamp-vpc` with subnets `bootcamp-public` and `bootcamp-private` only |
-| VMs | Two temporary VMs, one in each supplied subnet, using a general-purpose machine type and boot disk size the trainee chooses by cost and usage, as in M03. A trainee may run up to two VMs at once. Boot disks auto-delete with the VM. No external IP and no static external IP address |
+| VMs | Two temporary VMs, one in each supplied subnet, using a general-purpose machine type and boot disk size the trainee chooses by cost and usage. A trainee may run up to two VMs at once. Boot disks auto-delete with the VM. No external IP and no static external IP address |
 | Read-only inspection | Routes and firewall configuration are reviewed only where the trainee has read access |
 | Not permitted | Creating or modifying routes, firewall rules, network tags or IAM settings; GPUs, Local SSDs, additional disks, snapshots or reservations |
 | Connectivity | A test between the VMs is attempted only if the existing firewall configuration permits it. The configuration is never changed to force a result. The subnet names `bootcamp-public` and `bootcamp-private` do not guarantee internet access or traffic between the VMs |
@@ -35,15 +35,15 @@ The trainee can describe the relationship between a VPC, a subnet, a route and a
 
 ## Labs
 
-### Lab 4.1: Compare VM network attachment in the existing subnets
+### Lab 3.1: Compare VM network attachment in the existing subnets
 
 | Step | What the trainee does |
 | --- | --- |
-| 1 | Reviews the supplied `bootcamp-vpc` and records the CIDR ranges and region of `bootcamp-public` and `bootcamp-private`, where permissions allow. |
+| 1 | Explores the supplied `bootcamp-vpc` in the console and records the CIDR ranges and region of `bootcamp-public` and `bootcamp-private`, where permissions allow. |
 | 2 | Creates one temporary VM in `bootcamp-public` and one in `bootcamp-private`, with unique names and a general-purpose machine type and boot disk size the trainee chooses by cost and usage, named and labelled as the stack constraints require. |
-| 3 | For each VM, inspects the network interface, subnet, internal IP, zone and external IP setting. |
+| 3 | For each VM, inspects in the console the network interface, subnet, internal IP, zone and external IP setting. |
 | 4 | Compares the two VMs' network attachments and explains which subnet each internal IP belongs to. |
-| 5 | (Optional, only with read access) Reviews the available routes and firewall configuration. |
+| 5 | (Optional, only with read access) Explores the available routes and firewall configuration in the console. |
 | 6 | (Optional, only if the existing firewall configuration permits it) Attempts a connectivity test between the VMs. If it fails, identifies which network path or firewall dependency may be responsible, applying identify, scope, inspect, test and verify to the result. |
 | 7 | Deletes both VMs and their boot disks before ending the lab and verifies that neither instance remains and that no standalone disk or static external IP address was left behind. |
 | 8 | Works through a VM connectivity scenario that contrasts internal and external IP connectivity, taken from the trainee's own two VMs or from a documented example, applying identify, scope, inspect, test and verify and naming the layer to investigate first. |

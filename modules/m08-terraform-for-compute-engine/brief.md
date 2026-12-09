@@ -1,6 +1,6 @@
-# M09 Brief: Infrastructure as Code and Terraform Fundamentals
+# M08 Brief: Infrastructure as Code and Terraform Fundamentals
 
-**Day:** 7 · **Builds on:** M03 (VM lifecycle and cleanup verification) M04 and M05 (the supplied subnets, IAP and OS Login concepts) and M06 (buckets and objects, the home of remote state)
+**Day:** 6 · **Builds on:** M04 (VM lifecycle and cleanup verification), M03 and M05 (the supplied subnets, IAP and OS Login concepts) and M06 (buckets and objects, the home of remote state)
 
 ## Objective
 
@@ -38,7 +38,7 @@ The trainee can write and modify a basic Terraform configuration, explain the pr
 | If a prerequisite is missing | Security controls are not weakened and trainees do not create firewall rules or IAM bindings. The live SSH portion pauses and the trainer supplies screenshots or command output. Provisioning and the plan can still proceed. The fallback for a missing state bucket is under Remote state |
 | Inputs | None from the trainer. The trainee produces a failed validate or plan by introducing a fault into their own configuration (such as an undefined variable or an invalid zone), or takes a documented failed Terraform output, citing the source |
 | Cost | VMs in Singapore are sandbox-funded, potentially billable usage and are not Always Free. No static external IP is reserved. No VM is left running beyond the lab |
-| Cleanup | `terraform destroy` removes both VMs. Verification finishes first. Only then does the trainee delete their own state object and remove the local working directory |
+| Cleanup | `terraform destroy` removes both VMs. Verification finishes first. Only then does the trainee delete their own state object and any local state files. The configuration files are kept, because M09 provisions the VMs again from them |
 
 ### Target configuration
 
@@ -57,7 +57,7 @@ The trainee can write and modify a basic Terraform configuration, explain the pr
 
 ## Labs
 
-### Lab 9.1: Provision and securely access one public VM and one private VM
+### Lab 8.1: Provision and securely access one public VM and one private VM
 
 | Step | What the trainee does |
 | --- | --- |
@@ -72,7 +72,7 @@ The trainee can write and modify a basic Terraform configuration, explain the pr
 | 9 | Runs `terraform plan` and checks which resources it would create, change or destroy. |
 | 10 | Runs `terraform apply` to provision the two VMs, once the apply gate in the stack constraints is met. |
 | 11 | (Conditional on the administrator-prepared state bucket and the trainee's access to it) Confirms the state is stored remotely under the trainee's own prefix and that no local state file was created. |
-| 12 | Inspects both VMs in the console or from the command line and compares their subnet, internal IP, external IP, zone, machine type and boot disk. |
+| 12 | Explores both VMs in the console, compares their subnet, internal IP, external IP, zone, machine type and boot disk, and checks that what the console shows matches the configuration. |
 | 13 | (Conditional on the administrator prerequisites) Connects to each VM using IAP TCP forwarding and OS Login, not by direct SSH to the public VM's external IP. |
 | 14 | Compares the two access paths: why the private VM can be reached without an external IP, and why the public VM should still use IAP and OS Login rather than exposing SSH directly. |
 | 15 | Runs `terraform destroy` from the same directory and state, and reviews its plan. |

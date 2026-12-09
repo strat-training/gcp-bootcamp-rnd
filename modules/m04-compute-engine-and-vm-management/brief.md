@@ -1,6 +1,6 @@
-# M03 Brief: Compute Engine and VM Management
+# M04 Brief: Compute Engine and VM Management
 
-**Day:** 2 · **Builds on:** M01 (the troubleshooting approach) and M02 (the IAM permissions needed to create and delete a VM)
+**Day:** 3 · **Builds on:** M03 (the supplied VPC and subnets, and creating and deleting VMs in them) and M01 (the troubleshooting approach)
 
 ## Objective
 
@@ -35,7 +35,7 @@ The trainee can create a temporary VM in the existing public subnet, identify it
 
 ## Labs
 
-### Lab 3.1: Create and decommission a VM in the existing public subnet
+### Lab 4.1: Create and decommission a VM in the existing public subnet
 
 | Step | What the trainee does |
 | --- | --- |
@@ -43,7 +43,7 @@ The trainee can create a temporary VM in the existing public subnet, identify it
 | 2 | Selects a zone in `asia-southeast1` (any zone is acceptable, and the default is `asia-southeast1-a`). |
 | 3 | Chooses a general-purpose machine type and a boot disk size based on cost and usage, and creates one temporary Compute Engine VM with them, named and labelled as the stack constraints require. |
 | 4 | Attaches the VM to the existing VPC `bootcamp-vpc` and subnet `bootcamp-public`. |
-| 5 | Reviews the VM's details in the console or from the command line: zone, machine type, status, boot disk, network interface, subnet and internal IP address. |
+| 5 | Explores the VM in the console, then reviews the same details from the command line: zone, machine type, status, boot disk, network interface, subnet and internal IP address. |
 | 6 | Researches the most secure way to connect to the VM and states the method with the reasons. Where that method is already in place, connects with it, changing no firewall or IAM setting. |
 | 7 | Reviews the VM and its boot disk, deletes the VM before ending the lab, and verifies that the boot disk is also removed. |
 | 8 | Finds a documented example of each of a VM provisioning error, an unavailable zone and a VM connection problem, and works through each, applying identify, scope, inspect, test and verify to each and naming the layer to investigate first. |

@@ -7,9 +7,9 @@
 
 ## Training objective
 
-Build foundational knowledge of Google Cloud and develop the confidence to navigate a GCP project, understand IAM and core services, work with the supplied VPC and subnets, provision and manage temporary Compute Engine VM instances, create and clean up a small Cloud Storage bucket, and perform basic cloud troubleshooting. Trainees will also use Terraform to provision and destroy two Compute Engine VMs: one attached to the supplied public subnet and one attached to the supplied private subnet. They will compare the two network configurations and securely connect to both VMs using IAP TCP forwarding and OS Login.
+Build foundational knowledge of Google Cloud and develop the confidence to navigate a GCP project, understand IAM and core services, work with the supplied VPC and subnets, provision and manage temporary Compute Engine VM instances, create and clean up a small Cloud Storage bucket, and perform basic cloud troubleshooting. Trainees will also use Terraform to provision and destroy two Compute Engine VMs: one attached to the supplied public subnet and one attached to the supplied private subnet. They will compare the two network configurations and securely connect to both VMs using IAP TCP forwarding and OS Login. They will then provision the same VMs again from their own Terraform configuration, explore Cloud Monitoring and Cloud Logging in the console, build one dashboard and one alerting policy, and delete everything again.
 
-This is an introductory bootcamp, not a production engineering course. Trainees may provision only **temporary Compute Engine VM instances** and **one temporary Cloud Storage bucket with a very small set of sample objects** during the designated labs. Every VM and the training bucket must be deleted or cleaned up at the end of its lab. Trainees must use the existing network and subnets and must not create or modify networking, IAM, database, serverless, monitoring, or other GCP resources.
+This is an introductory bootcamp, not a production engineering course. Trainees may provision only **temporary Compute Engine VM instances** and **one temporary Cloud Storage bucket with a very small set of sample objects** during the designated labs. Every VM and the training bucket must be deleted or cleaned up at the end of its lab. Trainees must use the existing network and subnets and must not create or modify networking, IAM, database, serverless, or other GCP resources. The only monitoring resources allowed are one dashboard and one alerting policy per trainee, created in the Day 7 monitoring lab and deleted at the end of it.
 
 ---
 
@@ -38,7 +38,7 @@ The VPC is a global resource. The supplied subnets are regional resources in `as
 
 ### What trainees are allowed to provision
 
-**Trainees may provision temporary Compute Engine VM instances and one temporary Cloud Storage bucket with sample objects during the designated Day 5 activity.** They may create temporary VMs in either `bootcamp-public` or `bootcamp-private`, using the supplied `bootcamp-vpc` network. For Cloud Storage, each trainee may create only one uniquely named, regional Standard bucket in `asia-southeast1` and upload no more than 5 MB of non-sensitive sample files.
+**Trainees may provision temporary Compute Engine VM instances and one temporary Cloud Storage bucket with sample objects during the designated Day 5 activity.** They may create temporary VMs in either `bootcamp-public` or `bootcamp-private`, using the supplied `bootcamp-vpc` network. For Cloud Storage, each trainee may create only one uniquely named, regional Standard bucket in `asia-southeast1` and upload no more than 5 MB of non-sensitive sample files. In the Day 7 monitoring lab, each trainee may also create one Cloud Monitoring dashboard and one alerting policy for their VMs, and must delete both at the end of the lab.
 
 The VM's attached boot disk is part of the Compute Engine VM deployment. Configure it to be automatically deleted with the VM, and verify cleanup after every lab. The Cloud Storage bucket and all its objects must be removed at the end of the Day 5 lab, subject to the soft-delete behavior described below.
 
@@ -49,12 +49,14 @@ Trainees must not create, modify, or delete:
 - IAM roles, service accounts, service account keys, or project-level policies
 - Additional Cloud Storage buckets or objects outside the single temporary Day 5 training bucket
 - Cloud Run services, databases, Pub/Sub topics or subscriptions, Artifact Registry repositories, or Kubernetes clusters
-- Monitoring dashboards, alerting policies, logging sinks, or notification channels
+- Monitoring dashboards or alerting policies other than the one dashboard and one alerting policy of the Day 7 monitoring lab, and any notification channels, uptime checks, logging sinks, or log-based metrics
 - Snapshots, standalone disks, or any other GCP resource outside the approved Compute Engine VM instance, its automatically managed boot disk, and the single temporary Day 5 Cloud Storage bucket with up to 5 MB of sample objects
 
-For the Day 7 Terraform lab only, trainees may attach the administrator-approved `iap-ssh` network tag as a property of the two VM instances, if the preconfigured IAP firewall rule targets that tag. This does not permit trainees to create or modify firewall rules, IAM bindings, or service accounts. Network, firewall, IAM, and project-level configuration remain administrator-managed.
+For the Day 6 Terraform lab only, trainees may attach the administrator-approved `iap-ssh` network tag as a property of the two VM instances, if the preconfigured IAP firewall rule targets that tag. This does not permit trainees to create or modify firewall rules, IAM bindings, or service accounts. Network, firewall, IAM, and project-level configuration remain administrator-managed.
 
-For the Day 7 Terraform lab only, trainees may also keep their Terraform state in a remote state bucket prepared by the administrator, writing and deleting only their own state object under a prefix that starts with their surname and first name. This does not permit trainees to create or modify the bucket, its settings, or its IAM. Where the bucket or a trainee's access to it is not in place, the lab runs on local state and the remote-state steps are explained from instructor-provided output.
+For the Day 6 Terraform lab only, trainees may also keep their Terraform state in a remote state bucket prepared by the administrator, writing and deleting only their own state object under a prefix that starts with their surname and first name. This does not permit trainees to create or modify the bucket, its settings, or its IAM. Where the bucket or a trainee's access to it is not in place, the lab runs on local state and the remote-state steps are explained from instructor-provided output.
+
+For the Day 7 monitoring lab only, trainees may provision the same two VMs again from their own Terraform configuration, and may create one Cloud Monitoring dashboard and one alerting policy in the console, using built-in VM metrics only and with no notification channel. This does not permit trainees to install an agent, create notification channels, uptime checks, logging sinks, or log-based metrics, or change IAM, firewall, or network settings. The dashboard and the alerting policy are deleted before the VMs are destroyed.
 
 ### Free Tier, Singapore region, and sandbox cost expectations
 
@@ -75,14 +77,15 @@ Apply these rules to every live VM lab:
 - Use the smallest approved boot disk configuration and a standard disk type, unless the administrator specifies otherwise.
 - Create only the number of VMs required by the current exercise. Do not leave idle VMs running between lab sessions.
 - Do not add GPUs, Local SSDs, additional persistent disks, snapshots, reservations, or static external IP address resources.
-- Do not configure an external IP for routine labs. The Day 7 Terraform comparison lab is the only planned exception: the `bootcamp-public` VM receives an ephemeral external IP, and the `bootcamp-private` VM must have no external IP. The instructor and sandbox administrator must approve this temporary public IP because external IPv4 usage can incur charges. Do not reserve a static external IP address.
+- Do not configure an external IP for routine labs. The Day 6 Terraform comparison lab is the only planned exception: the `bootcamp-public` VM receives an ephemeral external IP, and the `bootcamp-private` VM must have no external IP. The instructor and sandbox administrator must approve this temporary public IP because external IPv4 usage can incur charges. Do not reserve a static external IP address.
 - Do not create or change firewall rules, routes, IAM roles, or service accounts to enable remote access.
-- Do not assume SSH, IAP, internet egress, or public reachability is configured. The Day 7 IAP + OS Login lab can run only after the administrator has prepared the required IAP firewall rule, API availability, and IAM access. Connect only by a method that is already in place.
+- Do not assume SSH, IAP, internet egress, or public reachability is configured. The Day 6 IAP + OS Login lab can run only after the administrator has prepared the required IAP firewall rule, API availability, and IAM access. Connect only by a method that is already in place.
 - Start every resource name with the trainee's surname and first name in lowercase, joined by a hyphen, for example `tumnog-toni-public-vm`, so each trainee's resources are identifiable in the shared project. A name of more than one word, or with accents or apostrophes, is written in lowercase without accents or apostrophes and with its words joined by hyphens, for example `de-la-cruz-maria`. Where two trainees would share an identifier, the trainer assigns a numeric suffix such as `-2`.
 - Label every VM `projectcode: cloud-bootcamp` and `owner: <surname>-<first-name>`, where `<surname>-<first-name>` is the trainee's surname and first name in lowercase, joined by a hyphen.
 - Set the VM boot disk to auto-delete with the instance.
 - At the end of each lab, **delete the VM**, not merely stop it. Confirm that its boot disk is also deleted and that no standalone disk or static external IP was left behind.
-- If the VM is provisioned with Terraform, run `terraform destroy`, verify that the VM and its boot disk are removed, and only then delete the trainee's own remote state object (if remote state is used) and remove the local lab working directory and any local state. Keep the state until verification has finished.
+- If the VM is provisioned with Terraform, run `terraform destroy`, verify that the VM and its boot disk are removed, and only then delete the trainee's own remote state object (if remote state is used) and any local state. Keep the state until verification has finished. Keep the configuration files until the Day 7 monitoring lab has finished, then remove the local lab working directory.
+- Delete any monitoring dashboard or alerting policy created in the Day 7 lab before destroying the VMs, and confirm that none remains.
 
 ### Cloud Storage lab guardrails
 
@@ -112,12 +115,12 @@ Trainees may inspect the supplied network and subnet information where their per
 | Day | Training focus | Modules | Hands-on emphasis |
 |---|---|---|---|
 | **Day 1** | Google Cloud fundamentals and IAM | Modules 1–2 | Navigate the assigned project, use Cloud Shell / `gcloud`, interpret IAM examples, and understand required access. Learn the structured troubleshooting approach and apply it to sample project, region, API, and `Permission denied` errors. No resource provisioning. |
-| **Day 2** | Compute Engine fundamentals, VM lifecycle, and cost | Module 3 | Create, inspect, and delete one temporary VM in `bootcamp-public`. Work through documented VM provisioning and connection errors, review what continues to incur charges, and build a cost example for the VM. |
-| **Day 3** | VPC and subnet fundamentals | Module 4 | Review the supplied network and create temporary VMs in the supplied public and private subnets to compare network interfaces. Delete both VMs. Troubleshoot a failed or blocked connection with the structured approach. |
+| **Day 2** | VPC and subnet fundamentals | Module 3 | Review the supplied network and create temporary VMs in the supplied public and private subnets to compare network interfaces. Delete both VMs. Troubleshoot a failed or blocked connection with the structured approach. |
+| **Day 3** | Compute Engine fundamentals, VM lifecycle, and cost | Module 4 | Create, inspect, and delete one temporary VM in `bootcamp-public`. Work through documented VM provisioning and connection errors, review what continues to incur charges, and build a cost example for the VM. |
 | **Day 4** | Firewall rules and secure connectivity | Module 5 | Read and reason about firewall examples and connection paths. Inspect existing configuration only where read access is available. No network changes. Troubleshoot a sample failed SSH connection by working through firewall rules and IAP prerequisites. |
 | **Day 5** | Cloud Storage and common GCP services | Modules 6–7 | Create one small private Cloud Storage bucket, upload/download a maximum of 5 MB of sample objects, inspect metadata, then delete the objects and bucket. Work through a sample bucket error with the structured approach. Review other GCP services conceptually only. |
-| **Day 6** | Monitoring, logging, and troubleshooting in practice | Module 8 | Interpret instructor-provided metrics and logs, and use them together to confirm which layer failed in sample errors from the earlier days. |
-| **Day 7** | Basic Terraform for Compute Engine | Module 9 | Use Terraform to provision one VM in `bootcamp-public` with an ephemeral external IP and one VM in `bootcamp-private` without an external IP, keeping the Terraform state in an administrator-prepared remote bucket. Connect to both using IAP + OS Login, compare their network configurations, then destroy both and verify cleanup. Work through a sample failed Terraform run. |
+| **Day 6** | Basic Terraform for Compute Engine | Module 8 | Use Terraform to provision one VM in `bootcamp-public` with an ephemeral external IP and one VM in `bootcamp-private` without an external IP, keeping the Terraform state in an administrator-prepared remote bucket. Connect to both using IAP + OS Login, compare their network configurations, then destroy both and verify cleanup. Work through a sample failed Terraform run. |
+| **Day 7** | Monitoring, logging, and troubleshooting in practice | Module 9 | Provision the VMs again from the trainee's own Terraform configuration, explore Cloud Monitoring and Cloud Logging in the console, build one dashboard and one alerting policy, and review the VM's own log entries. Delete the monitoring resources and destroy the VMs, then use instructor-provided metrics and logs to confirm which layer failed in sample errors from the earlier days. |
 
 ### Troubleshooting, VM lifecycle, and cost: a progressive thread
 
@@ -127,13 +130,13 @@ Troubleshooting, VM lifecycle, and cost awareness are not taught as a separate m
 |---|---|---|---|
 | 1 | 1 | The structured approach; wrong project, wrong region or zone, and API not enabled errors | Billing concepts, budgets, and Free Tier limits |
 | 1 | 2 | IAM: `Permission denied` errors | None |
-| 2 | 3 | VM provisioning errors, unavailable zones, quotas, and VM startup and connection problems | Stopping vs. deleting, components that keep incurring charges, reviewing the instance and boot disk before and after deletion, labels and naming, and a cost example the trainee builds |
-| 3 | 4 | Network: routing, internal vs. external IP connectivity, and firewall dependencies | Cleanup of two VMs, with no standalone disk or static external IP left behind |
+| 2 | 3 | Network: routing, internal vs. external IP connectivity, and firewall dependencies | Cleanup of two VMs, with no standalone disk or static external IP left behind |
+| 3 | 4 | VM provisioning errors, unavailable zones, quotas, and VM startup and connection problems | Stopping vs. deleting, components that keep incurring charges, reviewing the instance and boot disk before and after deletion, labels and naming, and a cost example the trainee builds |
 | 4 | 5 | Access: firewall rules, IAP prerequisites, IAM, and OS Login | None |
 | 5 | 6 | Storage: a sample bucket operation error | Soft delete, what continues to incur charges after a delete, and cleanup verification |
 | 5 | 7 | Service prerequisites: API not enabled errors | Cost review before using a service |
-| 6 | 8 | Logs and metrics used to confirm which layer failed | None |
-| 7 | 9 | A failed Terraform validate, plan, or apply | Destroying vs. stopping, and cleanup verification |
+| 6 | 8 | A failed Terraform validate, plan, or apply | Destroying vs. stopping, and cleanup verification |
+| 7 | 9 | Logs and metrics used to confirm which layer failed | Deleting the monitoring resources before the VMs, and cleanup verification |
 
 ---
 
@@ -222,9 +225,55 @@ Troubleshooting, VM lifecycle, and cost awareness are not taught as a separate m
 
 ---
 
-## Day 2 – Compute Engine Fundamentals
+## Day 2 – Google Cloud VPC and Subnet Fundamentals
 
-### Module 3: Compute Engine and Virtual Machine Management
+### Module 3: Virtual Private Cloud (VPC) Fundamentals
+
+**Topics**
+
+- Introduction to Google Cloud VPC
+- VPC networks and network isolation
+- Global VPC networks and regional subnets
+- Auto mode vs. custom mode VPC networks
+- IPv4 ranges and CIDR notation
+- Subnet IP ranges and secondary IP ranges (conceptual overview)
+- Internal and external IP addresses
+- Routes and default routes
+- How VM instances communicate within a VPC
+- Troubleshooting connectivity between VMs: internal vs. external IP connectivity, routing, and firewall dependencies
+- VPC network peering (conceptual overview)
+- Shared VPC (conceptual overview)
+- Understanding the supplied `bootcamp-vpc`, `bootcamp-public`, and `bootcamp-private`
+- Understanding that Google Cloud's public/private subnet labels do not by themselves determine internet reachability
+
+**Guided hands-on lab: Compare VM network attachment in the existing subnets**
+
+1. Explore the supplied `bootcamp-vpc` in the Console and record the CIDR ranges and region of `bootcamp-public` and `bootcamp-private`, where permissions allow.
+2. Create one temporary VM in `bootcamp-public` and one temporary VM in `bootcamp-private`, named for example `<surname>-<first-name>-public-vm` and `<surname>-<first-name>-private-vm`. Label both VMs as the VM provisioning guardrails require. Use a general-purpose machine type and boot disk size chosen by cost and usage.
+3. For each VM, inspect in the Console the network interface, subnet, internal IP, zone, and external IP setting.
+4. Compare the two VMs' network attachments and explain which subnet each internal IP belongs to.
+5. Explore the available routes and firewall configuration in the Console, only if the trainee has read access. Do not create or modify routes, firewall rules, network tags, or IAM settings.
+6. A connectivity test between the VMs may be attempted only if the existing firewall configuration permits it. A failed test is acceptable learning evidence: trainees should identify which network path or firewall dependency may be responsible, without changing the configuration. Apply identify, scope, inspect, test, and verify to the result.
+7. Delete both VMs and their boot disks before ending the lab. Verify that neither instance remains and that no standalone disk or static external IP address was left behind.
+8. Work through a VM connectivity scenario that contrasts internal and external IP connectivity, taken from the two VMs in this lab or from a documented example. Apply identify, scope, inspect, test, and verify, and name the likely layer to investigate first.
+
+**Important:** The subnet labels do not guarantee that one VM is internet-accessible or that traffic between the VMs is permitted. Do not make connectivity success a pass/fail requirement for this guided exercise.
+
+**Expected learning outcome:** Trainees can describe the relationship between a VPC, subnet, route, and VM network interface; distinguish the network attachment of a VM in each supplied subnet; understand the dependencies that affect connectivity, and troubleshoot a failed connection between VMs with the structured approach.
+
+**References**
+
+- [VPC overview](https://docs.cloud.google.com/vpc/docs/overview)
+- [VPC networks](https://docs.cloud.google.com/vpc/docs/vpc)
+- [VPC subnets](https://docs.cloud.google.com/vpc/docs/subnets)
+- [Routes](https://docs.cloud.google.com/vpc/docs/routes)
+- [Networking overview for Compute Engine instances](https://docs.cloud.google.com/compute/docs/networking/network-overview)
+
+---
+
+## Day 3 – Compute Engine Fundamentals
+
+### Module 4: Compute Engine and Virtual Machine Management
 
 **Topics**
 
@@ -244,7 +293,7 @@ Troubleshooting, VM lifecycle, and cost awareness are not taught as a separate m
 - Reviewing the instance and its attached boot disk before and after deletion
 - Resource labels and naming conventions
 - Connecting to Linux VMs, and common VM startup and connection problems
-- Secure VM access using Identity-Aware Proxy (IAP), where supported and preconfigured
+- Secure VM access methods, where supported and preconfigured
 - VM cost considerations: machine type, disk size and type, uptime, and external IP use
 - VM provisioning errors, including unavailable zones and region and zone selection mistakes
 - Quotas and resource limits (introductory overview)
@@ -258,7 +307,7 @@ Troubleshooting, VM lifecycle, and cost awareness are not taught as a separate m
 3. Choose a general-purpose machine type and a boot disk size based on cost and usage, then create one temporary Compute Engine VM with them. Name and label it as the VM provisioning guardrails require.
 4. Attach the VM to the existing VPC `bootcamp-vpc` and subnet `bootcamp-public`.
 5. Do not create a VPC, subnet, route, firewall rule, IAM role, service account, or static IP address.
-6. Review the VM details in the Console or with `gcloud compute instances describe`: zone, machine type, status, boot disk, labels, network interface, subnet, and internal IP address.
+6. Explore the VM in the Console, then review the same details with `gcloud compute instances describe`: zone, machine type, status, boot disk, labels, network interface, subnet, and internal IP address.
 7. Research the most secure way to connect to the VM and explain why. If that method is already in place, use it to connect. Do not change firewall rules or IAM settings if access is unavailable.
 8. Review the instance and its boot disk, then delete the VM before ending the lab. Delete only the VM created for this lab. Ensure the boot disk is configured to auto-delete and verify that it is removed.
 9. Find documented examples of VM provisioning errors, unavailable zones, and VM connectivity problems, and work through them. Apply identify, scope, inspect, test, and verify, and name the likely layer to investigate first in each.
@@ -311,52 +360,6 @@ gcloud compute instances delete <surname>-<first-name>-public-vm \
 - [Troubleshoot VM issues](https://docs.cloud.google.com/compute/docs/troubleshooting)
 - [Compute Engine instance lifecycle](https://docs.cloud.google.com/compute/docs/instances/stop-start-instance)
 - [Compute Engine pricing](https://cloud.google.com/products/compute/pricing)
-
----
-
-## Day 3 – Google Cloud VPC and Subnet Fundamentals
-
-### Module 4: Virtual Private Cloud (VPC) Fundamentals
-
-**Topics**
-
-- Introduction to Google Cloud VPC
-- VPC networks and network isolation
-- Global VPC networks and regional subnets
-- Auto mode vs. custom mode VPC networks
-- IPv4 ranges and CIDR notation
-- Subnet IP ranges and secondary IP ranges (conceptual overview)
-- Internal and external IP addresses
-- Routes and default routes
-- How VM instances communicate within a VPC
-- Troubleshooting connectivity between VMs: internal vs. external IP connectivity, routing, and firewall dependencies
-- VPC network peering (conceptual overview)
-- Shared VPC (conceptual overview)
-- Understanding the supplied `bootcamp-vpc`, `bootcamp-public`, and `bootcamp-private`
-- Understanding that Google Cloud's public/private subnet labels do not by themselves determine internet reachability
-
-**Guided hands-on lab: Compare VM network attachment in the existing subnets**
-
-1. Review the supplied `bootcamp-vpc` and record the CIDR ranges and region of `bootcamp-public` and `bootcamp-private`, where permissions allow.
-2. Create one temporary VM in `bootcamp-public` and one temporary VM in `bootcamp-private`, named for example `<surname>-<first-name>-public-vm` and `<surname>-<first-name>-private-vm`. Label both VMs as the VM provisioning guardrails require. Use a general-purpose machine type and boot disk size chosen by cost and usage.
-3. For each VM, inspect the network interface, subnet, internal IP, zone, and external IP setting.
-4. Compare the two VMs' network attachments and explain which subnet each internal IP belongs to.
-5. Review available routes and firewall configuration only if the trainee has read access. Do not create or modify routes, firewall rules, network tags, or IAM settings.
-6. A connectivity test between the VMs may be attempted only if the existing firewall configuration permits it. A failed test is acceptable learning evidence: trainees should identify which network path or firewall dependency may be responsible, without changing the configuration. Apply identify, scope, inspect, test, and verify to the result.
-7. Delete both VMs and their boot disks before ending the lab. Verify that neither instance remains and that no standalone disk or static external IP address was left behind.
-8. Work through a VM connectivity scenario that contrasts internal and external IP connectivity, taken from the two VMs in this lab or from a documented example. Apply identify, scope, inspect, test, and verify, and name the likely layer to investigate first.
-
-**Important:** The subnet labels do not guarantee that one VM is internet-accessible or that traffic between the VMs is permitted. Do not make connectivity success a pass/fail requirement for this guided exercise.
-
-**Expected learning outcome:** Trainees can describe the relationship between a VPC, subnet, route, and VM network interface; distinguish the network attachment of a VM in each supplied subnet; understand the dependencies that affect connectivity, and troubleshoot a failed connection between VMs with the structured approach.
-
-**References**
-
-- [VPC overview](https://docs.cloud.google.com/vpc/docs/overview)
-- [VPC networks](https://docs.cloud.google.com/vpc/docs/vpc)
-- [VPC subnets](https://docs.cloud.google.com/vpc/docs/subnets)
-- [Routes](https://docs.cloud.google.com/vpc/docs/routes)
-- [Networking overview for Compute Engine instances](https://docs.cloud.google.com/compute/docs/networking/network-overview)
 
 ---
 
@@ -460,7 +463,7 @@ gcloud compute instances delete <surname>-<first-name>-public-vm \
 4. For this disposable lab only, set soft-delete duration to `0` at bucket creation, if the administrator has approved it and the project policy allows it. This disables recovery of deleted data.
 5. Create three small synthetic sample files named `sample.txt`, `sample.json`, and `sample.png`, with a combined size no greater than 5 MB.
 6. Upload the three objects to the bucket.
-7. List the objects and inspect basic object metadata such as object name, size, content type, and update time.
+7. Explore the bucket in the Console, covering its location, storage class, access settings, and labels. Then list the objects and inspect basic object metadata such as object name, size, content type, and update time.
 8. Download one object and confirm that its content matches the original.
 9. Explain why the bucket is private and why public access should not be enabled for this activity.
 10. Delete the three objects individually, then delete the empty bucket.
@@ -575,48 +578,9 @@ The `--soft-delete-duration=0` setting is appropriate only for disposable traini
 
 ---
 
-## Day 6 – Monitoring, Logging, and Troubleshooting in Practice
+## Day 6 – Basic Terraform for Compute Engine
 
-### Module 8: Cloud Monitoring and Cloud Logging – Concepts and Samples
-
-**Topics**
-
-- Introduction to Google Cloud Observability
-- Cloud Monitoring overview
-- Metrics, time series, and monitored resources
-- Dashboards and charts
-- Alerting policies and notification channels
-- Uptime checks (conceptual overview)
-- Cloud Logging overview
-- Logs Explorer
-- Resource and application logs
-- Audit logs: Admin Activity and Data Access (conceptual overview)
-- Ops Agent overview for VM metrics and logs
-- Using logs and metrics together during troubleshooting
-- Applying identify, scope, inspect, test, and verify with logs and metrics to errors from earlier days
-
-**Learning activities – use trainee-created VM details and instructor-provided samples**
-
-- Discuss what metrics may be available for a Compute Engine VM and how to use them to understand VM health.
-- Review instructor-provided screenshots or sample metrics if no relevant metrics are available in the trainee's project.
-- Review sample log entries and identify timestamps, severity, resource type, and error messages.
-- Use instructor-provided sample errors from earlier days (project, API, IAM, VM, network, and access errors) with matching sample logs and metrics to confirm which layer failed.
-- If the trainee-created VM generated available logs during the earlier labs, use those logs for a brief read-only review. Do not install an agent or create monitoring resources.
-- Do not assume that dashboards, alerting policies, notification channels, logging sinks, or Ops Agent installations already exist.
-
-**Expected learning outcome:** Trainees can explain what Cloud Monitoring and Cloud Logging are used for, interpret basic sample metrics and logs, understand how observability supports troubleshooting, and use logs and metrics together to confirm which layer failed in a sample error.
-
-**References**
-
-- [Cloud Monitoring overview](https://docs.cloud.google.com/monitoring/docs/monitoring-overview)
-- [Cloud Logging overview](https://docs.cloud.google.com/logging/docs/overview)
-- [View and analyze log entries with Logs Explorer](https://docs.cloud.google.com/logging/docs/view/logs-explorer-interface)
-
----
-
-## Day 7 – Basic Terraform for Compute Engine
-
-### Module 9: Infrastructure as Code and Terraform Fundamentals
+### Module 8: Infrastructure as Code and Terraform Fundamentals
 
 **Topics**
 
@@ -692,7 +656,7 @@ Destination: TCP 22"] -.-> Public
 Trainees are not allowed to create or modify firewall rules or IAM bindings. The existing VPC and two subnets alone are not sufficient to guarantee IAP + OS Login access. Before the lab, the sandbox administrator must confirm and prepare all of the following:
 
 1. **IAP TCP forwarding is available** for the project and the trainee identities are authorized to use it.
-2. **Firewall access for IAP is preconfigured.** The VPC must have an ingress allow rule for source range `35.235.240.0/20`, protocol TCP, port `22`, targeting only the training VMs. The suggested target is the network tag `iap-ssh`; the Terraform configuration below assigns this tag to the two VMs. If the existing firewall rule uses a different target selector, update the VM tag in the starter configuration to match the administrator-approved selector. Do not create or modify the firewall rule during the trainee lab.
+2. **Firewall access for IAP is preconfigured.** The VPC must have an ingress allow rule for source range `35.235.240.0/20`, protocol TCP, port `22`, targeting only the training VMs. The suggested target is the network tag `iap-ssh`; the trainee's Terraform configuration assigns this tag to the two VMs. If the existing firewall rule uses a different target selector, the trainee uses that selector for the VM tag in their configuration instead. Do not create or modify the firewall rule during the trainee lab.
 3. **Direct internet SSH is not allowed.** Confirm that no broader ingress rule allows TCP port `22` from `0.0.0.0/0` to the public VM. The public VM's external IP is for comparing public and private addressing, not for opening SSH to the internet.
 4. **OS Login is enabled on each VM.** The Terraform configuration sets instance metadata `enable-oslogin = "TRUE"` on both instances.
 5. **IAM permissions are pre-granted** to the trainee identities. At minimum, confirm the appropriate permissions for VM creation/deletion and subnet use, IAP TCP forwarding (`roles/iap.tunnelResourceAccessor`), and OS Login (`roles/compute.osLogin`). If the VMs have an attached service account, grant the required `roles/iam.serviceAccountUser` permission on that service account. Use the least-privilege access approved by the sandbox administrator.
@@ -704,19 +668,19 @@ Trainees are not allowed to create or modify firewall rules or IAM bindings. The
 
 **Lab steps**
 
-1. Open the instructor-provided Terraform working directory and review the provider configuration and the two `google_compute_instance` resources.
+1. Create a new Terraform working directory and write the provider configuration for project `sandbox-cloud-450205` and region `asia-southeast1`. No starter code is provided.
 2. Confirm the active project is `sandbox-cloud-450205` and the selected zone is in `asia-southeast1`.
-3. Set the trainee's name prefix (surname and first name in lowercase, joined by a hyphen), the machine type they chose, and the zone.
-4. Review the two VM definitions. Confirm that both reference `bootcamp-vpc`, the public VM uses `bootcamp-public`, and the private VM uses `bootcamp-private`.
-5. Confirm that the public VM includes an `access_config {}` block, which requests an ephemeral external IP. Confirm that the private VM has no `access_config` block.
-6. Confirm that both VMs set `enable-oslogin = "TRUE"`, carry the required labels, and carry the pre-approved `iap-ssh` network tag if the administrator's firewall rule targets that tag.
-7. (Conditional on the remote state bucket being prepared) Review the remote backend configuration, which points to the administrator-prepared state bucket, and set its prefix so it starts with the trainee's surname and first name.
+3. Define inputs for the trainee's name prefix (surname and first name in lowercase, joined by a hyphen), the machine type they chose, and the zone, and set them.
+4. Define the two VM resources so that both attach to `bootcamp-vpc`, the public VM to `bootcamp-public` and the private VM to `bootcamp-private`, and add outputs for each VM's internal and external IP addresses.
+5. Configure the public VM to receive an ephemeral external IP and the private VM to have no external IP.
+6. Configure both VMs to match the rest of the target configuration: OS Login (`enable-oslogin = "TRUE"`), the required labels, the names, the boot disk, and the pre-approved `iap-ssh` network tag if the administrator's firewall rule targets that tag.
+7. (Conditional on the remote state bucket being prepared) Configure the working directory to keep its state remotely in the administrator-prepared bucket, under a prefix that starts with the trainee's surname and first name.
 8. Run `terraform init`, `terraform fmt`, and `terraform validate`.
 9. Run `terraform plan`. The plan must show exactly two `google_compute_instance` resources to be created. It must not create or modify a VPC, subnet, route, firewall rule, IAM binding, service account, static address, or standalone disk.
 10. Review the plan with the instructor. Apply only after the instructor confirms the resource count, machine type, disk settings, and external IP configuration.
 11. Run `terraform apply` to provision the two VMs.
 12. (Conditional on the remote state bucket being prepared) Confirm that the state is stored in the remote bucket under the trainee's own prefix and that no local state file was created.
-13. Inspect both VMs in the Console or with `gcloud compute instances describe`. Compare their subnet, internal IP, external IP, zone, machine type, and boot disk.
+13. Explore both VMs in the Console. Compare their subnet, internal IP, external IP, zone, machine type, and boot disk, and check that what the Console shows matches the configuration.
 14. Connect to both VMs using IAP TCP forwarding and OS Login. Do not use direct SSH to the public VM's external IP.
 15. From the trainee workstation, use the following commands, replacing the names and zone with the actual values:
 
@@ -737,9 +701,9 @@ gcloud compute ssh <surname>-<first-name>-private-vm \
 18. Verify that both VMs and their auto-delete boot disks are gone. Confirm that no static external IP, standalone disk, or other resource was left behind. Preserve the Terraform state until destroy and verification have completed, then delete it: on the remote backend, only the trainee's own state object.
 19. Work through a failed Terraform output (a failed `terraform validate`, `plan`, or `apply`), produced by introducing a fault into the trainee's own configuration or taken from a documented example. Apply identify, scope, inspect, test, and verify, and name the likely layer to investigate first.
 
-**Illustrative Terraform configuration**
+**Illustrative Terraform configuration (instructor reference, not starter code)**
 
-This example creates exactly two `google_compute_instance` resources. It does not create a VPC, subnet, firewall rule, IAM binding, service account, or static external address resource, and it does not create the state bucket: the `backend` block only points Terraform at the administrator-prepared bucket. The public VM receives an ephemeral external IP through the VM network interface; the private VM has no external IP because its `access_config` block is omitted. Both use OS Login and the pre-approved network tag for IAP access.
+This is a reference for the instructor to check a trainee's plan against at the apply gate. Do not hand it to trainees; each trainee writes their own configuration. It creates exactly two `google_compute_instance` resources. It does not create a VPC, subnet, firewall rule, IAM binding, service account, or static external address resource, and it does not create the state bucket: the `backend` block only points Terraform at the administrator-prepared bucket. The public VM receives an ephemeral external IP through the VM network interface; the private VM has no external IP because its `access_config` block is omitted. Both use OS Login and the pre-approved network tag for IAP access.
 
 Replace the zone, machine type, name prefix, state bucket name, and any administrator-specified network tag before use. A `backend` block cannot use variables, so the bucket name and prefix are written into it directly. If the local-state fallback applies, leave out the `backend` block. The sandbox administrator must confirm that the firewall rule targets `iap-ssh` and that the required IAM permissions are already granted.
 
@@ -886,9 +850,9 @@ After both VMs have been inspected and accessed, destroy them:
 terraform destroy
 ```
 
-Review the proposed deletion and confirm it removes only the two trainee-created Compute Engine VMs. The `auto_delete = true` setting configures each boot disk to be deleted with its VM. Verify that both instances and disks are gone before deleting the local Terraform working directory. Keep the state until verification has finished. The trainee then deletes their own state object, or removes the local state if the local-state fallback was used.
+Review the proposed deletion and confirm it removes only the two trainee-created Compute Engine VMs. The `auto_delete = true` setting configures each boot disk to be deleted with its VM. Verify that both instances and disks are gone before deleting any state. Keep the state until verification has finished. The trainee then deletes their own state object, or removes the local state if the local-state fallback was used. The configuration files are kept, because the Day 7 monitoring lab provisions the VMs again from them.
 
-**Expected learning outcome:** Trainees can read and modify a basic Terraform configuration, understand provider/resource/variable/output/state concepts, keep Terraform state in a remote backend, provision two Compute Engine VMs in existing public and private subnets, explain the difference between an ephemeral external IP and no external IP, securely connect to both VMs using IAP TCP forwarding and OS Login, destroy both VMs with Terraform, and troubleshoot a failed Terraform run with the structured approach.
+**Expected learning outcome:** Trainees can write and modify a basic Terraform configuration, understand provider/resource/variable/output/state concepts, keep Terraform state in a remote backend, provision two Compute Engine VMs in existing public and private subnets, explain the difference between an ephemeral external IP and no external IP, securely connect to both VMs using IAP TCP forwarding and OS Login, destroy both VMs with Terraform, and troubleshoot a failed Terraform run with the structured approach.
 
 **References**
 
@@ -901,6 +865,51 @@ Review the proposed deletion and confirm it removes only the two trainee-created
 - [Use IAP for TCP forwarding](https://docs.cloud.google.com/iap/docs/using-tcp-forwarding)
 - [Terraform CLI workflow](https://developer.hashicorp.com/terraform/cli/run)
 - [Terraform destroy command](https://developer.hashicorp.com/terraform/cli/commands/destroy)
+
+---
+
+## Day 7 – Monitoring, Logging, and Troubleshooting in Practice
+
+### Module 9: Cloud Monitoring and Cloud Logging – Console Lab and Samples
+
+**Topics**
+
+- Introduction to Google Cloud Observability
+- Cloud Monitoring overview
+- Metrics, time series, and monitored resources
+- Dashboards and charts
+- Alerting policies and notification channels
+- Uptime checks (conceptual overview)
+- Cloud Logging overview
+- Logs Explorer
+- Resource and application logs
+- Audit logs: Admin Activity and Data Access (conceptual overview)
+- Ops Agent overview for VM metrics and logs
+- Using logs and metrics together during troubleshooting
+- Applying identify, scope, inspect, test, and verify with logs and metrics to errors from earlier days
+
+**Guided hands-on lab: Monitor the VMs provisioned from your own Terraform configuration**
+
+1. Confirm the active project is `sandbox-cloud-450205` and provision the VMs again from your own Terraform configuration from Day 6, following the same workflow and instructor apply gate.
+2. Explore Cloud Monitoring in the Console and identify the built-in metrics a VM reports and what each shows about the VM's health.
+3. Build one dashboard with at least two charts of a VM's metrics. Start its name with your surname and first name in lowercase, joined by a hyphen.
+4. Create one alerting policy on a VM metric, with a condition and threshold you choose by reasoning about the VM's normal behavior. Name it the same way and attach no notification channel.
+5. Observe the alerting policy. Record its state and any incident, and explain why it did or did not fire.
+6. Explore Logs Explorer in the Console, find the log entries that record the creation of a VM, and record each entry's timestamp, severity, resource type, and message.
+7. Pick one point on a dashboard chart, find the log entry that explains it, and explain how the metric and the log entry together support troubleshooting.
+8. Delete the alerting policy and the dashboard. Then run `terraform destroy`, verify that both VMs and their boot disks are gone and that no monitoring resource, standalone disk, or static external IP address was left behind, and only then delete the state (on the remote backend, only your own state object) and the local working directory.
+9. Interpret the instructor-provided sample metrics and, for each instructor-provided sample log entry, identify the timestamp, severity, resource type, and error message.
+10. Work through an instructor-provided sample error from the earlier days (project, API, IAM, VM, network, or access) with matching sample logs and metrics. Apply identify, scope, inspect, test, and verify, and use the logs and metrics together to confirm which layer failed.
+
+**Important:** Use built-in VM metrics only. Do not install an agent. Do not create notification channels, uptime checks, logging sinks, log-based metrics, or any monitoring resource beyond the one dashboard and one alerting policy. Do not assume that dashboards, alerting policies, notification channels, logging sinks, or Ops Agent installations already exist. Check the current Cloud Monitoring and Cloud Logging pricing before creating a monitoring resource.
+
+**Expected learning outcome:** Trainees can explain what Cloud Monitoring and Cloud Logging are used for, explore them in the Console on VMs provisioned from their own Terraform configuration, build a simple dashboard and an alerting policy, interpret basic metrics and logs, understand how observability supports troubleshooting, and use logs and metrics together to confirm which layer failed in a sample error.
+
+**References**
+
+- [Cloud Monitoring overview](https://docs.cloud.google.com/monitoring/docs/monitoring-overview)
+- [Cloud Logging overview](https://docs.cloud.google.com/logging/docs/overview)
+- [View and analyze log entries with Logs Explorer](https://docs.cloud.google.com/logging/docs/view/logs-explorer-interface)
 
 ---
 
@@ -917,7 +926,7 @@ Use this as a guide for an eight-hour training day. Adjust the balance based on 
 | Recap, questions, and cleanup verification | 1 hour |
 | **Total** | **8 hours** |
 
-For days without live provisioning, use the hands-on allocation for console navigation, command-line exploration, written comparisons, architecture diagrams, configuration reading, examples that trainees source from documentation, and the instructor-provided samples used on Day 6. Do not create additional GCP resources to fill the lab time.
+For days without live provisioning, use the hands-on allocation for console navigation, command-line exploration, written comparisons, architecture diagrams, configuration reading, examples that trainees source from documentation, and the instructor-provided samples used on Day 7. Do not create additional GCP resources to fill the lab time.
 
 ---
 
@@ -931,7 +940,7 @@ Before the first training day, confirm the following:
 - Any zone within `asia-southeast1` is acceptable, and the default is `asia-southeast1-a`.
 - Each trainee may run at most two VMs at once, and the budget or usage allowance is documented. Trainees choose a general-purpose machine type and boot disk size by cost and usage. The trainer does not give an exact machine type.
 - The sandbox administrator has confirmed the budget / usage allowance for temporary VM provisioning in Singapore.
-- For the Day 7 Terraform lab, IAP TCP forwarding is available and the IAP TCP forwarding API is enabled where required.
+- For the Day 6 Terraform lab, IAP TCP forwarding is available and the IAP TCP forwarding API is enabled where required.
 - The preconfigured ingress firewall rule allows TCP `22` from `35.235.240.0/20` to only the trainee-created VMs, using the agreed network tag `iap-ssh` (or the administrator's documented target selector).
 - No broader firewall rule exposes SSH on TCP `22` to `0.0.0.0/0` for the public VM.
 - Trainees have the required IAP TCP forwarding role (`roles/iap.tunnelResourceAccessor`) and OS Login role (`roles/compute.osLogin`), plus the least-privilege Compute Engine permissions needed to create/delete VMs and use the supplied subnets. If a VM has an attached service account, the required `roles/iam.serviceAccountUser` permission is granted on that service account.
@@ -944,10 +953,11 @@ Before the first training day, confirm the following:
 - The bucket naming convention (globally unique, starting with the trainee's surname and first name in lowercase, joined by a hyphen), the required `projectcode` and `owner` labels, and a cleanup verification procedure are distributed to trainees.
 - Terraform CLI is installed or a supported execution environment is available.
 - Google Cloud authentication for Terraform uses the approved sandbox identity and does not require trainees to create service account keys.
-- The instructor has a starter Terraform directory that creates exactly two `google_compute_instance` resources: one in `bootcamp-public` with an ephemeral external IP and one in `bootcamp-private` without an external IP. Both VMs enable OS Login and use the pre-approved IAP SSH network tag. The Terraform code must not create firewall, IAM, VPC, subnet, route, static IP, Cloud Storage bucket, or service account resources.
-- For the Day 7 Terraform lab, the administrator has prepared a remote state bucket, granted each trainee read, write and delete access to only their own state object under a prefix that starts with their surname and first name, and documented the bucket name and prefix rule.
-- Instructor-provided sample logs and metrics are ready for the Day 6 exercises. For the other concept-only days, trainees source IAM policies, firewall rules and architecture diagrams from documentation.
-- Trainees source their own troubleshooting examples from documentation or their own labs: project, region, and API errors and `Permission denied` (Day 1), VM provisioning, unavailable-zone, and connectivity errors (Days 2–3), a failed SSH connection (Day 4), a bucket operation error (Day 5), and a failed Terraform output (Day 7), plus a cost example built from public pricing information. Instructor-provided sample errors with matching logs and metrics are ready for Day 6.
+- The instructor has a reference Terraform configuration, which is not given to trainees as starter code and is used to check each trainee's plan at the apply gate. It creates exactly two `google_compute_instance` resources: one in `bootcamp-public` with an ephemeral external IP and one in `bootcamp-private` without an external IP. Both VMs enable OS Login and use the pre-approved IAP SSH network tag. The Terraform code must not create firewall, IAM, VPC, subnet, route, static IP, Cloud Storage bucket, or service account resources.
+- For the Day 6 Terraform lab, the administrator has prepared a remote state bucket, granted each trainee read, write and delete access to only their own state object under a prefix that starts with their surname and first name, and documented the bucket name and prefix rule.
+- For the Day 7 monitoring lab, the sandbox administrator has approved one dashboard and one alerting policy per trainee and granted the access to create, view, and delete them and to view logs, and each trainee has kept their Terraform configuration from Day 6.
+- Instructor-provided sample logs and metrics are ready for the Day 7 exercises. For the other concept-only days, trainees source IAM policies, firewall rules and architecture diagrams from documentation.
+- Trainees source their own troubleshooting examples from documentation or their own labs: project, region, and API errors and `Permission denied` (Day 1), VM provisioning, unavailable-zone, and connectivity errors (Days 2–3), a failed SSH connection (Day 4), a bucket operation error (Day 5), and a failed Terraform output (Day 6), plus a cost example built from public pricing information. Instructor-provided sample errors with matching logs and metrics are ready for Day 7.
 - The VM naming convention (every resource name starts with the trainee's surname and first name in lowercase, joined by a hyphen) and the required `projectcode` and `owner` labels are distributed to trainees.
 - A cleanup procedure is available to identify and remove trainee-created VMs left behind after each lab, subject to administrator approval.
 
@@ -967,7 +977,7 @@ This seven-day bootcamp is intended to establish basic familiarity with Google C
 | Reading firewall examples and reasoning about traffic | Deploying VPN, Cloud NAT, peering, load balancing, or hybrid connectivity |
 | Creating one temporary private Cloud Storage bucket in `asia-southeast1`, uploading up to 5 MB of sample objects, and deleting the bucket after the lab | Creating additional buckets, public buckets, large object sets, or storage configurations outside the Day 5 exercise |
 | Reviewing Cloud Run and managed-service architecture diagrams | Deploying Cloud Run, GKE, databases, Pub/Sub, or other managed services |
-| Interpreting sample metrics, logs, and error output | Creating dashboards, alerts, logging sinks, or notification channels |
+| Interpreting sample metrics, logs, and error output; exploring a lab VM's metrics and logs in the Console and building one dashboard and one alerting policy in the Day 7 lab | Creating further dashboards or alerts, notification channels, uptime checks, logging sinks, or log-based metrics |
 | Terraform plan/apply/destroy for two Compute Engine VMs (one public-subnet VM with an ephemeral external IP and one private-subnet VM with no external IP), using IAP + OS Login, with the state kept in an administrator-prepared remote bucket | Terraform provisioning of networks, IAM, firewall rules, Cloud Storage, databases, static external IPs, or any non-VM resource |
 
 ## Final recommendation
@@ -979,7 +989,7 @@ Use the additional two days compared with the original five-day plan to slow dow
 - Give firewall rules and secure connectivity their own day so trainees can understand access dependencies without modifying shared network controls.
 - Add one tightly controlled Cloud Storage activity: one private regional Standard bucket per trainee, up to 5 MB of sample files, no advanced storage features, and cleanup at the end of the lab.
 - Keep other managed GCP services conceptual to respect the sandbox restrictions.
-- Give Cloud Monitoring and Cloud Logging a dedicated day so trainees can use logs and metrics to confirm which layer failed in errors they have already met.
+- Give Cloud Monitoring and Cloud Logging a dedicated day so trainees can explore the VMs they provisioned with Terraform in the console, build a simple dashboard and alerting policy, and use logs and metrics to confirm which layer failed in errors they have already met.
 - Teach troubleshooting, VM lifecycle, and cost awareness progressively, one layer per day, instead of in a standalone module. Each new topic is paired with the errors it produces and the cleanup and cost checks it needs.
 - Give Terraform a full day so trainees can provision two VMs in the supplied subnets, compare external-IP behavior, securely connect to both through IAP + OS Login, and destroy both with Terraform.
 

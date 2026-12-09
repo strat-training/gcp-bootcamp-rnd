@@ -1,4 +1,4 @@
-# M03 Write-Up: Compute Engine and VM Management
+# M09 Write-Up: Cloud Monitoring and Cloud Logging (Console Lab and Samples)
 
 > **Instructions for the trainee:**
 > Copy this file to `write-up.md` in this folder and fill it in as the work goes, not at the end. A write-up finished after the build already works tends to be thin, and it is both the checkpoint evidence and the draft teaching content for the next cohort. Write it so a trainee starting this stage next cohort could follow the same path. Delete all blockquotes (like this one) before submitting. **Never paste credentials, tokens, or key material.**
@@ -8,19 +8,19 @@
 
 **Repository:** [Link here]
 **Overview:** [One or two sentences, in the trainee's own words, on what was built in this stage]
-**Deliverable:** The VM's description output before deletion, the post-deletion verification output, the worked VM examples with their sources and the cost example, with this write-up as the companion
+**Deliverable:** The dashboard and alerting policy screenshots, the annotated log entries and sample metrics, the worked sample error and the cleanup verification output, with this write-up as the companion
 
-*   **DoD-3.1.3:** The VM's description output, trimmed to the name, labels, zone, machine type, status, boot disk, network interface, subnet and internal IP fields, with a line on what each tells the reader.
+*   **DoD-9.1.3:** A screenshot of the dashboard with its charts, taken before it was deleted.
     *   *Output/Evidence:*
-*   **DoD-3.1.5:** The output after deletion showing the VM and its boot disk are gone, and that no standalone disk or static external IP address remains.
+*   **DoD-9.1.4:** The alerting policy's condition and threshold, a screenshot of its observed state, and the explanation of why it did or did not fire.
     *   *Output/Evidence:*
-*   **DoD-3.1.7:** For each VM example, its source, the error, what was identified, scoped, inspected, tested and verified, and the layer to investigate first.
+*   **DoD-9.1.9:** The destroy output and the verification output showing both VMs and their boot disks are gone and that no monitoring resource or other resource was left behind.
     *   *Output/Evidence:*
 
 ## 2. How to build it (teach it to the next trainee)
 > Write a guide covering the scope below, in the order the work was tackled and with the reason for that order. Use the trainee's own output and logs to show reasoning, not just a list of commands. Assume the reader is a peer who has not started this stage yet.
 
-**Guide scope:** from a chosen zone and machine type to a described VM deleted with its boot disk and verified gone, then on to worked VM error examples and a cost example
+**Guide scope:** from VMs provisioned again with the trainee's own Terraform to a dashboard, an alerting policy, the VM's own log entries and a worked sample error, then a clean teardown
 
 ## 3. Decisions & Core Concepts
 > This section covers the *why* behind the build and the theory applied.
@@ -28,14 +28,14 @@
 **Key Decisions**
 > Design choices and trade-offs, including any alternative that was considered and rejected.
 
-*   **Which VM settings did the trainee choose, and how was each choice justified by cost and usage?:**
-*   **What does each network interface field in the described VM (subnet, internal IP, external IP setting) say about how the VM can be reached?:**
-*   **What does each lifecycle action (stop, restart, delete) change for the VM, its boot disk and its billing, and which components keep incurring charges after a stop?:**
+*   **Which built-in metrics did the trainee choose for the dashboard and the alerting policy, and why do they show VM health?:**
+*   **How did the trainee choose the alert condition and threshold, and what did the policy's state show about that choice?:**
+*   **How did the trainee combine a metric and a log entry to confirm which layer failed in the sample error, and what ruled the other layers out?:**
 
 **Concepts Applied**
 > Pick 2 to 3 of the ideas below. Explain each in the trainee's own words, based on how it was actually used in this stage, as if teaching someone who has never seen it.
 
-**Ideas this stage covers:** machine families and machine types, images and operating system selection, VM metadata and startup scripts, VM provisioning errors, unavailable zones and quotas, resource labels and naming conventions, or building a cost example from public pricing information.
+**Ideas this stage covers:** alerting policies and notification channels, uptime checks, audit logs (Admin Activity and Data Access), or the Ops Agent.
 
 ## 4. AI Collaboration Log
 > Be specific, and answer each prompt below in as many lines as it needs. Only if no AI was used at all, say so in one line and skip the rest.
