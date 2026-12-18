@@ -12,9 +12,9 @@
 
 *   **DoD-5.1.1:** The bucket's description output showing its location, storage class, access settings and labels.
     *   *Output/Evidence:*
-*   **DoD-5.1.8:** The output after deletion showing the bucket no longer appears in the project.
+*   **DoD-5.1.3:** The object listing before and after the page was replaced, showing the changed size or update time, and a line on why the first version is no longer in the bucket.
     *   *Output/Evidence:*
-*   **DoD-5.1.10:** The object listing before and after the page was replaced, showing the changed size or update time, and a line on why the first version is no longer in the bucket.
+*   **DoD-5.1.4:** The output after deletion showing the bucket no longer appears in the project, and the not found error captured for the deleted object.
     *   *Output/Evidence:*
 
 ## 2. How to build it (teach it to the next trainee)

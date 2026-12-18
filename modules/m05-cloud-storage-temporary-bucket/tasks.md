@@ -16,13 +16,13 @@
 
 | Scope subject | Research | Build | Verify |
 | --- | --- | --- | --- |
-| 1. Object storage and buckets | R-01 | B-5.1.2, B-5.1.3 | V-5.1.2, V-5.1.9 |
-| 2. Locations and storage classes | R-02 | B-5.1.3 | V-5.1.1, V-5.1.7, V-5.1.9 |
-| 3. Working with objects | R-03 | B-5.1.5, B-5.1.6, B-5.1.7, B-5.1.8, B-5.1.9, B-5.1.10 | V-5.1.3, V-5.1.4, V-5.1.5, V-5.1.9, V-5.1.10, V-5.1.11 |
-| 4. Access control and protection | R-04 | B-5.1.3, B-5.1.8, B-5.1.11 | V-5.1.1, V-5.1.6, V-5.1.9, V-5.1.10 |
-| 5. Soft delete and cost | R-05 | B-5.1.4, B-5.1.12, B-5.1.13 | V-5.1.1, V-5.1.7, V-5.1.8, V-5.1.9 |
+| 1. Object storage and buckets | R-01 | B-5.1.2, B-5.1.3 | V-5.1.1, V-5.1.6 |
+| 2. Locations and storage classes | R-02 | B-5.1.3 | V-5.1.1, V-5.1.5, V-5.1.6 |
+| 3. Working with objects | R-03 | B-5.1.5, B-5.1.6, B-5.1.7, B-5.1.8, B-5.1.9, B-5.1.10 | V-5.1.2, V-5.1.3, V-5.1.4, V-5.1.6 |
+| 4. Access control and protection | R-04 | B-5.1.3, B-5.1.8, B-5.1.11 | V-5.1.1, V-5.1.3, V-5.1.5, V-5.1.6 |
+| 5. Soft delete and cost | R-05 | B-5.1.4, B-5.1.12, B-5.1.13 | V-5.1.1, V-5.1.4, V-5.1.5, V-5.1.6 |
 
-B-5.1.1 and B-5.1.14 apply across subjects rather than to a single one. V-5.1.9 lists every research task because the trainee-sourced sample error can touch any subject in this stage.
+B-5.1.1 and B-5.1.14 apply across subjects rather than to a single one. V-5.1.6 lists every research task because the trainee-sourced sample error can touch any subject in this stage.
 
 ## Research
 
@@ -55,14 +55,9 @@ B-5.1.1 and B-5.1.14 apply across subjects rather than to a single one. V-5.1.9 
 
 ### Lab 5.1: Create, use and delete a temporary Cloud Storage bucket
 
-- [ ] **V-5.1.1** checks **DoD-5.1.1**. Confirm the bucket was created with only the settings the stack constraints allow: its location, storage class, access settings and soft-delete handling, and none of the disabled features. Validates: R-02, R-04, R-05; B-5.1.1, B-5.1.3, B-5.1.4.
-- [ ] **V-5.1.2** checks **DoD-5.1.2**. Confirm the bucket's name and labels meet the naming and label constraints. Validates: R-01; B-5.1.2, B-5.1.3.
-- [ ] **V-5.1.3** checks **DoD-5.1.3**. Confirm the three website files were uploaded, with a combined size within the cap. Validates: R-03; B-5.1.5, B-5.1.6.
-- [ ] **V-5.1.4** checks **DoD-5.1.4**. Confirm the trainee reports each object's name, size, content type and update time from its metadata. Validates: R-03; B-5.1.7.
-- [ ] **V-5.1.5** checks **DoD-5.1.5**. Confirm the content of the downloaded live copy of the page matches the changed version. Validates: R-03; B-5.1.9.
-- [ ] **V-5.1.6** checks **DoD-5.1.6**. Confirm the trainee explains why the bucket is private and why public access should not be enabled. Validates: R-04; B-5.1.11.
-- [ ] **V-5.1.7** checks **DoD-5.1.7**. Confirm the trainee explains the cost implications of location, storage class, operations and soft delete. Validates: R-02, R-05; B-5.1.3, B-5.1.4, B-5.1.12.
-- [ ] **V-5.1.8** checks **DoD-5.1.8**. Confirm the objects and the bucket are deleted and the bucket no longer appears in the project. Validates: R-05; B-5.1.12, B-5.1.13.
-- [ ] **V-5.1.9** checks **DoD-5.1.9**. Confirm the identify, scope, inspect, test and verify approach was applied to a sample bucket error the trainee sourced, naming the layer to investigate first. Validates: R-01, R-02, R-03, R-04, R-05; B-5.1.14.
-- [ ] **V-5.1.10** checks **DoD-5.1.10**. Confirm the replaced page shows a changed size or update time in the listing, and the trainee explains why the first version is no longer in the bucket. Validates: R-03, R-04; B-5.1.8.
-- [ ] **V-5.1.11** checks **DoD-5.1.11**. Confirm the deleted object no longer appears in the listing, and the trainee captured the not found error for it. Validates: R-03; B-5.1.10.
+- [ ] **V-5.1.1** checks **DoD-5.1.1**. Confirm that the bucket was created with only the settings the stack constraints allow: regional `asia-southeast1`, Standard class, uniform bucket-level access, public access prevention, and none of the disabled features. Its name and labels meet the naming and label constraints. Validates: R-01, R-02, R-04, R-05; B-5.1.1, B-5.1.2, B-5.1.3, B-5.1.4.
+- [ ] **V-5.1.2** checks **DoD-5.1.2**. Confirm that the three website files were uploaded, with a combined size of at most 5 MB, and the trainee reports each object's name, size, content type and update time from its metadata. Validates: R-03; B-5.1.5, B-5.1.6, B-5.1.7.
+- [ ] **V-5.1.3** checks **DoD-5.1.3**. Confirm that after the page was replaced, the listing shows a changed size or update time, the trainee explains why the first version is no longer in the bucket, and the content of the downloaded live copy of the page matches the changed version. Validates: R-03, R-04; B-5.1.8, B-5.1.9.
+- [ ] **V-5.1.4** checks **DoD-5.1.4**. Confirm that the deleted object no longer appears in the listing, and the trainee captured the not found error for it. At the end, the objects and the bucket are deleted, and the bucket no longer appears in the project. Validates: R-03, R-05; B-5.1.10, B-5.1.12, B-5.1.13.
+- [ ] **V-5.1.5** checks **DoD-5.1.5**. Confirm that the trainee explains why the bucket is private and why public access should not be enabled, and the cost implications of location, storage class, operations and soft delete. Validates: R-02, R-04, R-05; B-5.1.3, B-5.1.4, B-5.1.11, B-5.1.12.
+- [ ] **V-5.1.6** checks **DoD-5.1.6**. Confirm that the trainee applies the identify, scope, inspect, test and verify approach to a sample bucket error the trainee sourced and names the layer to investigate first. Validates: R-01, R-02, R-03, R-04, R-05; B-5.1.14.

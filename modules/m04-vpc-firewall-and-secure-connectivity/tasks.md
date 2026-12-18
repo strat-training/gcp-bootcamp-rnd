@@ -16,16 +16,16 @@
 
 | Scope subject | Research | Build | Verify |
 | --- | --- | --- | --- |
-| 1. VPC structure | R-01 | B-4.1.1, B-4.1.2, B-4.1.3, B-4.1.5 | V-4.1.1, V-4.1.2, V-4.1.5 |
-| 2. IP addressing | R-02 | B-4.1.1, B-4.1.3, B-4.1.4, B-4.1.8, B-4.2.6 | V-4.1.1, V-4.1.4, V-4.1.8, V-4.2.6 |
-| 3. Routes and VM communication | R-03 | B-4.1.3, B-4.1.5, B-4.1.6, B-4.2.6 | V-4.1.5, V-4.1.6, V-4.2.6 |
+| 1. VPC structure | R-01 | B-4.1.1, B-4.1.2, B-4.1.3, B-4.1.5 | V-4.1.1, V-4.1.2 |
+| 2. IP addressing | R-02 | B-4.1.1, B-4.1.3, B-4.1.4, B-4.1.8, B-4.2.6 | V-4.1.1, V-4.1.5, V-4.2.4 |
+| 3. Routes and VM communication | R-03 | B-4.1.3, B-4.1.5, B-4.1.6, B-4.2.6 | V-4.1.2, V-4.1.3, V-4.2.4 |
 | 4. Connecting networks (conceptual) | R-04 | none | none (no Acceptance clause covers it) |
-| 5. The supplied network | R-05 | B-4.1.1, B-4.1.2, B-4.1.3, B-4.1.4, B-4.1.5, B-4.1.6 | V-4.1.1, V-4.1.2, V-4.1.4, V-4.1.6 |
-| 6. Firewall rule anatomy | R-06 | B-4.2.1, B-4.2.2, B-4.2.5, B-4.2.6, B-4.2.9 | V-4.2.1, V-4.2.2, V-4.2.5, V-4.2.6, V-4.2.9 |
-| 7. Exposure and policy layers | R-07 | B-4.2.3, B-4.2.8 | V-4.2.3, V-4.2.8 |
-| 8. IAP TCP forwarding | R-08 | B-4.2.4, B-4.2.7, B-4.2.8, B-4.2.9 | V-4.2.4, V-4.2.7, V-4.2.8, V-4.2.9 |
-| 9. OS Login | R-09 | B-4.2.4, B-4.2.7, B-4.2.9 | V-4.2.4, V-4.2.7, V-4.2.9 |
-| 10. Tracing and troubleshooting connectivity | R-10 | B-4.1.5, B-4.1.6, B-4.1.8, B-4.2.3, B-4.2.6, B-4.2.9 | V-4.1.6, V-4.1.8, V-4.2.3, V-4.2.6, V-4.2.9 |
+| 5. The supplied network | R-05 | B-4.1.1, B-4.1.2, B-4.1.3, B-4.1.4, B-4.1.5, B-4.1.6 | V-4.1.1, V-4.1.3 |
+| 6. Firewall rule anatomy | R-06 | B-4.2.1, B-4.2.2, B-4.2.5, B-4.2.6, B-4.2.9 | V-4.2.1, V-4.2.3, V-4.2.4, V-4.2.6 |
+| 7. Exposure and policy layers | R-07 | B-4.2.3, B-4.2.8 | V-4.2.2, V-4.2.5 |
+| 8. IAP TCP forwarding | R-08 | B-4.2.4, B-4.2.7, B-4.2.8, B-4.2.9 | V-4.2.2, V-4.2.5, V-4.2.6 |
+| 9. OS Login | R-09 | B-4.2.4, B-4.2.7, B-4.2.9 | V-4.2.2, V-4.2.5, V-4.2.6 |
+| 10. Tracing and troubleshooting connectivity | R-10 | B-4.1.5, B-4.1.6, B-4.1.8, B-4.2.3, B-4.2.6, B-4.2.9 | V-4.1.3, V-4.1.5, V-4.2.2, V-4.2.4, V-4.2.6 |
 | Lab work tied to no Scope subject (naming, labels, cleanup) | none | B-4.1.2, B-4.1.7 | V-4.1.3, V-4.1.7 |
 
 ## Research
@@ -46,7 +46,7 @@
 ### Lab 4.1: Compare VM network attachment in the existing subnets
 
 - [ ] **B-4.1.1** (Lab 4.1, step 1). Explore the supplied `bootcamp-vpc` in the console and record the CIDR ranges and region of `bootcamp-public` and `bootcamp-private`, where permissions allow.
-- [ ] **B-4.1.2** (Lab 4.1, step 2). Create one temporary VM in `bootcamp-public` and one in `bootcamp-private`, using a general-purpose machine type and boot disk size chosen by cost and usage, named and labelled as the stack constraints require.
+- [ ] **B-4.1.2** (Lab 4.1, step 2). Create one temporary VM in `bootcamp-public` and one in `bootcamp-private`, using the smallest general-purpose machine type the zone offers, as in M03, and a boot disk size chosen by cost and usage, named and labelled as the stack constraints require.
 - [ ] **B-4.1.3** (Lab 4.1, step 3). For each VM, inspect in the console the network interface, subnet, internal IP, zone and external IP setting.
 - [ ] **B-4.1.4** (Lab 4.1, step 4). Compare the two VMs' network attachments and explain which subnet each internal IP belongs to.
 - [ ] **B-4.1.5** (Lab 4.1, step 5). Explore the available routes and firewall configuration in the console.
@@ -70,23 +70,17 @@
 
 ### Lab 4.1: Compare VM network attachment in the existing subnets
 
-- [ ] **V-4.1.1** checks **DoD-4.1.1**. Confirm the CIDR range and region of `bootcamp-public` and `bootcamp-private` were recorded, where permissions allowed. Validates: R-01, R-02, R-05, B-4.1.1.
-- [ ] **V-4.1.2** checks **DoD-4.1.2**. Confirm one temporary VM was created in each supplied subnet using a general-purpose machine type and boot disk size the trainee chose by cost and usage. Validates: R-01, R-05, B-4.1.2.
-- [ ] **V-4.1.3** checks **DoD-4.1.3**. Confirm each VM's name and labels meet the naming and label constraints in the brief. Validates: B-4.1.2.
-- [ ] **V-4.1.4** checks **DoD-4.1.4**. Confirm the trainee states each VM's subnet, internal IP, zone and external IP setting, and explains which subnet each internal IP belongs to. Validates: R-02, R-05, B-4.1.3, B-4.1.4.
-- [ ] **V-4.1.5** checks **DoD-4.1.5**. Confirm the trainee describes how a VPC, a subnet, a route and a VM network interface relate. Validates: R-01, R-03, B-4.1.3, B-4.1.5.
-- [ ] **V-4.1.6** checks **DoD-4.1.6**. Confirm the trainee identifies the dependencies that affect connectivity between the two VMs. A failed connectivity test is acceptable evidence when its likely dependency is explained, and connectivity success is not required. Steps 5 and 6 are optional, so the evidence may come from either of them, or from the trainee's research if neither was possible. Validates: R-03, R-05, R-10, B-4.1.5, B-4.1.6.
-- [ ] **V-4.1.7** checks **DoD-4.1.7**. Confirm both VMs and their boot disks are deleted, and that the trainee verified neither instance remains and no standalone disk or static external IP address was left behind. Validates: B-4.1.7.
-- [ ] **V-4.1.8** checks **DoD-4.1.8**. Confirm the identify, scope, inspect, test and verify approach was applied to a connectivity scenario the trainee sourced, and that the trainee explains how internal and external IP connectivity differ. Validates: R-02, R-10, B-4.1.8.
+- [ ] **V-4.1.1** checks **DoD-4.1.1**. Confirm that the trainee recorded the CIDR range and region of `bootcamp-public` and `bootcamp-private` where permissions allowed, and created one temporary VM in each supplied subnet, using the smallest general-purpose machine type the zone offers and a boot disk size chosen by cost and usage, with names and labels that meet the constraints. The trainee states each VM's subnet, internal IP, zone and external IP setting, and explains which subnet each internal IP belongs to. Validates: R-01, R-02, R-05, B-4.1.1, B-4.1.2, B-4.1.3, B-4.1.4.
+- [ ] **V-4.1.2** checks **DoD-4.1.2**. Confirm that the trainee describes how a VPC, a subnet, a route and a VM network interface relate. Validates: R-01, R-03, B-4.1.3, B-4.1.5.
+- [ ] **V-4.1.3** checks **DoD-4.1.3**. Confirm that the trainee identifies the network paths or firewall dependencies that affect connectivity between the two VMs. A failed connectivity test is acceptable evidence when its likely dependency is explained, and connectivity success is not required. Validates: R-03, R-05, R-10, B-4.1.5, B-4.1.6.
+- [ ] **V-4.1.4** checks **DoD-4.1.4**. Confirm that both VMs and their boot disks are deleted, and the trainee verified that neither instance remains and that no standalone disk or static external IP address was left behind. Validates: B-4.1.7.
+- [ ] **V-4.1.5** checks **DoD-4.1.5**. Confirm that the trainee applies the identify, scope, inspect, test and verify approach to a connectivity scenario the trainee sourced and explains how internal and external IP connectivity differ. Validates: R-02, R-10, B-4.1.8.
 
 ### Lab 4.2: Trace connectivity to the two VMs and reason about the network policy
 
-- [ ] **V-4.2.1** checks **DoD-4.2.1**. Confirm each firewall rule example the trainee sourced was read and its direction, source, target, protocol, port and action identified. Validates: R-06, B-4.2.1.
-- [ ] **V-4.2.2** checks **DoD-4.2.2**. Confirm that for each traffic-flow case the trainee wrote, the trainee decided whether it should be allowed or denied, and gave the reason. Validates: R-06, B-4.2.2.
-- [ ] **V-4.2.3** checks **DoD-4.2.3**. Confirm an IAM permission failure was compared with a network firewall failure. Validates: R-07, R-10, B-4.2.3.
-- [ ] **V-4.2.4** checks **DoD-4.2.4**. Confirm network reachability was distinguished from SSH authentication. Validates: R-08, R-09, B-4.2.4.
-- [ ] **V-4.2.5** checks **DoD-4.2.5**. Confirm the existing firewall rules that would apply to the training VMs were inspected, without assuming an IAP rule exists. Validates: R-06, B-4.2.5.
-- [ ] **V-4.2.6** checks **DoD-4.2.6**. Confirm the trainee traced a connection between the two Lab 4.1 VMs through its addresses, the route and the firewall rule that decides it, and states whether it should be allowed and which layer decides. Validates: R-02, R-03, R-06, R-10, B-4.2.6.
-- [ ] **V-4.2.7** checks **DoD-4.2.7**. Confirm the secure SSH path was traced from the trainee workstation through IAP TCP forwarding and the VM's internal IP address to OS Login authentication, and that how IAP and OS Login work together was explained. Validates: R-08, R-09, B-4.2.7.
-- [ ] **V-4.2.8** checks **DoD-4.2.8**. Confirm the trainee explains why a private VM with no external IP can still be reached through IAP when the firewall and IAM prerequisites are in place. Validates: R-07, R-08, B-4.2.8.
-- [ ] **V-4.2.9** checks **DoD-4.2.9**. Confirm the identify, scope, inspect, test and verify approach was applied to a failed SSH connection example the trainee sourced, naming which firewall rule, IAM permission, IAP prerequisite or OS Login setting to check first. Validates: R-06, R-08, R-09, R-10, B-4.2.9.
+- [ ] **V-4.2.1** checks **DoD-4.2.1**. Confirm that the trainee read each firewall rule example the trainee sourced and identified its direction, source, target, protocol, port and action. For each traffic-flow case the trainee wrote, the trainee decided whether the connection should be allowed or denied, and gave the reason. Validates: R-06, B-4.2.1, B-4.2.2.
+- [ ] **V-4.2.2** checks **DoD-4.2.2**. Confirm that the trainee compared an IAM permission failure with a network firewall failure, and distinguished network reachability from SSH authentication. Validates: R-07, R-08, R-09, R-10, B-4.2.3, B-4.2.4.
+- [ ] **V-4.2.3** checks **DoD-4.2.3**. Confirm that the existing firewall rules that would apply to the training VMs were inspected read-only, and the trainee reports what they found without assuming an IAP rule exists. Validates: R-06, B-4.2.5.
+- [ ] **V-4.2.4** checks **DoD-4.2.4**. Confirm that the trainee traced a connection between the two Lab 4.1 VMs through its addresses, the route and the firewall rule that decides it, and states whether it should be allowed and which layer decides. Validates: R-02, R-03, R-06, R-10, B-4.2.6.
+- [ ] **V-4.2.5** checks **DoD-4.2.5**. Confirm that the trainee traced the secure SSH path from the trainee workstation through IAP TCP forwarding and the VM's internal IP address to OS Login authentication, marked what each hop needs and whether the inspected configuration provides it, and explained how IAP and OS Login work together and why a private VM with no external IP can still be reached through IAP when the firewall and IAM prerequisites are in place. Validates: R-07, R-08, R-09, B-4.2.7, B-4.2.8.
+- [ ] **V-4.2.6** checks **DoD-4.2.6**. Confirm that the identify, scope, inspect, test and verify approach was applied to a failed SSH connection example the trainee sourced, naming which firewall rule, IAM permission, IAP prerequisite or OS Login setting to check first. Validates: R-06, R-08, R-09, R-10, B-4.2.9.

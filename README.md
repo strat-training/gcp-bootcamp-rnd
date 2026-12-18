@@ -1,6 +1,6 @@
 # GCP Bootcamp: Build-to-Teach Modules
 
-A 7-day entry-level Google Cloud bootcamp, split into eight stages (one per course module). Each stage is built and written up at the same time, so the work produces two things: a working result in the training sandbox, and a training module that the next cohort can follow on their own.
+An 8-day entry-level Google Cloud bootcamp, split into eight stages (one per course module). Each stage is built and written up at the same time, so the work produces two things: a working result in the training sandbox, and a training module that the next cohort can follow on their own.
 
 There is no capstone and no graded checkpoint. Reviews give feedback to revise against, not a pass or fail.
 
@@ -32,8 +32,8 @@ The stage folders are under `modules/`, and the curriculum and framework are und
 | M04 VPC, Firewall Rules and Secure Connectivity | 3–4 | `modules/m04-vpc-firewall-and-secure-connectivity` | Two labs |
 | M05 Cloud Storage and the Temporary Bucket | 5 | `modules/m05-cloud-storage-temporary-bucket` | Lab |
 | M06 Managed and Serverless Services | 5 | `modules/m06-managed-and-serverless-services` | Definition of done |
-| M07 Terraform for Compute Engine | 6 | `modules/m07-terraform-for-compute-engine` | Lab |
-| M08 Cloud Monitoring and Cloud Logging | 7 | `modules/m08-monitoring-and-logging` | Lab |
+| M07 Terraform for Compute Engine | 6–7 | `modules/m07-terraform-for-compute-engine` | Lab |
+| M08 Cloud Monitoring and Cloud Logging | 8 | `modules/m08-monitoring-and-logging` | Lab |
 
 ## Troubleshooting, VM lifecycle and cost
 
@@ -48,4 +48,4 @@ These three are not a module of their own. Each stage adds one layer, so they bu
 | M05 | A sample bucket operation error | Soft delete and what still costs after a delete |
 | M06 | API not enabled errors for managed services | Cost review before using a service |
 | M07 | A failed Terraform validate, plan or apply | Destroying versus stopping, and cleanup verification |
-| M08 | Logs and metrics used to confirm which layer failed | Deleting the monitoring resources before the VMs, and cleanup verification |
+| M08 | Logs and metrics used to confirm which layer failed | Deleting the monitoring resources before the autoscaling group and the state bucket last, and cleanup verification |

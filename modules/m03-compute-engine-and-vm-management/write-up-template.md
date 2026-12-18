@@ -10,11 +10,11 @@
 **Overview:** [One or two sentences, in the trainee's own words, on what was built in this stage]
 **Deliverable:** The VM's description output before deletion, the post-deletion verification output, the worked VM examples with their sources and the cost example, with this write-up as the companion
 
-*   **DoD-3.1.3:** The VM's description output, trimmed to the name, labels, zone, machine type, status, boot disk, network interface, subnet and internal IP fields, with a line on what each tells the reader.
+*   **DoD-3.1.1:** The VM's description output, trimmed to the name, labels, zone, machine type, status, boot disk, network interface, subnet and internal IP fields, with a line on what each tells the reader.
     *   *Output/Evidence:*
-*   **DoD-3.1.5:** The output after deletion showing the VM and its boot disk are gone, and that no standalone disk or static external IP address remains.
+*   **DoD-3.1.3:** The output after deletion showing the VM and its boot disk are gone, and that no standalone disk or static external IP address remains.
     *   *Output/Evidence:*
-*   **DoD-3.1.7:** For each VM example, its source, the error, what was identified, scoped, inspected, tested and verified, and the layer to investigate first.
+*   **DoD-3.1.4:** For each VM example, its source, the error, what was identified, scoped, inspected, tested and verified, and the layer to investigate first.
     *   *Output/Evidence:*
 
 ## 2. How to build it (teach it to the next trainee)
@@ -28,7 +28,7 @@
 **Key Decisions**
 > Design choices and trade-offs, including any alternative that was considered and rejected.
 
-*   **Which VM settings did the trainee choose, and how was each choice justified by cost and usage?:**
+*   **Which VM settings did the trainee choose, how was the machine type shown to be the smallest the zone offers, and how was the disk size justified by cost and usage?:**
 *   **What does each network interface field in the described VM (subnet, internal IP, external IP setting) say about how the VM can be reached?:**
 *   **What does each lifecycle action (stop, restart, delete) change for the VM, its boot disk and its billing, and which components keep incurring charges after a stop?:**
 

@@ -10,11 +10,11 @@
 **Overview:** [One or two sentences, in the trainee's own words, on what was built in this stage]
 **Deliverable:** The side-by-side comparison of the two VMs' network attachments, the layer-by-layer connection trace, the traced SSH path, the read-only firewall inspection output, the worked scenarios with their sources and the cleanup verification output, with this write-up as the companion
 
-*   **DoD-4.1.4:** The two VMs' descriptions side by side, trimmed to subnet, internal IP, zone and external IP setting, with the subnet each internal IP belongs to, as a screenshot or pasted text.
+*   **DoD-4.1.1:** The two VMs' descriptions side by side, trimmed to subnet, internal IP, zone and external IP setting, with the subnet each internal IP belongs to, as a screenshot or pasted text.
     *   *Output/Evidence:*
-*   **DoD-4.2.6:** The layer-by-layer trace of a connection between the two VMs, showing the addresses, the route, the firewall rule that decided it and the verdict, as a screenshot or pasted text.
+*   **DoD-4.2.4:** The layer-by-layer trace of a connection between the two VMs, showing the addresses, the route, the firewall rule that decided it and the verdict, as a screenshot or pasted text.
     *   *Output/Evidence:*
-*   **DoD-4.2.7:** The traced SSH path from the trainee workstation to OS Login authentication for the two VMs, marking at each hop what must be in place and whether the inspected rules provide it, as a screenshot or pasted text.
+*   **DoD-4.2.5:** The traced SSH path from the trainee workstation to OS Login authentication for the two VMs, marking at each hop what must be in place and whether the inspected rules provide it, as a screenshot or pasted text.
     *   *Output/Evidence:*
 
 ## 2. How to build it (teach it to the next trainee)

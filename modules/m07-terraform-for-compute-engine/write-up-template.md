@@ -8,19 +8,19 @@
 
 **Repository:** [Link here]
 **Overview:** [One or two sentences, in the trainee's own words, on what was built in this stage]
-**Deliverable:** The Terraform configuration, the plan, the remote state evidence, the access evidence, the drift and replacement plans, the cleanup verification output and the worked failed run, with this write-up as the companion
+**Deliverable:** The Terraform configuration, the plan, the remote state evidence, the access evidence, the drift and replacement plans, the state, lock, refactor and import evidence, the lifecycle and validation evidence, the cleanup verification output and the worked failed run, with this write-up as the companion
 
-*   **DoD-7.1.4:** Redacted evidence of an IAP and OS Login connection to each VM, or, where prerequisites were missing, the explanation of the intended flow from the trainer's output.
+*   **DoD-7.1.3:** Evidence that the trainee created their own state bucket and that the state is stored in it with no local state file, or, where the bucket could not be created, the explanation of the remote backend drawn from the documentation.
     *   *Output/Evidence:*
-*   **DoD-7.1.8:** The verification output after destroy showing both VMs and their boot disks are gone and nothing else was left behind.
+*   **DoD-7.1.5:** The plan output of the refactor showing both existing VMs moved and nothing created, changed or destroyed.
     *   *Output/Evidence:*
-*   **DoD-7.1.11:** Evidence that the state is stored remotely in the trainee's own state bucket and that no local state file exists, or, where the bucket was not in place, the explanation of the remote backend drawn from the trainer's output.
+*   **DoD-7.1.7:** The verification output after destroy showing both VMs and their boot disks are gone and nothing else was left behind.
     *   *Output/Evidence:*
 
 ## 2. How to build it (teach it to the next trainee)
 > Write a guide covering the scope below, in the order the work was tackled and with the reason for that order. Use the trainee's own output and logs to show reasoning, not just a list of commands. Assume the reader is a peer who has not started this stage yet.
 
-**Guide scope:** from an empty directory to two VMs created with their state kept remotely, reached over IAP with OS Login, a drift and replacement exercise, destroyed and verified gone, plus a worked failed run
+**Guide scope:** from an empty directory and a new state bucket to two VMs created with their state kept remotely, reached over IAP with OS Login, a drift and replacement exercise, a state, refactor, import, lifecycle and validation exercise, destroyed and verified gone, plus a worked failed run
 
 ## 3. Decisions & Core Concepts
 > This section covers the *why* behind the build and the theory applied.
@@ -35,7 +35,7 @@
 **Concepts Applied**
 > Pick 2 to 3 of the ideas below. Explain each in the trainee's own words, based on how it was actually used in this stage, as if teaching someone who has never seen it.
 
-**Ideas this stage covers:** Infrastructure as Code and its benefits, Application Default Credentials, remote state, state locking and state protection, drift and replacement in a plan, referencing existing network resources without creating them, or troubleshooting a failed Terraform run.
+**Ideas this stage covers:** Infrastructure as Code and its benefits, Application Default Credentials, remote state, state locking and state protection, drift and replacement in a plan, referencing existing network resources without creating them, refactoring with recorded moves, importing a resource into state, lifecycle rules and input validation, or troubleshooting a failed Terraform run.
 
 ## 4. AI Collaboration Log
 > Be specific, and answer each prompt below in as many lines as it needs. Only if no AI was used at all, say so in one line and skip the rest.

@@ -26,12 +26,12 @@ The trainee can create a basic private regional bucket, upload, list, replace, d
 | Disabled features | Object Versioning, Autoclass, retention policies and locks, hierarchical namespace, lifecycle automation, customer-managed encryption keys and any public access |
 | Data | Synthetic website files only, 5 MB combined at most; no personal, confidential, production or copyrighted data |
 | Replacing and removing | Overwriting an object and deleting one before cleanup apply only to the trainee's own objects in the trainee's own bucket |
-| Naming | The bucket name is globally unique and starts with the trainee's surname and first name in lowercase, joined by a hyphen, for example `tumnog-toni-` followed by the rest of the name. It contains no other personal or sensitive information. A name of more than one word, or with accents or apostrophes, is written in lowercase without accents or apostrophes and with its words joined by hyphens, for example `de-la-cruz-maria`. Where two trainees would share an identifier, the trainer assigns a numeric suffix such as `-2` |
+| Naming | The bucket name is globally unique and starts with the trainee's surname and first name in lowercase, joined by a hyphen, for example `tumnog-toni-` followed by the rest of the name. It contains no other personal or sensitive information. A name of more than one word, or with accents or apostrophes, is written in lowercase without accents or apostrophes and with its words joined by hyphens, for example `de-la-cruz-maria`. Where another trainee's resource already uses the same name, the trainee adds a numeric suffix such as `-2` to their own name prefix |
 | Labels | The bucket carries the labels `projectcode: cloud-bootcamp` and `owner:` the trainee's surname and first name in lowercase, joined by a hyphen |
 | Soft delete | Disabled on this bucket only, at creation, where project policy allows it, and the administrator has approved this. Where project policy does not allow it, the administrator has approved the 7-day retention and its cost, and the bucket keeps the default. No organization-wide setting or existing bucket is changed |
 | Cost | A Singapore bucket is not Always Free. Storage, operations and network transfer can be billed. Only the bucket and objects created for this lab are deleted |
-| Inputs | None from the trainer. The trainee takes a sample bucket error from their own lab, such as requesting an object that does not exist, captured before cleanup, or from a documented Cloud Storage error, citing the source. No IAM or project policy is changed to provoke an error |
-| Cleanup | Objects are deleted individually, then the empty bucket. The instructor also verifies that no bucket or live objects remain for the trainee |
+| Inputs | None provided. The trainee takes a sample bucket error from their own lab, such as requesting an object that does not exist, captured before cleanup, or from a documented Cloud Storage error, citing the source. No IAM or project policy is changed to provoke an error |
+| Cleanup | Objects are deleted individually, then the empty bucket. The trainee also verifies that no bucket or live objects remain |
 
 ## Labs
 
@@ -55,16 +55,14 @@ Scenario: a developer needs a temporary place to store a few non-sensitive files
 | 12 | Deletes the remaining objects individually, then deletes the empty bucket. |
 | 13 | Verifies that the bucket is gone. |
 | 14 | Works through a sample bucket error taken from the trainee's own lab or from documentation, applying identify, scope, inspect, test and verify and naming the layer to investigate first. |
-| **Acceptance** | The bucket was created with only the settings the stack constraints allow: regional `asia-southeast1`, Standard class, uniform bucket-level access, public access prevention, and none of the disabled features.<br>The bucket's name and labels meet the naming and label constraints.<br>The three website files were uploaded, with a combined size of at most 5 MB.<br>The trainee reports each object's name, size, content type and update time from its metadata.<br>The content of the downloaded live copy of the page matches the changed version.<br>The trainee explains why the bucket is private and why public access should not be enabled.<br>The trainee explains the cost implications of location, storage class, operations and soft delete.<br>The objects and the bucket are deleted, and the bucket no longer appears in the project.<br>The trainee applies the identify, scope, inspect, test and verify approach to a sample bucket error the trainee sourced and names the layer to investigate first.<br>The replaced page shows a changed size or update time in the listing, and the trainee explains why the first version is no longer in the bucket.<br>The deleted object no longer appears in the listing, and the trainee captured the not found error for it. |
+| **Acceptance** | The bucket was created with only the settings the stack constraints allow: regional `asia-southeast1`, Standard class, uniform bucket-level access, public access prevention, and none of the disabled features. Its name and labels meet the naming and label constraints.<br>The three website files were uploaded, with a combined size of at most 5 MB, and the trainee reports each object's name, size, content type and update time from its metadata.<br>After the page was replaced, the listing shows a changed size or update time, the trainee explains why the first version is no longer in the bucket, and the content of the downloaded live copy of the page matches the changed version.<br>The deleted object no longer appears in the listing, and the trainee captured the not found error for it. At the end, the objects and the bucket are deleted, and the bucket no longer appears in the project.<br>The trainee explains why the bucket is private and why public access should not be enabled, and the cost implications of location, storage class, operations and soft delete.<br>The trainee applies the identify, scope, inspect, test and verify approach to a sample bucket error the trainee sourced and names the layer to investigate first. |
 
 ## Deliverable
 
 - [ ] The bucket's description output, showing its location, storage class, access settings and labels
-- [ ] The object listing and metadata output
-- [ ] The listing before and after the page was replaced
+- [ ] The object listing and metadata output, before and after the page was replaced
 - [ ] Output showing the downloaded live copy of the page matches the changed version
-- [ ] The not found error output for the deleted object
-- [ ] Output verifying the bucket no longer appears in the project
+- [ ] The not found error output for the deleted object, and output verifying the bucket no longer appears in the project
 - [ ] The worked troubleshooting of the sample bucket error, with its source
 - [ ] The completed write-up
 

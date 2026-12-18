@@ -10,11 +10,11 @@
 **Overview:** [One or two sentences, in the trainee's own words, on what was built in this stage]
 **Deliverable:** The installed CLI version and signed-in account output, the workstation and Cloud Shell comparison, a short project, region and zone note, the cost example and the worked sample errors with their sources, with this write-up as the companion
 
-*   **DoD-1.1.6:** For each sample error, its source, the error text, what was identified, scoped, inspected, tested and verified, and the layer checked first, as a screenshot or pasted text.
+*   **DoD-1.1.3:** The cost example, with its public pricing source and a line on which usage drives cost and where Free Tier limits do and do not apply, as a screenshot or pasted text.
     *   *Output/Evidence:*
-*   **DoD-1.1.7:** The output showing the installed Google Cloud CLI version and the account it is signed in with, redacted, as a screenshot or pasted text.
+*   **DoD-1.1.4:** For each sample error, its source, the error text, what was identified, scoped, inspected, tested and verified, and the layer checked first, as a screenshot or pasted text.
     *   *Output/Evidence:*
-*   **DoD-1.1.8:** The workstation CLI output and the Cloud Shell output side by side, redacted, showing the same account and project, as a screenshot or pasted text.
+*   **DoD-1.1.5:** The workstation CLI output showing the installed version, the account and the project, beside the Cloud Shell output showing the same account and project, redacted, as a screenshot or pasted text.
     *   *Output/Evidence:*
 
 ## 2. How to build it (teach it to the next trainee)

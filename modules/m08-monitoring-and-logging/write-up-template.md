@@ -8,19 +8,19 @@
 
 **Repository:** [Link here]
 **Overview:** [One or two sentences, in the trainee's own words, on what was built in this stage]
-**Deliverable:** The dashboard and alerting policy screenshots with the incident, the annotated log entries including those for the stop, restart and caused error, the worked troubleshooting of that error and the cleanup verification output, with this write-up as the companion
+**Deliverable:** The refactored plan and cost estimate, the dashboard and alerting policy screenshots with the incident, the scale-out evidence, the annotated log entries including those for the stop, restart, second VM and caused error, the worked troubleshooting of that error and the cleanup verification output, with this write-up as the companion
 
-*   **DoD-8.1.3:** A screenshot of the dashboard with its charts, taken before it was deleted.
+*   **DoD-8.1.3:** The alerting policy's condition, a screenshot of its incident opening and closing, and the explanation of why stopping the VM triggered it.
     *   *Output/Evidence:*
-*   **DoD-8.1.4:** The alerting policy's condition, a screenshot of its incident opening and closing, and the explanation of why stopping the VM triggered it.
+*   **DoD-8.1.4:** The plan outputs for raising and lowering the minimum, and the dashboard showing the group's size going from one VM to two and back, with the time of each change.
     *   *Output/Evidence:*
-*   **DoD-8.1.9:** The destroy output and the verification output showing both VMs and their boot disks are gone and that no monitoring resource or other resource was left behind.
+*   **DoD-8.1.7:** The destroy output and the verification output showing the group, its VMs, the instance template, the autoscaler, their boot disks and the firewall rule are gone and that no monitoring resource or other resource was left behind, including the state bucket.
     *   *Output/Evidence:*
 
 ## 2. How to build it (teach it to the next trainee)
 > Write a guide covering the scope below, in the order the work was tackled and with the reason for that order. Use the trainee's own output and logs to show reasoning, not just a list of commands. Assume the reader is a peer who has not started this stage yet.
 
-**Guide scope:** from VMs provisioned again with the trainee's own Terraform to a dashboard, an alerting policy that fires when a VM is stopped, the log entries behind the incident and behind an error the trainee caused, then a clean teardown
+**Guide scope:** from the trainee's own Terraform refactored into an autoscaling group to a dashboard, an alerting policy that fires when a VM is stopped, a one-VM scale-out spike, the log entries behind the incident, the spike and an error the trainee caused, then a clean teardown
 
 ## 3. Decisions & Core Concepts
 > This section covers the *why* behind the build and the theory applied.
@@ -28,14 +28,14 @@
 **Key Decisions**
 > Design choices and trade-offs, including any alternative that was considered and rejected.
 
-*   **Which built-in metrics did the trainee choose for the dashboard and the alerting policy, and why do they show VM health?:**
+*   **Which built-in metrics did the trainee choose for the dashboard and the alerting policy, why do they show VM health and the group's size, and how did the trainee keep the spike within the cost estimate?:**
 *   **How did the trainee choose the alert condition so that a stopped VM would trigger it, and what did the incident show about that choice?:**
 *   **How did the trainee combine the log entry for the caused error with the VM metrics to confirm which layer failed, and which layers did the metrics rule out?:**
 
 **Concepts Applied**
 > Pick 2 to 3 of the ideas below. Explain each in the trainee's own words, based on how it was actually used in this stage, as if teaching someone who has never seen it.
 
-**Ideas this stage covers:** alerting policies and notification channels, uptime checks, audit logs (Admin Activity and Data Access), or the Ops Agent.
+**Ideas this stage covers:** alerting policies and notification channels, uptime checks, audit logs (Admin Activity and Data Access), autoscaling groups and their metrics, or the Ops Agent.
 
 ## 4. AI Collaboration Log
 > Be specific, and answer each prompt below in as many lines as it needs. Only if no AI was used at all, say so in one line and skip the rest.

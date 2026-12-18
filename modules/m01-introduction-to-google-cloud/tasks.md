@@ -17,11 +17,11 @@
 | Scope subject | Research | Build | Verify |
 | --- | --- | --- | --- |
 | 1. Cloud computing and Google Cloud | R-01 | none | none (no Acceptance clause covers it) |
-| 2. Global infrastructure | R-02 | B-1.1.5, B-1.1.6, B-1.1.8, B-1.1.10, B-1.1.11 | V-1.1.2, V-1.1.3, V-1.1.6 |
-| 3. Resource hierarchy and projects | R-03 | B-1.1.3, B-1.1.4, B-1.1.7, B-1.1.8, B-1.1.10, B-1.1.11 | V-1.1.1, V-1.1.3, V-1.1.6, V-1.1.8 |
-| 4. Console, Cloud Shell and `gcloud` | R-04 | B-1.1.1, B-1.1.2, B-1.1.3, B-1.1.4, B-1.1.5, B-1.1.6, B-1.1.7 | V-1.1.1, V-1.1.2, V-1.1.4, V-1.1.7, V-1.1.8 |
-| 5. Structured troubleshooting | R-05 | B-1.1.10, B-1.1.11 | V-1.1.6 |
-| 6. Billing and cost awareness | R-06 | B-1.1.9 | V-1.1.5 |
+| 2. Global infrastructure | R-02 | B-1.1.5, B-1.1.6, B-1.1.8, B-1.1.10, B-1.1.11 | V-1.1.1, V-1.1.2, V-1.1.4 |
+| 3. Resource hierarchy and projects | R-03 | B-1.1.3, B-1.1.4, B-1.1.7, B-1.1.8, B-1.1.10, B-1.1.11 | V-1.1.1, V-1.1.2, V-1.1.4, V-1.1.5 |
+| 4. Console, Cloud Shell and `gcloud` | R-04 | B-1.1.1, B-1.1.2, B-1.1.3, B-1.1.4, B-1.1.5, B-1.1.6, B-1.1.7 | V-1.1.1, V-1.1.5 |
+| 5. Structured troubleshooting | R-05 | B-1.1.10, B-1.1.11 | V-1.1.4 |
+| 6. Billing and cost awareness | R-06 | B-1.1.9 | V-1.1.3 |
 
 ## Research
 
@@ -52,11 +52,8 @@
 
 ### Lab 1.1: Install the Google Cloud CLI and orient in the assigned project
 
-- [ ] **V-1.1.1** checks **DoD-1.1.1**. Confirm the assigned project was navigated in the console and the active project ID confirmed as `sandbox-cloud-450205`. Validates: R-03, R-04, B-1.1.4.
-- [ ] **V-1.1.2** checks **DoD-1.1.2**. Confirm the configured project and region were identified from Cloud Shell configuration output. Validates: R-02, R-04, B-1.1.5, B-1.1.6.
-- [ ] **V-1.1.3** checks **DoD-1.1.3**. Confirm a region is distinguished from a zone, and that a project, a region and a zone are explained using the supplied environment. Validates: R-02, R-03, B-1.1.8.
-- [ ] **V-1.1.4** checks **DoD-1.1.4**. Confirm basic Cloud Shell identity and configuration commands were used and their output read. Validates: R-04, B-1.1.5.
-- [ ] **V-1.1.5** checks **DoD-1.1.5**. Confirm that, from a cost example the trainee built and the sandbox usage rules, the trainee explains which usage drives cost and where Free Tier limits do and do not apply. Validates: R-06, B-1.1.9.
-- [ ] **V-1.1.6** checks **DoD-1.1.6**. Confirm the identify, scope, inspect, test and verify approach was applied to each sample error the trainee sourced, naming the layer to check first. Validates: R-02, R-03, R-05, B-1.1.10, B-1.1.11.
-- [ ] **V-1.1.7** checks **DoD-1.1.7**. Confirm the Google Cloud CLI is installed on the trainee's workstation, its installed version was shown, and it is signed in with the trainee's own sandbox account. Validates: R-04, B-1.1.1, B-1.1.2.
-- [ ] **V-1.1.8** checks **DoD-1.1.8**. Confirm the workstation CLI is set to the sandbox project and that the trainee shows it and Cloud Shell report the same account and project. Validates: R-03, R-04, B-1.1.3, B-1.1.7.
+- [ ] **V-1.1.1** checks **DoD-1.1.1**. Confirm that the trainee confirmed the active project is `sandbox-cloud-450205` in the console, and used the basic Cloud Shell identity and configuration commands to read the account, project and region from their output. Validates: R-02, R-03, R-04, B-1.1.4, B-1.1.5, B-1.1.6.
+- [ ] **V-1.1.2** checks **DoD-1.1.2**. Confirm that the trainee distinguishes a region from a zone, and explains the difference between a project, a region and a zone using the supplied environment. Validates: R-02, R-03, B-1.1.8.
+- [ ] **V-1.1.3** checks **DoD-1.1.3**. Confirm that the trainee explains, from a cost example the trainee built and the sandbox usage rules, which usage drives cost and where Free Tier limits do and do not apply. Validates: R-06, B-1.1.9.
+- [ ] **V-1.1.4** checks **DoD-1.1.4**. Confirm that the identify, scope, inspect, test and verify approach was applied to each sample error the trainee sourced, and the trainee names the layer to check first. Validates: R-02, R-03, R-05, B-1.1.10, B-1.1.11.
+- [ ] **V-1.1.5** checks **DoD-1.1.5**. Confirm that the Google Cloud CLI is installed on the trainee's workstation with its version shown, signed in with the trainee's own sandbox account and set to `sandbox-cloud-450205`, and the trainee shows that it and Cloud Shell report the same account and project. Validates: R-03, R-04, B-1.1.1, B-1.1.2, B-1.1.3, B-1.1.7.

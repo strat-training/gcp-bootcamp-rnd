@@ -35,7 +35,7 @@
 **Concepts Applied**
 > Pick 2 to 3 of the ideas below. Explain each in the trainee's own words, based on how it was actually used in this stage, as if teaching someone who has never seen it.
 
-**Ideas this stage covers:** containers and container images, Cloud Run jobs, request-based scaling and concurrency, or Pub/Sub and asynchronous messaging.
+**Ideas this stage covers:** containers and container images, Cloud Run jobs, Cloud Functions and event triggers, request-based scaling and concurrency, or Pub/Sub and asynchronous messaging.
 
 ## 4. AI Collaboration Log
 > Be specific, and answer each prompt below in as many lines as it needs. Only if no AI was used at all, say so in one line and skip the rest.

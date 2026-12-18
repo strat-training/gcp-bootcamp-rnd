@@ -20,7 +20,7 @@ The trainee can explain how GCP IAM controls access, recognize common principal 
 | Constraint | Detail |
 | --- | --- |
 | Format | Concept and written practice. No resource is provisioned |
-| Inputs | None from the trainer. The trainee takes IAM policy examples from the IAM documentation, or from the project's own policy where it is readable, and finds a documented `Permission denied` example, citing the source of each and redacting any real identities |
+| Inputs | None provided. The trainee takes IAM policy examples from the IAM documentation, or from the project's own policy where it is readable, and finds a documented `Permission denied` example, citing the source of each and redacting any real identities |
 | Not permitted | Creating or modifying IAM roles, service accounts, service account keys or project-level policies |
 | Service accounts | Attaching a service account to a VM is conceptual only |
 
